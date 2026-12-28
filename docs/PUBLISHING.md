@@ -26,12 +26,12 @@ Then:
 npm run public:check -- --fresh             # installs the files in a new app and uses them
 npm run public:check -- --fresh --pm pnpm   # the same with pnpm
 
-npm stage publish ./dist/glassyard-colors-1.3.0.tgz --access public
-npm stage publish ./dist/glassyard-server-1.3.0.tgz --access public
-npm stage publish ./dist/glassyard-ui-1.3.0.tgz --access public
-npm stage publish ./dist/glassyard-1.3.0.tgz --access public
+npm stage publish ./dist/glassyard-colors-1.3.1.tgz --access public
+npm stage publish ./dist/glassyard-server-1.3.1.tgz --access public
+npm stage publish ./dist/glassyard-ui-1.3.1.tgz --access public
+npm stage publish ./dist/glassyard-1.3.1.tgz --access public
 
-node scripts/release-notes.mjs --print        # the text for the GitHub release, tagged v1.3.0
+node scripts/release-notes.mjs --print        # the text for the GitHub release, tagged v1.3.1
 ```
 
 Keep the `./`: without it npm takes `dist/…` for a GitHub repository. `npm stage publish` puts a package

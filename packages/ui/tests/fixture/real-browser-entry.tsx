@@ -3,10 +3,12 @@
    height whose column scrolls instead of the page. At #tabs, a tab list wider than a phone. At #dialog,
    a long list that opens a dialog taller than the phone; #sheet, #side, #drawer and #palette open the kit's other
    panels from the same list, and #app does it inside a whole app page.
+   At #form-side, #form-bottom and #form-sticky, a sheet with a form taller than a short screen.
    At #fields, every field that takes typing. */
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Composer } from '../../src/ai/Composer';
+import { Button } from '../../src/components/button';
 import { ColourPicker } from '../../src/components/colour-picker';
 import { CommandPalette } from '../../src/components/command-palette';
 import { Dialog } from '../../src/components/dialog';
@@ -123,6 +125,28 @@ function LongListSheet({ side }: { side: 'bottom' | 'right' }) {
   );
 }
 
+function FormSheet({ side, sticky }: { side: 'bottom' | 'right'; sticky?: boolean }) {
+  return (
+    <div className="ui-app">
+      <Sheet
+        open
+        onOpenChange={() => {}}
+        side={side}
+        stickyFooter={sticky}
+        title="New order"
+        description="Fill it in"
+        footer={<Button>Save</Button>}
+      >
+        <div className="grid gap-4">
+          {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
+            <Input key={n} aria-label={`Field ${n}`} />
+          ))}
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
 function LongListPalette() {
   const [open, setOpen] = useState(false);
   return (
@@ -221,6 +245,9 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   '#dialog': LongListDialog,
   '#sheet': () => <LongListSheet side="bottom" />,
   '#side': () => <LongListSheet side="right" />,
+  '#form-side': () => <FormSheet side="right" />,
+  '#form-bottom': () => <FormSheet side="bottom" />,
+  '#form-sticky': () => <FormSheet side="right" sticky />,
   '#drawer': LongListDrawer,
   '#palette': LongListPalette,
   '#app': LongListApp,

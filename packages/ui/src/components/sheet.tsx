@@ -151,8 +151,9 @@ export function Sheet({
         </div>
         <div
           className={cn(
-            'ui-sheet-body min-h-0 flex-1',
-            fill && 'flex flex-col [&>*]:min-h-0 [&>*]:flex-1',
+            'ui-sheet-body grow',
+            // the sheet scrolls, so its body keeps its height: shrunk, its last fields sit under the footer
+            fill ? 'flex min-h-0 basis-0 flex-col [&>*]:min-h-0 [&>*]:flex-1' : 'shrink-0',
           )}
         >
           {children}
