@@ -95,13 +95,19 @@ export const AGENT_EXEMPT_ROUTES: readonly ExemptRoute[] = [
     method: 'GET',
     path: '/api/readings/status',
     kind: 'mechanism',
-    reason: 'tells the photo tagging page whether to offer an upload; no use outside it',
+    reason: 'tells the reader pages whether live reading is on; no use outside it',
   },
   {
     method: 'POST',
     path: '/api/readings/photo',
     kind: 'mechanism',
     reason: 'a paid model call for a person at the page; an agent can look at the photo itself',
+  },
+  {
+    method: 'POST',
+    path: '/api/readings/message',
+    kind: 'mechanism',
+    reason: 'a paid model call for a person at the page; an agent can draft a reply itself',
   },
   {
     method: 'POST',

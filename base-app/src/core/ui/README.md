@@ -13,6 +13,7 @@ The app's one door to the UI kit.
   `<h1>`, the spaced body) plus `document.title` = "<title> · <app name>". It owns no CSS. `Money` is the
   kit's `Num` (mono, `up`/`down` tone) around `formatMoney`.
 - `KpiSection` is the row of key figures (`GET /api/metrics/kpis` over `days`), on Home and Graphs.
+- `FieldEditor` is the sheet where a person chooses the fields a reader fills in (photo tagging, message reply).
 - **Only this folder may import `@glassyard/ui`.** Pages and `app/` import UI from `~/core/ui`.
 - May import: `@glassyard/ui`, `~/core/utils`, `~/core/config`, `~/core/api`.
 - Never imports: `pages/`, `app/`, `data/`, `server/`.

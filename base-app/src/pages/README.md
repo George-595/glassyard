@@ -37,6 +37,9 @@ What the two dashboard pages are made of (so a new page can copy the pattern):
 - **`photo-tagging`**: `/photo-tagging`, a page template: choose the fields, add a photo, the model fills them in through
   JSON-schema output, a person checks, saves and downloads a CSV. Each answer says clear, a guess or not sure. With no key the
   three samples show answers prepared by hand. Fields and saved items stay in the browser (`docs/READERS.md`).
+- **`message-reply`**: `/message-reply`, a page template: paste a customer's message, get what they said, what they left out and a
+  reply drafted from the owner's own prices. Every £ in the reply is checked against those prices as it is edited
+  (`lib/reply.ts`). It sends nothing: the owner copies it. With no key the samples show prepared replies (`docs/READERS.md`).
 - **`connect-agent`**: `/connect/agent?req=…`, where a person approves or denies an agent (Claude Code, any MCP client) that
   asked to sign in as them. Shows the client's name, the hosts of its id and of where it returns, "Runs on this computer" for
   a loopback callback, who is signed in and "Read-only…". In the `account` group, in no menu.

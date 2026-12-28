@@ -9,6 +9,7 @@ export const ACTION_ROUTES = {
   delete_conversation: { method: "DELETE", path: "/api/agent/conversations/:id", body: "query" },
   delete_view: { method: "POST", path: "/api/actions/delete_view", body: "input" },
   deny_agent_request: { method: "POST", path: "/api/agent-access/requests/:requestId/deny", body: "json" },
+  draft_reply: { method: "POST", path: "/api/readings/message", body: "json" },
   get_account: { method: "GET", path: "/api/account", body: "query" },
   get_activity: { method: "GET", path: "/api/activity", body: "query" },
   get_audit_log: { method: "GET", path: "/api/audit-log", body: "query" },

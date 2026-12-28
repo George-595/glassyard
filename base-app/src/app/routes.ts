@@ -84,6 +84,14 @@ const ALL_ROUTES: readonly RouteDef[] = [
     load: () => import('../pages/photo-tagging'),
   },
   {
+    id: 'message-reply',
+    path: '/message-reply',
+    title: 'Message reply',
+    icon: 'mail',
+    group: 'main',
+    load: () => import('../pages/message-reply'),
+  },
+  {
     id: 'views',
     path: '/views',
     title: 'Views',

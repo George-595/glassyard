@@ -97,3 +97,47 @@ describe('POST /api/readings/photo', () => {
     expect((await json(status)).live).toBe(true);
   });
 });
+
+describe('POST /api/readings/message', () => {
+  const INPUT = { message: '40 ppl pls', prices: 'Buffet £14 a head', fields: FIELDS };
+  const draft = (input: unknown = INPUT) =>
+    app.call('POST', '/api/readings/message', cookie, input);
+  const DRAFT = JSON.stringify({
+    answers: JSON.parse(REPLY),
+    sums: [{ item: 'Buffet', count: 40, each: 14 }],
+    reply: 'Hello! That is £560.',
+  });
+
+  it('answers the details, the working and a draft, from the message and the notes as data', async () => {
+    await start();
+    const answer = app.llm.reply;
+    app.llm.reply = async (...a) => ({ ...(await answer(...a)), text: DRAFT });
+    const res = await draft();
+    expect(res.status).toBe(200);
+    expect(await json(res)).toMatchObject({
+      readings: [
+        { id: 'size', value: 'Large' },
+        { id: 'brand', value: null },
+      ],
+      reply: 'Hello! That is £560.',
+      sums: [{ item: 'Buffet', count: 40, each: 14 }],
+    });
+    const sent = app.llmCalls[0];
+    expect(sent?.system).not.toContain('40 ppl');
+    expect(JSON.stringify(sent?.messages)).toContain('40 ppl pls');
+  });
+
+  it('shares the photo reader’s limits, and says so when the reply is not a draft', async () => {
+    await start({ dailyMax: 2 });
+    expect((await read()).status).toBe(200);
+    expect((await draft()).status).toBe(502); // the recorded photo answer is not a draft
+    expect((await draft()).status).toBe(429);
+    expect(app.llmCalls).toHaveLength(2);
+  });
+
+  it('refuses a message longer than the limit, unpaid', async () => {
+    await start();
+    expect((await draft({ ...INPUT, message: 'x'.repeat(4001) })).status).toBe(400);
+    expect(app.llmCalls).toHaveLength(0);
+  });
+});

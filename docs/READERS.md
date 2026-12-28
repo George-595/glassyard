@@ -7,8 +7,8 @@ back one value per field for the person to check. Two page templates share it:
 
 | Template | Gives the reader | Gets back | State |
 |---|---|---|---|
-| Photo tagging, `/photo-tagging` | a photo and the chosen fields | the fields, filled in | this change |
-| Message reply | an enquiry, a price list and the chosen fields | the fields, what is missing, a drafted reply | next |
+| Photo tagging, `/photo-tagging` | a photo and the chosen fields | the fields, filled in | built |
+| Message reply, `/message-reply` | an enquiry, a price list and the chosen fields | the fields, what is missing, a drafted reply | built |
 
 Fixed-field photo tagging is common in shop and stock software. What this adds is that the person using it picks the
 fields, so one page suits any trade, and that each answer says how sure it is.
@@ -18,9 +18,11 @@ fields, so one page suits any trade, and that each answer says how sure it is.
 | Part | File | What it does |
 |---|---|---|
 | Fields | `base-app/lib/fields.ts` | The field kinds (one of a list, several of a list, text, number, yes or no), the limits on them, the JSON schema a set of fields becomes, and the check of the reply. Pure, used by the page and the server |
-| Reader | `base-app/server/services/reader.ts` | Counts the call against the limits, calls the model with the schema, checks the reply. The source is `{ photo }` now and `{ text }` next |
-| Door | `base-app/server/services/actions/reader.ts` | `read_photo`, `POST /api/readings/photo`; `reader_status` says whether live reading is on |
+| Reader | `base-app/server/services/reader.ts` | Counts the call against the limits, calls the model with the schema, checks the reply. `read` takes a photo, `draft` takes a message and the owner's prices |
+| Door | `base-app/server/services/actions/reader.ts` | `read_photo`, `POST /api/readings/photo`; `draft_reply`, `POST /api/readings/message`; `reader_status` says whether live reading is on |
 | Page | `base-app/src/pages/photo-tagging/` | Choose fields, add a photo, check, save, export CSV |
+| Reply check | `base-app/lib/reply.ts` | The draft's schema, and `checkFigures`: whether each £ in a reply is one the owner charges. Pure |
+| Page | `base-app/src/pages/message-reply/` | Paste a message, check the reply and its prices, copy it |
 
 ## Decisions
 
@@ -36,6 +38,15 @@ fields, so one page suits any trade, and that each answer says how sure it is.
 - **Saved items stay in the browser** in this template. An app that needs them shared adds a table and a repository;
   the public demo must not have one, because every visitor there shares one login and would see everyone's photos.
 
+- **A price is checked by arithmetic, not by the model.** Each £ in the reply is in the owner's list, or is worked out from it
+  (40 × £14), or is flagged. It is checked again on every keystroke. Amounts written without a £ are not seen, and the check
+  cannot tell that a price is the wrong one for the job, or that two things added up were a choice, so the working names
+  each item and the owner still reads it.
+- **A link, address or long number that is not in the owner's notes is pointed out.** A customer's message could ask for one.
+- **What the owner typed is never thrown away** by a failed draft, a price change or a look at another business.
+- **The reply never says food is safe** for someone with an allergy: a person answers that.
+- **It sends nothing.** The owner copies the reply. An app that sends adds its own mail or message connection.
+
 ## Cost and abuse
 
 Default model `claude-sonnet-5-6` at low effort. A 1280 x 960 photo is 1,610 image
@@ -44,21 +55,21 @@ billed as output, so do not quote a price until real reads are in the log (`read
 
 1. The key is only ever in the server's environment, and no page or reply holds it.
 2. Each reply is capped at 8,000 tokens (thinking included) and a set at 12 fields, so one read costs at most about $0.11 on the default model
-   (a little more if a refusal moves it to a fallback model),
+   (a full-length message and price list comes to about the same;
+   a little more if a refusal moves it to a fallback model),
    even for a caller who skips the browser's resizing (4,784 image tokens at most).
 3. Every call that reaches the provider counts, even one it refuses. Limits, counted in the database: 6 reads an hour per visitor address on the demo login (60 per person otherwise)
    and `READER_DAILY_MAX` reads a day for everyone (default 40).
 4. **The hard stop is a monthly spend limit on the key's own workspace in the Claude Console**, set before the key is
    given to the server. The public demo's database is in memory and the server sleeps when idle, so its counts start again
    after every sleep or restart: the limits in 3 slow a stranger down and the workspace limit is what stops them.
-5. The demo login stays read-only except for this one path. Its assistant stays off.
+5. The demo login stays read-only except for the reader's two paths. Its assistant stays off.
 6. With no key, or over a limit, the sample photos still show a prepared answer, marked as one.
 
-## What goes where
+## Starting an app from one
 
-The working template is in the public repo: the live demo is built from it, and a stranger can only be shown what it
-contains. The private paid templates repo gets the same page plus what a client app needs next: a saved-items table
-and ready-made field sets per trade.
+Both pages work as they are. An app whose people share what they save adds a table and a repository for it; an app that
+sends replies adds its own mail or message connection.
 
 ## Done means
 
@@ -68,4 +79,6 @@ and ready-made field sets per trade.
 - **O3** A person can correct any field, save it and download a CSV. *Page test and a real browser.*
 - **O4** The demo login can use this and nothing else new. *Gate test.*
 - **O5** Over a limit, or with no key, the page says so and the samples still work. *Server and page tests.*
+- **O7** A message gives the details, what is missing and a draft; an invented or mis-added price is flagged. *Unit, server and
+  page tests; one real draft once a key is set.*
 - **O6** Works on a phone and a desktop, both skins, axe clean. *Shell axe gate and screenshots.*
