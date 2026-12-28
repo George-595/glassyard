@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import type { Server } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createDbClient, migrate, verifySchema } from '@glassyard/server/db';
+import { createDbClient, type DbClient, migrate, verifySchema } from '@glassyard/server/db';
 import {
   type ApiDeps,
   createApiServer,
@@ -53,6 +53,8 @@ export interface App {
   db: Awaited<ReturnType<typeof createDbClient>>;
   services: ReturnType<typeof createServices>;
   server: Server;
+  /** The database the reader counts in, when it has its own (READER_DATABASE_URL). */
+  readerDb?: DbClient | undefined;
   /** Development only (`ssr: 'dev'`): Vite running inside this process. Close it at shutdown. */
   dev?: ViteDev | undefined;
 }
@@ -122,11 +124,16 @@ export async function createApp(
     );
   }
 
+  const readerDb = env.reader.databaseUrl
+    ? await createDbClient(env.reader.databaseUrl, { poolMax: env.dbPoolMax })
+    : undefined;
+  if (readerDb) await migrate(readerDb, MIGRATION_SETS);
+
   const services = createServices({
     db,
     sessionTtlHours: env.auth.sessionTtlHours,
     storage: createLocalFileStorage(env.uploadsDir),
-    reader: env.reader,
+    reader: { ...env.reader, db: readerDb },
     llm: {
       defaultProvider: env.llm.defaultProvider,
       getClient: (provider, o) => createLlmClient(provider, env.llm, o),
@@ -268,7 +275,7 @@ export async function createApp(
   // a host that sleeps when idle: the first page after a start does not wait for the render's code
   if (ssr === 'dist' && source) preloadAfterFirstReply(server, source);
 
-  return { env, log, db, services, server, dev };
+  return { env, log, db, readerDb, services, server, dev };
 }
 
 /* Bot and agent protection (the template's default; infra/http/shield.ts): scanners, attack tools and AI

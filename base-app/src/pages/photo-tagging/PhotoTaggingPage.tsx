@@ -24,6 +24,7 @@ import {
   fieldsProblem,
   type Reading,
   valueText,
+  visitorLimits,
 } from '~/core/utils';
 import { FieldRow } from './FieldRow';
 import { COMMON_FIELDS, PRESETS, type Preset } from './presets';
@@ -94,8 +95,9 @@ export default function PhotoTaggingPage({
   csvSink,
 }: PhotoTaggingPageProps = {}) {
   const status = useApiQuery(api.readerStatus);
-  const live = status.status === 'success' && status.data.live;
-  const samplesOnly = status.status === 'success' && !status.data.live;
+  const reader = status.status === 'success' ? status.data : undefined;
+  const live = reader?.live === true;
+  const samplesOnly = reader?.live === false;
   const [storedFields, setStoredFields] = useLocalStorage<unknown>(FIELDS_KEY, START);
   const { preset: presetId, fields } = saneChosen(storedFields);
   const [storedItems, setStoredItems] = useLocalStorage<unknown>(SAVED_KEY, []);
@@ -174,8 +176,10 @@ export default function PhotoTaggingPage({
       setPhase('read');
     } catch (err) {
       if (mine !== turn.current) return;
-      setProblem(err instanceof ApiError ? err.message : 'The photo could not be read. Try again.');
       setPhase('failed');
+      // the money ran out since the page opened: the page then says so itself, with only the samples left
+      if (err instanceof ApiError && err.code === 'reader_used_up') status.reload();
+      setProblem(err instanceof ApiError ? err.message : 'The photo could not be read. Try again.');
     }
   };
 
@@ -275,10 +279,16 @@ export default function PhotoTaggingPage({
                 </FormField>
               )
             )}
+            {live && reader.visitor && (
+              <Text size="small" tone="muted">
+                {visitorLimits(reader.visitor)}
+              </Text>
+            )}
             {samplesOnly && (
               <Notice tone="info">
-                Reading your own photos is not switched on here. The samples show answers prepared
-                by hand.
+                {reader.usedUp
+                  ? 'The AI allowance here has been used up. The samples still work, with answers prepared by hand.'
+                  : 'Reading your own photos is not switched on here. The samples show answers prepared by hand.'}
               </Notice>
             )}
             {status.status === 'error' && (
@@ -286,7 +296,7 @@ export default function PhotoTaggingPage({
                 Photo reading could not be checked. Reload to try again.
               </Notice>
             )}
-            {problem && (
+            {problem && !reader?.usedUp && (
               <Notice tone="danger">
                 <Stack gap={2} align="start">
                   <Text>{problem}</Text>

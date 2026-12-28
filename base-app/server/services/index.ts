@@ -41,8 +41,9 @@ import { createJobsService, type JobsOptions } from './jobs.ts';
 import { createNotificationsService } from './notifications.ts';
 import { createOutbox } from './outbox.ts';
 import type { Notifier, Outbox, StreamDisconnector } from './platform-deps.ts';
-import { createReader, type ReaderOptions } from './reader.ts';
+import { createReader, type ReaderOptions, USUAL_READ } from './reader.ts';
 import { createSettingsService, type Publish } from './settings.ts';
+import { createSpend, type SpendLimit } from './spend.ts';
 import { createTokenService } from './tokens.ts';
 import { createViewsService } from './views.ts';
 
@@ -68,8 +69,12 @@ export function createServices(deps: {
     /** `tracer` is given when the app traces: pass it on, so each call makes a `chat` span. */
     getClient: (provider: LlmProvider, opts?: { tracer?: Tracer }) => LlmClient;
   };
-  /** The photo reader (services/reader.ts): its model, its daily limit and the shared logins. */
-  reader?: Partial<Pick<ReaderOptions, 'model' | 'dailyMax' | 'sharedLogins'>>;
+  /** The reader (services/reader.ts): its model, its limits, the shared logins, the total it may
+      spend and, when the app's own database does not outlive a restart, one that does for its counts. */
+  reader?: Partial<Pick<ReaderOptions, 'model' | 'dailyMax' | 'sharedLogins' | 'visitor'>> & {
+    limit?: SpendLimit | undefined;
+    db?: DbClient | undefined;
+  };
   /** Where uploaded bytes go (the local disk in main.ts). */
   storage: FileStorage;
   /** Email: the transport, the From header and the base URL links are built on. Without it
@@ -161,10 +166,15 @@ export function createServices(deps: {
       : {}),
   });
   const rateStore = deps.rateStore ?? databaseRateStore({ db, log, ...now });
+  const { limit: spendLimit, db: readerDb, ...readerOptions } = deps.reader ?? {};
+  const readerRates = readerDb ? databaseRateStore({ db: readerDb, log, ...now }) : rateStore;
   registerHousekeeping(jobs, db, {
     log,
     ...now,
-    sweeps: [{ name: 'rate_limit_hits', run: (at) => rateStore.sweep(at) }],
+    sweeps: [
+      { name: 'rate_limit_hits', run: (at) => rateStore.sweep(at) },
+      ...(readerDb ? [{ name: 'reader_hits', run: (at: Date) => readerRates.sweep(at) }] : []),
+    ],
   });
   // the registry holds agent access's own actions, and agent access reads the registry (to know
   // which writes may be allowed), so it is reached through a closure that runs after both exist
@@ -257,7 +267,18 @@ export function createServices(deps: {
     agents: agentAccess.revoker,
   });
   const files = createFilesService(db, { storage: deps.storage });
-  const reader = createReader({ llm, rateStore, log, dailyMax: 40, ...deps.reader });
+  const reader = createReader({
+    llm,
+    rateStore: readerRates,
+    log,
+    dailyMax: 40,
+    ...readerOptions,
+    ...(spendLimit
+      ? {
+          spend: createSpend(readerDb ?? db, { ...spendLimit, id: 'reader', usual: USUAL_READ }),
+        }
+      : {}),
+  });
 
   /* The action registry: everything a person can do, defined once (docs/AGENT-ACCESS.md). The
      agent service needs the registry to offer the assistant its tools, and the conversation

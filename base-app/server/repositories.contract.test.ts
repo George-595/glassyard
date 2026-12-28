@@ -647,6 +647,23 @@ for (const target of TEST_TARGETS) {
       });
     });
 
+    describe('spend', () => {
+      it('adds only within the limit, however many arrive at once, and settles either way', async () => {
+        const id = uniq('spend_');
+        const now = at(T0);
+        expect(await r.spend.total(id)).toBe(0);
+        const tries = await Promise.all(
+          Array.from({ length: 6 }, () => r.spend.addWithin(id, 40, 100, now)),
+        );
+        expect(tries.filter(Boolean)).toHaveLength(2);
+        expect(await r.spend.total(id)).toBe(80);
+        await r.spend.adjust(id, -30, now);
+        expect(await r.spend.total(id)).toBe(50);
+        expect(await r.spend.addWithin(id, 50, 100, now)).toBe(true);
+        expect(await r.spend.addWithin(id, 1, 100, now)).toBe(false);
+      });
+    });
+
     describe('agent: saved chats and views', () => {
       it('keeps conversations per owner, messages in order, pending state, and cascades', async () => {
         const u = await mkUser();

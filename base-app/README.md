@@ -291,8 +291,10 @@ It reads these from `base-app/.env` or the shell:
   invitation and password-reset emails point at. Development defaults to `http://localhost:$WEB_PORT`.
 - `DEMO_MODE=true` makes a public, read-only demo: the demo data is seeded even in production and
   a shared login (`demo@example.com` / `glasswork-demo`, shown on the sign-in page) can look at
-  every page and change nothing (`server/routes/demo.ts`). With `ANTHROPIC_API_KEY` set it can also read photos on
-  `/photo-tagging`, 6 an hour per visitor: put a monthly spend limit on that key's workspace first (`docs/READERS.md`). Pair it with a throwaway database.
+  every page and change nothing (`server/routes/demo.ts`). With `ANTHROPIC_API_KEY` and
+  `READER_BUDGET_USD` set, it can also use the AI on `/photo-tagging` and `/message-reply`: once every 60 seconds and
+  10 times a day per visitor, until all of them together have spent that total (`docs/READERS.md`). Pair it with a throwaway
+  database, and count the spending in one that is kept: `READER_DATABASE_URL`, a SQLite file on a small volume.
 - `DEFAULT_SKIN` (`enterprise` or `glass`, default `enterprise`): the skin a first visit gets. The
   server draws the page with it and sets the theme cookie, so later visits keep the visitor's choice.
 - `UPLOADS_DIR` (default `./data/uploads`): where uploaded files (avatars) live on disk. Persist it

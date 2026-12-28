@@ -21,7 +21,7 @@ async function main(): Promise<void> {
   // error type and fingerprint, never the message. It observes only; Node's exit is unchanged.
   watchProcess(createLogger({ level: env.logLevel }), { release: env.release });
   // 'migrate': the long-lived process applies pending migrations at boot, under the migrator's lock
-  const { log, db, services, server, dev } = await createApp(env, {
+  const { log, db, readerDb, services, server, dev } = await createApp(env, {
     schema: 'migrate',
     ssr: env.ssr,
     // a result that drifts from its declared output is logged in development, not in production
@@ -78,7 +78,7 @@ async function main(): Promise<void> {
     server.close(() => {
       void stopped
         .catch(() => undefined)
-        .then(() => db.close())
+        .then(() => Promise.all([db.close(), readerDb?.close()]))
         .catch(() => undefined)
         .then(() => process.exit(0));
     });

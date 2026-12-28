@@ -196,3 +196,9 @@ export function valueText(f: Pick<FieldDef, 'unit'>, value: FieldValue | null): 
   if (typeof value === 'number') return f.unit ? `${value} ${f.unit}` : String(value);
   return value;
 }
+
+/** What a visitor to a shared demo is told before they meet a limit. */
+export function visitorLimits(v: { everySeconds: number; perDay: number }): string {
+  const each = v.everySeconds > 0 ? `once every ${v.everySeconds} seconds and ` : '';
+  return `This is a demo: you can use the AI ${each}up to ${v.perDay} times a day.`;
+}

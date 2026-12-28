@@ -1,4 +1,5 @@
 import type { LlmProvider } from '../infra/llm/types.ts';
+import { MODEL_PRICES } from './model-prices.ts';
 
 /* Reads the server environment once, at start-up (main.ts). Defaults follow
    .env.example. An empty value counts as unset. Errors name the variable,
@@ -89,9 +90,16 @@ export interface ServerEnv {
   cronSecret?: string | undefined;
   /** Largest database pool per process (DB_POOL_MAX); 3 on Vercel, 10 elsewhere. */
   dbPoolMax: number;
-  /** The photo reader (docs/READERS.md): its Anthropic model, reads a day for everyone, and the
-      logins many strangers share, which get the small hourly limit. */
-  reader: { model?: string | undefined; dailyMax: number; sharedLogins: readonly string[] };
+  /** The reader (docs/READERS.md): its model, reads a day for everyone, the logins many strangers
+      share with the limits each visitor gets, the total it may spend, and where it counts. */
+  reader: {
+    model?: string | undefined;
+    dailyMax: number;
+    sharedLogins: readonly string[];
+    visitor: { everySeconds: number; perDay: number };
+    limit?: { model: string; budgetUsd: number } | undefined;
+    databaseUrl?: string | undefined;
+  };
   llm: {
     defaultProvider: LlmProvider;
     timeoutMs: number;
@@ -300,11 +308,7 @@ export function readServerEnv(source: Record<string, string | undefined> = proce
           .filter((o) => o !== ''),
       ]),
     ],
-    reader: {
-      model: read('READER_MODEL') ?? (provider === 'anthropic' ? DEFAULT_READER_MODEL : undefined),
-      dailyMax: wholeNumber('READER_DAILY_MAX', read('READER_DAILY_MAX'), 40, 0, 100_000),
-      sharedLogins: flag('DEMO_MODE', read('DEMO_MODE'), false) ? [DEMO_LOGIN.id] : [],
-    },
+    reader: readerSettings(read, provider, production),
     llm: {
       defaultProvider: provider,
       timeoutMs: wholeNumber(
@@ -509,6 +513,61 @@ function adminEmail(production: boolean, raw: string | undefined): string {
     throw new EnvError('ADMIN_EMAIL must be an email address');
   }
   return raw;
+}
+
+/* The reader's money rules fail closed. A public demo spends nothing until its owner names a total, a total
+   needs a model with a known price, and in production it must be counted where a restart cannot clear it. */
+function readerSettings(
+  read: (key: string) => string | undefined,
+  provider: LlmProvider,
+  production: boolean,
+): ServerEnv['reader'] {
+  const demo = flag('DEMO_MODE', read('DEMO_MODE'), false);
+  const model =
+    read('READER_MODEL') ?? (provider === 'anthropic' ? DEFAULT_READER_MODEL : undefined);
+  const databaseUrl = read('READER_DATABASE_URL');
+  const raw = read('READER_BUDGET_USD');
+  let limit: ServerEnv['reader']['limit'];
+  if (raw !== undefined) {
+    if (!/^\d{1,6}(\.\d{1,2})?$/.test(raw)) {
+      throw new EnvError('READER_BUDGET_USD must be an amount in US dollars, such as 5');
+    }
+    if (!model || !(model in MODEL_PRICES)) {
+      throw new EnvError(
+        'READER_BUDGET_USD needs a READER_MODEL with a price in config/model-prices.ts',
+      );
+    }
+    // a SQLite file may sit on a disk each deploy replaces, so a public demo must name the one that stays
+    const counts = databaseUrl ?? read('DATABASE_URL') ?? '';
+    const goes = counts.includes(':memory:') || (demo && !databaseUrl && /^sqlite:/i.test(counts));
+    if (production && goes) {
+      throw new EnvError(
+        'READER_BUDGET_USD needs a database that outlives a restart: set READER_DATABASE_URL',
+      );
+    }
+    limit = { model, budgetUsd: Number(raw) };
+  }
+  return {
+    model,
+    // a public demo with no total set does not read at all
+    dailyMax:
+      demo && !limit
+        ? 0
+        : wholeNumber('READER_DAILY_MAX', read('READER_DAILY_MAX'), 40, 0, 100_000),
+    sharedLogins: demo ? [DEMO_LOGIN.id] : [],
+    visitor: {
+      everySeconds: wholeNumber('READER_EVERY_SECONDS', read('READER_EVERY_SECONDS'), 60, 0, 3600),
+      perDay: wholeNumber(
+        'READER_VISITOR_DAILY_MAX',
+        read('READER_VISITOR_DAILY_MAX'),
+        10,
+        0,
+        1000,
+      ),
+    },
+    limit,
+    databaseUrl,
+  };
 }
 
 function setOrMissing(present: boolean): string {

@@ -5,11 +5,17 @@ import { BASELINE_PROVIDED_BY, PLATFORM_MIGRATIONS } from '@glassyard/server/pla
 import { migration001 } from './001_baseline.ts';
 import { migration002 } from './002_agent.ts';
 import { migration003 } from './003_view_as.ts';
+import { migration004 } from './004_spend.ts';
 
 export type { Migration } from '@glassyard/server/db';
 
 /* Every migration, in order. Adding one: a new NNN_name.ts file and one line here. */
-export const MIGRATIONS: readonly Migration[] = [migration001, migration002, migration003];
+export const MIGRATIONS: readonly Migration[] = [
+  migration001,
+  migration002,
+  migration003,
+  migration004,
+];
 
 /* What a database is migrated to: the app's own migrations (their ids stay bare, so a database
    migrated before namespaces existed reads the same), the package's platform tables (users,
