@@ -24,7 +24,7 @@ caps and joins, rounded corners, true proportions, no ornament, one tone.
 
 One drawing and **one line thickness, 1.5px on screen, at every size** (`icons/stroke.ts` works it out),
 so two icons side by side look like one set. It matches the 13px semibold label an icon usually sits by.
-Never pass `strokeWidth`. Five sizes; `check-rules` (`icon-sizes`) refuses the rest.
+Never pass `strokeWidth`. Five sizes; `check-rules` (`icon-sizes`) refuses any other size under 24, on one line or split over several.
 
 | Size | Where |
 |---|---|

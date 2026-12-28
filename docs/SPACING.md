@@ -23,7 +23,8 @@ fails `npm run check:craft`; a real exception carries `craft-ok: <reason>`.
 - **A hover wash steps out, the words do not.** A list row, a checkbox row or a nav link needs room round
   its words for the wash; give the row that room and move it out by the same amount (`px-2` with `-mx-2`).
 - **A control's invisible parts do not count.** A slider's groove, not its thumb's travel, meets the edge.
-- The top bar and the page share one edge: 24px, 16px on a phone.
+- On a desktop the top bar and the page share one edge, 24px. On a phone the page keeps 16px and the bar 12px,
+  because its round buttons carry their own space.
 
 ## Space between
 
@@ -45,4 +46,5 @@ The gap inside a group is always smaller than the gap round it: that is what say
 
 ## Headings side by side
 
-Titles in cards that share a row sit on one line, with or without a button beside them.
+Titles in cards that share a row sit on one line, with or without a button beside them (`Section` does this for a
+button up to 36px, the default).

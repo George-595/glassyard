@@ -154,7 +154,7 @@ export function AuthLayout({
       <div
         className={cn(
           'ui-auth-panel flex min-w-0 flex-col justify-center p-6 sm:p-10',
-          'glass:w-full glass:max-w-md glass:rounded-xl glass:border glass:border-solid glass:border-border glass:bg-surface glass-chrome glass:[box-shadow:var(--elev-3)]',
+          'glass:w-full glass:max-w-md glass:rounded-lg glass:border glass:border-solid glass:border-border glass:bg-surface glass-chrome glass:[box-shadow:var(--elev-3)]',
         )}
       >
         <Stack gap={6} className="mx-auto w-full max-w-sm">

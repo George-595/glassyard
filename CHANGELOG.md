@@ -8,7 +8,7 @@ with the fix. `glassyard`, `@glassyard/ui`, `@glassyard/server` and `@glassyard/
 Spacing, edges and corners now follow one page of rules, `docs/SPACING.md`, and icons another, `ICONS.md`. Nothing in your code has to change, but
 most screens move by a few pixels, so look at yours after you upgrade.
 
-- Every surface has the same corner: `KpiTile`, `StatTile` and the `DataTable` frame match `Card` (14px), and the
+- Surfaces have the same corner: `KpiTile`, `StatTile`, the `DataTable` frame and the glass sign-in card match `Card` (14px), and the
   figures in a `KpiTile` start on the same line as the words in a `Card`. Boxes drawn inside a card are no longer
   rounder than the card.
 - `DataTable`: the header and the row lines reach the frame's left edge. They started 3px in. A sticky header has
@@ -21,9 +21,9 @@ most screens move by a few pixels, so look at yours after you upgrade.
 - `PasswordInput`: Show / Hide sits inside the field, and `PasswordStrength` is as wide as the field.
 - `ActivityHeatmap`: the weekday names stay in view while the weeks scroll. They could be cut in half.
 - `TimeField` shows 09:30 as one time, and the hours under `TimeRange` stay inside it.
-- Titles in cards side by side are level, with or without a button beside them.
+- `Section`: titles side by side are level, with or without a button (up to the default 36px) beside them.
 - **Icons have one line thickness, 1.5px, at every size.** It used to follow the size, from 1px to 1.8px. The kit's
-  icons now come in five sizes: 12, 14, 16, 18 and 24. Drop any `strokeWidth` you pass to `Icon`.
+  small icons now come in five sizes: 12, 14, 16, 18 and 24. A bigger one is a drawing, and its line grows with it. Drop any `strokeWidth` you pass to `Icon`.
 - **Every figure is in the sans.** `UsageMeter` still set its amounts in the monospace. Tabular numerals line up in a
   column without it. Keep `Num mono` for codes and ids.
 - `buttonAttrs` takes a third argument, `'start'`, for button links stacked in a column.

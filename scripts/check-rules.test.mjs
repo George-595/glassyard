@@ -190,4 +190,7 @@ test('icon-sizes: the five sizes and drawings pass; other sizes and a line thick
     '<Icon name="x" strokeWidth={3} />',
   ])
     assert.equal(badIcon(bad), true, bad);
+  assert.equal(badIcon('<Icon', '  name="x"\n  strokeWidth={3}\n/>'), true, 'a split tag');
+  assert.equal(badIcon('<Icon', '  name="x"\n  size={15}\n/>'), true, 'a split tag');
+  assert.equal(badIcon('<p>', '<Icon name="x" size={15} />'), false, 'reported on its own line');
 });

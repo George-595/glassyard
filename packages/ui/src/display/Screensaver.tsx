@@ -340,7 +340,7 @@ export function Screensaver({
       <div
         data-slot="content"
         style={{ transform: `translate(${dx}px, ${dy}px)` }}
-        className="max-w-[90vw] rounded-xl border border-solid border-border bg-surface-solid px-8 py-6 text-center text-fg forced-colors:border-[CanvasText]"
+        className="max-w-[90vw] rounded-lg border border-solid border-border bg-surface-solid px-8 py-6 text-center text-fg forced-colors:border-[CanvasText]"
       >
         {children}
       </div>

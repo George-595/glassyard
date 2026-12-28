@@ -47,7 +47,7 @@ export function StopGlyph(props: GlyphProps) {
 
 export function SpinnerGlyph(props: GlyphProps) {
   return (
-    <Glyph {...props} strokeWidth={3}>
+    <Glyph {...props}>
       <circle cx="12" cy="12" r="9" className="opacity-25" />
       <path d="M21 12a9 9 0 0 0-9-9" />
     </Glyph>
