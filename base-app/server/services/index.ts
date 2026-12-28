@@ -41,7 +41,7 @@ import { createJobsService, type JobsOptions } from './jobs.ts';
 import { createNotificationsService } from './notifications.ts';
 import { createOutbox } from './outbox.ts';
 import type { Notifier, Outbox, StreamDisconnector } from './platform-deps.ts';
-import { createReader, LARGEST_READ, type ReaderOptions } from './reader.ts';
+import { createReader, type ReaderOptions, USUAL_READ } from './reader.ts';
 import { createSettingsService, type Publish } from './settings.ts';
 import { createSpend, type SpendLimit } from './spend.ts';
 import { createTokenService } from './tokens.ts';
@@ -275,7 +275,7 @@ export function createServices(deps: {
     ...readerOptions,
     ...(spendLimit
       ? {
-          spend: createSpend(readerDb ?? db, { ...spendLimit, id: 'reader', call: LARGEST_READ }),
+          spend: createSpend(readerDb ?? db, { ...spendLimit, id: 'reader', usual: USUAL_READ }),
         }
       : {}),
   });

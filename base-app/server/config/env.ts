@@ -537,7 +537,10 @@ function readerSettings(
         'READER_BUDGET_USD needs a READER_MODEL with a price in config/model-prices.ts',
       );
     }
-    if (production && (databaseUrl ?? read('DATABASE_URL') ?? '').includes(':memory:')) {
+    // a SQLite file may sit on a disk each deploy replaces, so a public demo must name the one that stays
+    const counts = databaseUrl ?? read('DATABASE_URL') ?? '';
+    const goes = counts.includes(':memory:') || (demo && !databaseUrl && /^sqlite:/i.test(counts));
+    if (production && goes) {
       throw new EnvError(
         'READER_BUDGET_USD needs a database that outlives a restart: set READER_DATABASE_URL',
       );

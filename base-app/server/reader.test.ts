@@ -124,7 +124,7 @@ describe('POST /api/readings/photo', () => {
 });
 
 describe('a total in money', () => {
-  // $0.12 is set aside for each read on this model, and the recorded one costs $0.02
+  // up to about $0.06 is set aside for each of these reads, and the recorded one costs $0.02
   const model = 'claude-sonnet-5-6';
   const spent = async () => createRepositories(app.db).spend.total('reader');
   const costing = (outputTokens: number, as = model) => {
@@ -137,7 +137,7 @@ describe('a total in money', () => {
   };
 
   it('counts what each read did cost, and stops before the total can be passed', async () => {
-    await start({ limit: { model, budgetUsd: 0.15 } });
+    await start({ limit: { model, budgetUsd: 0.09 } });
     costing(1_000);
     expect((await read()).status).toBe(200);
     expect(await spent()).toBe(20_000);
@@ -151,29 +151,43 @@ describe('a total in money', () => {
   });
 
   it('holds when many arrive at once', async () => {
-    await start({ limit: { model, budgetUsd: 0.25 } });
+    await start({ limit: { model, budgetUsd: 0.15 } });
     costing(4_000);
     const all = await Promise.all(Array.from({ length: 8 }, () => read()));
     expect(app.llmCalls.length).toBeLessThanOrEqual(3);
     expect(all.filter((r) => r.status === 429)).toHaveLength(8 - app.llmCalls.length);
-    expect(await spent()).toBeLessThanOrEqual(250_000);
+    expect(await spent()).toBeLessThanOrEqual(150_000);
   });
 
   it('keeps the most a read can cost when what it did cost is not known', async () => {
     await start({ limit: { model, budgetUsd: 5 } });
     costing(1_000, 'some-fallback');
     expect((await read()).status).toBe(200);
-    expect(await spent()).toBe(120_000);
+    const held = await spent();
+    expect(held).toBeGreaterThan(40_000); // the whole reply alone, and more than the $0.02 it says
     app.llm.reply = async () => {
       throw new LlmError('timeout', 'anthropic', 'too slow');
     };
     expect((await read()).status).toBe(504);
-    expect(await spent()).toBe(240_000);
+    expect(await spent()).toBe(2 * held);
     app.llm.reply = async () => {
       throw new LlmError('http', 'anthropic', 'bad picture', 400);
     };
     expect((await read()).status).toBe(502);
-    expect(await spent()).toBe(240_000);
+    expect(await spent()).toBe(2 * held);
+  });
+
+  it('sets aside more for text that is many tokens a letter', async () => {
+    await start({ limit: { model, budgetUsd: 0.12 } });
+    const options = Array.from({ length: 30 }, (_, i) => `${'𒀀'.repeat(18)}${i}`);
+    const fields = Array.from({ length: 12 }, (_, i) => ({
+      id: `f${i}`,
+      label: `Field ${i}`,
+      kind: 'choice',
+      options,
+    }));
+    expect((await json(await read({ photo: PHOTO, fields }))).error.code).toBe('reader_used_up');
+    expect(app.llmCalls).toHaveLength(0);
   });
 
   it('remembers across a restart, with the counts, in the reader’s own database', async () => {

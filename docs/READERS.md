@@ -54,17 +54,17 @@ tokens (28 px patches). What a whole read costs is **not measured yet**: the mod
 billed as output, so do not quote a price until real reads are in the log (`reader.read`).
 
 1. The key is only ever in the server's environment, and no page or reply holds it.
-2. Each reply is capped at 4,000 tokens (thinking included) and a set at 12 fields, so one read costs at most about
-   $0.12 on the default model, even for a caller who skips the browser's resizing (4,784 image tokens at most).
-3. **A total in money**: `READER_BUDGET_USD` is the most all reads together may ever cost. The most one read can cost is
-   set aside before the call and swapped for what it did cost afterwards (`server/services/spend.ts`), in one database
+2. Each reply is capped at 4,000 tokens (thinking included) and a set at 12 fields, so an ordinary read costs at most
+   about $0.08 on the default model. A photo is 4,784 tokens at most, even for a caller who skips the browser's resizing.
+3. **A total in money**: `READER_BUDGET_USD` is the most all reads together may ever cost. The most this read can cost, from
+   the bytes sent, is set aside before the call and swapped for what it did cost afterwards (`server/services/spend.ts`), in one database
    statement, so many at once cannot pass it. A read whose cost is not known keeps the larger figure. When another
    read would not fit, both pages say so and show the samples. To allow more, raise the figure. A spend limit on the
    key's workspace in the Claude Console is a good second lock; the app does not rely on one.
 4. Counts, each kept in the database. On a public demo (`DEMO_MODE`), per visitor address: one read every 60 seconds
    (`READER_EVERY_SECONDS`) and 10 a day (`READER_VISITOR_DAILY_MAX`). Otherwise 60 an hour per person. For everyone:
    `READER_DAILY_MAX` a day (default 40). Every call that reaches the provider counts, even one it refuses.
-   A demo that keeps its data in memory must name a database that outlives a restart in `READER_DATABASE_URL` (a SQLite file
+   A demo on SQLite must name a database that outlives a restart in `READER_DATABASE_URL` (a SQLite file
    on a small volume will do), or the server refuses to start with a total set. With no total set a public demo reads nothing.
 5. The demo login stays read-only except for the reader's two paths. Its assistant stays off.
 6. With no key, or over a limit, the sample photos still show a prepared answer, marked as one.

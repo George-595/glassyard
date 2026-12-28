@@ -197,10 +197,10 @@ export default function MessageReplyPage() {
       if (mine === turn.current) show(next, 'model', { message, fields });
     } catch (err) {
       if (mine !== turn.current) return;
-      setProblem(err instanceof ApiError ? err.message : 'No reply was drafted. Try again.');
       setPhase('failed');
-      // the money ran out since the page opened: only the samples are left
+      // the money ran out since the page opened: the page then says so itself, with only the samples left
       if (err instanceof ApiError && err.code === 'reader_used_up') status.reload();
+      setProblem(err instanceof ApiError ? err.message : 'No reply was drafted. Try again.');
     }
   };
 
@@ -304,7 +304,7 @@ export default function MessageReplyPage() {
                 Live replies could not be checked. Reload to try again.
               </Notice>
             )}
-            {problem && <Notice tone="danger">{problem}</Notice>}
+            {problem && !reader?.usedUp && <Notice tone="danger">{problem}</Notice>}
           </>
         }
         resultsTitle="Reply"

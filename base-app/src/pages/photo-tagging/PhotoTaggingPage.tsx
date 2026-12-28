@@ -176,10 +176,10 @@ export default function PhotoTaggingPage({
       setPhase('read');
     } catch (err) {
       if (mine !== turn.current) return;
-      setProblem(err instanceof ApiError ? err.message : 'The photo could not be read. Try again.');
       setPhase('failed');
-      // the money ran out since the page opened: only the samples are left
+      // the money ran out since the page opened: the page then says so itself, with only the samples left
       if (err instanceof ApiError && err.code === 'reader_used_up') status.reload();
+      setProblem(err instanceof ApiError ? err.message : 'The photo could not be read. Try again.');
     }
   };
 
@@ -296,7 +296,7 @@ export default function PhotoTaggingPage({
                 Photo reading could not be checked. Reload to try again.
               </Notice>
             )}
-            {problem && (
+            {problem && !reader?.usedUp && (
               <Notice tone="danger">
                 <Stack gap={2} align="start">
                   <Text>{problem}</Text>

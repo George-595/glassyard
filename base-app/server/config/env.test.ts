@@ -338,6 +338,8 @@ describe('the reader', () => {
       READER_BUDGET_USD,
     };
     expect(() => readServerEnv(memory)).toThrow('outlives a restart');
+    const file = { ...memory, DEMO_MODE: 'true', DATABASE_URL: 'sqlite:./app.db' };
+    expect(() => readServerEnv(file)).toThrow('READER_DATABASE_URL');
     const kept = { ...memory, READER_DATABASE_URL: 'sqlite:///data/reader.db' };
     expect(readServerEnv(kept).reader.databaseUrl).toBe('sqlite:///data/reader.db');
   });

@@ -14,7 +14,7 @@ import { type Draft, draftSchema, readDraft } from '../../lib/reply.ts';
 import type { SessionUser } from '../../shared/api.ts';
 import { type LlmBlock, LlmError } from '../infra/llm/types.ts';
 import { ServiceError } from './errors.ts';
-import type { Settle, Spend } from './spend.ts';
+import type { CallSize, Settle, Spend } from './spend.ts';
 
 /* The reader: something messy in, one checked value per chosen field out (docs/READERS.md). Every read is
    a paid call, so it is counted first: per person and address, for everyone each day, and against a total
@@ -57,9 +57,24 @@ export const READS_PER_HOUR = 60;
 export const VISITOR_LIMITS: VisitorLimits = { everySeconds: 60, perDay: 10 };
 /** Thinking counts towards this too. It bounds what one read can cost. */
 const MAX_TOKENS = 4_000;
-/** The most one read can use: a full set of fields twice over, a full message and price list, or a photo
-    at its largest. What a budget sets aside before each call. */
-export const LARGEST_READ = { inputTokens: 40_000, outputTokens: MAX_TOKENS } as const;
+/** The most tokens a photo is, at the largest size the model looks at. */
+const PHOTO_TOKENS = 4_784;
+/** What a budget must still hold for the pages to offer a read. */
+export const USUAL_READ: CallSize = { inputTokens: 20_000, outputTokens: MAX_TOKENS };
+
+interface Call {
+  system: string;
+  content: LlmBlock[];
+  schema: Record<string, unknown>;
+}
+/** The most a call can use. A token is never less than a byte, so text of any script is bounded by its bytes. */
+function mostOf(call: Call): CallSize {
+  const text = call.content.map((b) => (b.type === 'text' ? b.text : ''));
+  const bytes = Buffer.byteLength([call.system, ...text, JSON.stringify(call.schema)].join(''));
+  const photos = call.content.filter((b) => b.type === 'image').length;
+  // 1,000 more for what the provider adds around a schema
+  return { inputTokens: bytes + photos * PHOTO_TOKENS + 1_000, outputTokens: MAX_TOKENS };
+}
 
 const PHOTO_SYSTEM = `You fill in a form about one photo for a person who will check your answers.
 
@@ -108,7 +123,7 @@ export function createReader(o: ReaderOptions) {
   const visitor = o.visitor ?? VISITOR_LIMITS;
 
   /** Counts a read, or refuses it: what was already counted is given back, so a refusal costs nothing. */
-  async function admit(user: SessionUser, ip: string): Promise<Admitted> {
+  async function admit(user: SessionUser, ip: string, call: Call): Promise<Admitted> {
     const who = `${user.id} ${visitorKey(ip)}`;
     const mine = shared.has(user.id)
       ? [
@@ -163,7 +178,7 @@ export function createReader(o: ReaderOptions) {
       }
       hits.push(hit);
     }
-    const settle = o.spend ? await o.spend.reserve() : async () => undefined;
+    const settle = o.spend ? await o.spend.reserve(mostOf(call)) : async () => undefined;
     if (!settle) {
       await undo();
       throw new ServiceError(
@@ -179,7 +194,7 @@ export function createReader(o: ReaderOptions) {
   async function ask<T>(
     who: { user: SessionUser; ip: string },
     fields: readonly FieldDef[],
-    call: { system: string; content: LlmBlock[]; schema: Record<string, unknown> },
+    call: Call,
     parse: (text: string) => T | null,
   ): Promise<T> {
     const problem = fieldsProblem(fields);
@@ -191,7 +206,7 @@ export function createReader(o: ReaderOptions) {
         'Live reading is not set up on this server.',
       );
     }
-    const { undo, settle } = await admit(who.user, who.ip);
+    const { undo, settle } = await admit(who.user, who.ip, call);
     let settled = false;
     try {
       const reply = await o.llm.complete({
