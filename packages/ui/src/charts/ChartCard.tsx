@@ -77,7 +77,7 @@ function ErrorBody({ children }: { children: ReactNode }) {
   return (
     <div
       role="alert"
-      className="ui-chart-card-state ui-chart-card-error min-w-0 rounded-xs border border-down px-4 py-3.5 text-[13px] leading-normal text-fg"
+      className="ui-chart-card-state ui-chart-card-error min-w-0 rounded-md border border-down p-3 text-[13px] leading-normal text-fg"
     >
       {children}
     </div>

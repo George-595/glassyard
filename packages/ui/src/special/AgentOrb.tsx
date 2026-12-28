@@ -68,7 +68,7 @@ export function AgentOrb({
       </span>
       {state === 'done' && (
         <span className="ui-orb-mark text-on-primary">
-          <Icon name="check" size={size === 'lg' ? 34 : size === 'md' ? 22 : 16} strokeWidth={3} />
+          <Icon name="check" size={size === 'lg' ? 34 : size === 'md' ? 24 : 16} />
         </span>
       )}
     </span>

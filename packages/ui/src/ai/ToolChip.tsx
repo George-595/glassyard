@@ -228,7 +228,7 @@ export function ToolTimeline({
             <span aria-hidden="true" className="relative flex justify-center">
               <span
                 className={cn(
-                  'z-[1] mt-[7px] size-2.5 rounded-full border-2 border-solid',
+                  'z-[1] mt-1.5 size-2.5 rounded-full border-2 border-solid',
                   step.status === 'failed'
                     ? 'border-danger bg-danger-soft'
                     : step.status === 'running'

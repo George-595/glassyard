@@ -79,7 +79,7 @@ export function Thinking({
           aria-controls={panelId}
           onClick={toggle}
           className={cn(
-            'inline-flex min-h-6 cursor-pointer items-center gap-1.5 rounded-sm border-0 bg-transparent px-1 py-0.5 font-sans text-[13px] leading-[1.3] text-fg-muted',
+            '-ms-1 inline-flex min-h-6 cursor-pointer items-center gap-1.5 rounded-sm border-0 bg-transparent px-1 py-0.5 font-sans text-[13px] leading-[1.3] text-fg-muted',
             'hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]',
           )}
         >
@@ -97,7 +97,7 @@ export function Thinking({
           </TextShimmer>
         </button>
       ) : (
-        <span className="inline-flex min-h-6 items-center gap-1.5 px-1 py-0.5 font-sans text-[13px] leading-[1.3]">
+        <span className="inline-flex min-h-6 items-center gap-1.5 py-0.5 font-sans text-[13px] leading-[1.3]">
           <TextShimmer active={active}>
             {text}
             {seconds}
@@ -105,7 +105,7 @@ export function Thinking({
         </span>
       )}
       {steps && steps.length > 0 && (
-        <ol className="ui-thinking-steps m-0 mt-1 ms-1 flex list-none flex-col gap-1 p-0 font-sans text-[13px]">
+        <ol className="ui-thinking-steps m-0 mt-1 flex list-none flex-col gap-1 p-0 font-sans text-[13px]">
           {steps.map((st) => {
             const running = st.status === 'active';
             return (
@@ -140,7 +140,7 @@ export function Thinking({
         <div
           id={panelId}
           hidden={!open}
-          className="mt-1 ms-2.5 whitespace-pre-wrap border-0 border-s-2 border-solid border-border ps-3 font-sans text-[13px] leading-normal text-fg-muted"
+          className="mt-1 ms-1.5 whitespace-pre-wrap border-0 border-s-2 border-solid border-border ps-3 font-sans text-[13px] leading-normal text-fg-muted"
         >
           {children}
         </div>

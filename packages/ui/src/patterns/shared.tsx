@@ -43,7 +43,8 @@ export function renderTarget(p: TargetProps, className: string, children: ReactN
   return <div className={className}>{children}</div>;
 }
 
-/** The classes of a row: a roomy target. */
+/** The classes of a row: a roomy target. Its hover wash needs 8px around the words, so the list
+    steps out by the same 8px (`-mx-2`): the words line up with the heading above them. */
 export const ROW_TARGET =
   'flex w-full min-h-11 pointer-coarse:min-h-12 items-center gap-3 rounded-md border-0 bg-transparent px-2 py-2 text-start font-sans text-fg no-underline';
 /** Added when the row is interactive: role hover and pressed, the focus ring. */

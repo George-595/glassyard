@@ -88,9 +88,14 @@ function ratioOf(value: KpiTileProps['value'], previous: number | undefined): nu
 }
 
 const surface = cn(
-  'ui-kpi relative m-0 block rounded-md border border-solid border-border bg-surface text-fg',
+  'ui-kpi relative m-0 block rounded-lg border border-solid border-border bg-surface text-fg',
   '[box-shadow:var(--elev-card)]',
 );
+
+/* 16px at the sides like a Card, and 12px once the tile is under 175px (two in a row on a phone),
+   where a label such as "Items you collected" would otherwise take a second line and push its
+   figure below its neighbour's. A percentage here is the tile's own width. */
+const TILE_INSET = 'px-[clamp(0.75rem,calc(100%-9.8125rem),1rem)]';
 
 const labelClasses = 'ui-kpi-label m-0 font-sans text-[13px] leading-[1.3] font-semibold ';
 
@@ -108,7 +113,7 @@ function TileLabel({
     <>
       {icon && (
         <span className="ui-kpi-icon mr-1.5 inline-flex align-middle" aria-hidden="true">
-          {typeof icon === 'string' ? <Icon name={icon as IconName} size={13} /> : icon}
+          {typeof icon === 'string' ? <Icon name={icon as IconName} size={14} /> : icon}
         </span>
       )}
       {label}
@@ -246,7 +251,7 @@ export function KpiTile({
   return (
     <LiquidGlass
       {...props}
-      // the label sits 13px in: keep the thinned rim band narrower than that
+      // the label sits 16px in: keep the thinned rim band narrower than that
       band={8}
       data-interactive={interactive || undefined}
       className={cn(
@@ -259,7 +264,7 @@ export function KpiTile({
       {/* h-full: in a grid row the tile is taller than its content, and the stretched link
           (positioned against the nearest wrapper) has to cover all of it, not just the content */}
       <PointerLight className="ui-kpi-fx h-full rounded-[inherit]">
-        <div className="flex h-full flex-col gap-1.5 px-[13px] py-3">
+        <div className={cn('flex h-full flex-col gap-1.5 py-4', TILE_INSET)}>
           <p className={cn(labelClasses, 'text-fg-subtle')}>
             <TileLabel label={label} icon={icon} href={href} onClick={onClick} />
           </p>
@@ -332,7 +337,7 @@ export function KpiTileSkeleton({
       className={cn(surface, 'ui-kpi-skeleton', className)}
     >
       {label && <span className="ui-sr-only">Loading {label}…</span>}
-      <div className="flex h-full flex-col gap-1.5 px-[13px] py-3" aria-hidden="true">
+      <div className={cn('flex h-full flex-col gap-1.5 py-4', TILE_INSET)} aria-hidden="true">
         <div className={labelClasses}>
           <Skeleton radius="sm" width="40%" className={bar} />
         </div>

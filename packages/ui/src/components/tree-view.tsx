@@ -99,17 +99,11 @@ function Rows({ nodes, checkable }: { nodes: readonly TreeNode[]; checkable: boo
           )}
           {checkable && (
             <TreeItemCheckbox className="ui-tree-check inline-flex size-4 shrink-0 items-center justify-center rounded-xs border border-solid border-border-input bg-surface-solid text-on-primary data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary">
-              <Icon
-                name="check"
-                size={12}
-                className="hidden group-data-checked/ti:inline-block"
-                strokeWidth={3}
-              />
+              <Icon name="check" size={12} className="hidden group-data-checked/ti:inline-block" />
               <Icon
                 name="minus"
                 size={12}
                 className="hidden group-data-indeterminate/ti:inline-block"
-                strokeWidth={3}
               />
             </TreeItemCheckbox>
           )}
@@ -125,14 +119,14 @@ function Rows({ nodes, checkable }: { nodes: readonly TreeNode[]; checkable: boo
               <>
                 {/* wrapped: .ui-icon's own display would beat `hidden` and show both */}
                 <span className="inline-flex group-data-expanded/ti:hidden">
-                  <Icon name="folder" size={15} />
+                  <Icon name="folder" size={16} />
                 </span>
                 <span className="hidden group-data-expanded/ti:inline-flex">
-                  <Icon name="folder-open" size={15} />
+                  <Icon name="folder-open" size={16} />
                 </span>
               </>
             ) : (
-              <Icon name={n.icon ?? 'file'} size={15} />
+              <Icon name={n.icon ?? 'file'} size={16} />
             )}
           </span>
           <span className="min-w-0 flex-1 truncate">{n.label}</span>

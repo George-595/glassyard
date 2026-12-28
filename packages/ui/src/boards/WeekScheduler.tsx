@@ -604,7 +604,7 @@ export function WeekScheduler({
     <section
       aria-label={label}
       className={cn(
-        'ui-week flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-solid border-border bg-surface font-sans [box-shadow:var(--elev-card)] glass-chrome',
+        'ui-week flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-solid border-border bg-surface font-sans [box-shadow:var(--elev-card)] glass-chrome',
         className,
       )}
     >

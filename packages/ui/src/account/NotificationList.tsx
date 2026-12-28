@@ -241,7 +241,7 @@ export function NotificationList<T extends NotificationEntry = NotificationEntry
           className,
         )}
       >
-        <Icon name="bell" size={20} className="text-fg-muted" />
+        <Icon name="bell" size={18} className="text-fg-muted" />
         <p className="m-0 text-fg [font:var(--t-body)]">
           <span className="font-semibold">{emptyTitle}</span>
         </p>

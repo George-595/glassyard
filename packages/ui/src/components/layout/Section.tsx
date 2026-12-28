@@ -44,7 +44,8 @@ export function Section({
     >
       <header
         className={cn(
-          'ui-section-header flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-2',
+          'ui-section-header flex min-w-0 flex-wrap justify-between gap-x-4 gap-y-5',
+          description && !hideTitle ? 'items-end' : 'items-baseline',
           hideTitle && !actions && 'ui-sr-only',
         )}
       >
@@ -63,8 +64,14 @@ export function Section({
             </Text>
           )}
         </div>
+        {/* a button is taller than the title: it shares the title's baseline and reaches 8px above
+            it, so a button of up to 36px never pushes the title down, and titles in cards side by
+            side stay on one line with or without one (wrapped, gap-y repays the 8px). The invisible
+            first character gives the row a text baseline, whatever the button starts with. */}
         {actions && (
-          <div className="ui-section-actions flex flex-wrap items-center gap-2">{actions}</div>
+          <div className="ui-section-actions -mt-2 before:-me-2 before:content-['\200b'] flex flex-wrap items-center gap-2">
+            {actions}
+          </div>
         )}
       </header>
       {children}

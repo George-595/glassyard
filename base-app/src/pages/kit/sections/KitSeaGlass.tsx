@@ -234,7 +234,7 @@ export function SeaGlassSection() {
                     tint="amber"
                     aria-label="New item"
                   >
-                    <Icon name="plus" size={20} />
+                    <Icon name="plus" size={18} />
                   </SeaGlass>
                 </Stack>
               </Grid>

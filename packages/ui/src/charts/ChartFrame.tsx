@@ -173,7 +173,7 @@ export function ChartEmpty({ children = 'No data to show.' }: { children?: React
   return (
     <p
       className={cn(
-        'ui-chart-empty m-0 grid min-h-24 place-items-center rounded-xs border border-dashed border-border p-4 text-center text-fg-muted',
+        'ui-chart-empty m-0 grid min-h-24 place-items-center rounded-md border border-dashed border-border p-4 text-center text-fg-muted',
         TEXT_SMALL,
       )}
     >
@@ -310,7 +310,7 @@ function ChartTable({
   );
   return visible ? (
     <section
-      className="ui-chart-table-wrap max-h-70 overflow-auto rounded-xs border border-border focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
+      className="ui-chart-table-wrap max-h-70 overflow-auto rounded-md border border-border focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
       aria-label={`${title}: data table`}
       {...SCROLL_FOCUS}
     >
@@ -558,7 +558,7 @@ export function Readout({ state }: { state: ReadoutState | null }) {
   return (
     <div
       className={cn(
-        'ui-chart-readout pointer-events-none absolute z-[1] ml-3 flex min-w-32 flex-col gap-[3px] whitespace-nowrap rounded-sm border border-border bg-surface-solid px-2.5 py-[7px] font-sans text-[13px]/[1.4] tabular-nums text-fg [box-shadow:var(--shadow-md)]',
+        'ui-chart-readout pointer-events-none absolute z-[1] ml-3 flex min-w-32 flex-col gap-1 whitespace-nowrap rounded-sm border border-border bg-surface-solid px-2.5 py-2 font-sans text-[13px]/[1.4] tabular-nums text-fg [box-shadow:var(--shadow-md)]',
         // glass: the readout is a tooltip, which is fixed chrome over the plot, so it may frost
         'glass:bg-overlay glass-chrome',
         'data-[flip]:-ml-3 data-[flip]:-translate-x-full',

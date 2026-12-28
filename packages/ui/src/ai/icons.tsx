@@ -1,4 +1,5 @@
 import type { ReactNode, SVGProps } from 'react';
+import { iconStroke } from '../icons/stroke';
 
 /* The few glyphs the AI primitives need that the kit's Icon set lacks. Decorative: the
    control that holds one carries the accessible name. */
@@ -15,7 +16,7 @@ function Glyph({ size = 16, children, ...rest }: GlyphProps & { children: ReactN
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={iconStroke(size)}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -46,7 +47,7 @@ export function StopGlyph(props: GlyphProps) {
 
 export function SpinnerGlyph(props: GlyphProps) {
   return (
-    <Glyph {...props} strokeWidth={3}>
+    <Glyph {...props}>
       <circle cx="12" cy="12" r="9" className="opacity-25" />
       <path d="M21 12a9 9 0 0 0-9-9" />
     </Glyph>

@@ -33,7 +33,29 @@ export const SQL = new RegExp(
 export const DATA_LAYER =
   /\/(repositories|infra\/db|db|migrations)\/|(^|\/)(migrations|sql|([a-z]+-)?store|([a-z]+-)?repository|([a-z]+-)?repositories)\.(ts|mjs|js)$|^packages\/server\/src\/platform\//;
 
+/** An <Icon> or kit glyph off the size scale, or with its own line thickness. A tag starts on
+    `line`; `after` is the lines below it, for a tag the formatter split. */
+export function badIcon(line, after = '') {
+  for (const { 0: tag, index } of `${line}\n${after}`.matchAll(
+    /<(?:Icon|PlanIcon|[A-Z]\w*Glyph|Glyph)\s(?:[^>{}]|\{[^{}]*\})*>?/g,
+  )) {
+    if (index > line.length) break;
+    if (/\bstrokeWidth=/.test(tag)) return true;
+    const size = /\bsize=\{([^}]*)\}/.exec(tag)?.[1].replace(/'[^']*'/g, '') ?? '';
+    for (const [n] of size.matchAll(/\b\d+\b/g))
+      if (Number(n) < 24 && ![12, 14, 16, 18].includes(Number(n))) return true;
+  }
+  return false;
+}
+
 export const RULES = [
+  {
+    id: 'icon-sizes',
+    why: 'an icon is 12, 14, 16, 18 or 24px (bigger is a drawing) and sets no strokeWidth: the kit keeps one line thickness at every size (ICONS.md)',
+    dirs: ['packages/ui/src', 'base-app/src'],
+    files: /\.tsx$/,
+    test: (line, _prev, after) => badIcon(line, after),
+  },
   {
     id: 'lint-disable-reason',
     why: 'a lint exception says why (after "--" or in the comment line above it), or the design changes instead',
@@ -161,7 +183,7 @@ export function findAll(root) {
         const src = readFileSync(join(root, file), 'utf8');
         const lines = (rule.comments ? src : stripComments(src)).split('\n');
         lines.forEach((line, i) => {
-          if (rule.test(line, lines[i - 1] ?? ''))
+          if (rule.test(line, lines[i - 1] ?? '', lines.slice(i + 1, i + 13).join('\n')))
             out.push({ file, line: i + 1, rule: rule.id, why: rule.why });
         });
       }

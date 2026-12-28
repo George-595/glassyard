@@ -221,7 +221,7 @@ function statusText(suggestions: number, nearLimit: number | undefined, length: 
 
 function fieldClass(seaGlass: boolean): string {
   return cn(
-    'ui-input ui-textarea min-h-9 pointer-coarse:min-h-12 min-w-0 flex-1 resize-none px-3 py-[7px]',
+    'ui-input ui-textarea min-h-9 pointer-coarse:min-h-12 min-w-0 flex-1 resize-none px-3 py-2',
     seaGlass
       ? 'border-0 bg-transparent pointer-coarse:text-[16px] text-fg outline-none placeholder:text-fg-muted'
       : fieldClasses,
@@ -354,7 +354,7 @@ function AttachmentList({
               onClick={() => onRemove(a.id)}
               className="inline-grid size-7 pointer-coarse:size-12 shrink-0 cursor-pointer place-items-center rounded-sm border-0 bg-transparent text-fg-muted hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
             >
-              <Icon name="x" size={13} />
+              <Icon name="x" size={14} />
             </button>
           )}
         </li>

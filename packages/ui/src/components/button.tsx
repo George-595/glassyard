@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { type ButtonHTMLAttributes, forwardRef, type MouseEvent } from 'react';
+import { iconStroke } from '../icons/stroke';
 import { cn } from '../lib/cn';
 import { playSound, type SoundName } from '../sound';
 
@@ -203,10 +204,15 @@ export function buttonVariants({
   return cvaButton({ variant: resolveButtonLevel(variant), size });
 }
 
-/** Button classes and data attributes, for an element that is not a <button>. */
-export function buttonAttrs(variant: ButtonVariant = 'primary', size: ButtonSize = 'md') {
+/** Button classes and data attributes, for an element that is not a <button>. `align` `'start'` is for
+    links stacked in a column, whose words start on one line. */
+export function buttonAttrs(
+  variant: ButtonVariant = 'primary',
+  size: ButtonSize = 'md',
+  align: 'center' | 'start' = 'center',
+) {
   return {
-    className: cn(buttonVariants({ variant, size })),
+    className: cn(buttonVariants({ variant, size }), align === 'start' && 'justify-start'),
     'data-variant': resolveButtonLevel(variant),
     'data-size': size,
   };
@@ -222,7 +228,7 @@ function Spinner() {
         height="16"
         fill="none"
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth={iconStroke(16)}
         strokeLinecap="round"
         className="animate-spin motion-reduce:animate-none"
       >

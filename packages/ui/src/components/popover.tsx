@@ -80,7 +80,7 @@ export function Popover({
             >
               {icon && <Icon name={icon} size={14} />}
               {trigger}
-              <Icon name="chevron-down" size={13} />
+              <Icon name="chevron-down" size={14} />
             </Button>
           )
         }

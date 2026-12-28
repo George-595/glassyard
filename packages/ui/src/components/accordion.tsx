@@ -116,7 +116,7 @@ export function Accordion({
             <div
               className={cn(
                 'ui-accordion-body pb-4 font-sans text-[15px] leading-relaxed text-fg-muted',
-                it.icon ? 'ps-[3.75rem] pe-4' : 'px-4',
+                it.icon ? 'ps-15 pe-4' : 'px-4',
               )}
             >
               {it.content}

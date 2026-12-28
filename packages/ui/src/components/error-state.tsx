@@ -69,7 +69,7 @@ export function ErrorState({ what, error, onRetry, className, ...props }: ErrorS
         aria-hidden="true"
         className="mt-px inline-grid size-7 shrink-0 place-items-center rounded-full bg-danger-soft text-danger"
       >
-        <Icon name="alert" size={15} />
+        <Icon name="alert" size={16} />
       </span>
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
         <p className="ui-error-state-title m-0 font-semibold text-fg">Couldn’t load {what}.</p>
@@ -87,7 +87,7 @@ export function ErrorState({ what, error, onRetry, className, ...props }: ErrorS
                 onRetry();
               }}
             >
-              <Icon name="rotate-ccw" size={13} />
+              <Icon name="rotate-ccw" size={14} />
               Retry
             </Button>
           )}

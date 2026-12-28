@@ -127,7 +127,6 @@ export function SpendPanel() {
     fromServer(apiPaths.categories, (r: CategoriesResponse) => r.categories),
   );
   const data = q.status === 'success' ? q.data : null;
-  const total = data?.reduce((a, c) => a + c.value, 0) ?? 0;
 
   return (
     <ChartCard
@@ -143,7 +142,7 @@ export function SpendPanel() {
           title="Spend by category"
           data={data}
           valueFormat={compactMoney}
-          centerLabel={compactMoney(total)}
+          centerLabel="Total spend"
         />
       )}
     </ChartCard>

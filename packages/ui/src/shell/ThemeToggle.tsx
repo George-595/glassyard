@@ -26,7 +26,7 @@ export function ThemeToggle({ theme, onToggle, className }: ThemeToggleProps) {
       title={`Switch to ${next} mode`}
       onClick={onToggle}
     >
-      <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+      <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
     </Button>
   );
 }

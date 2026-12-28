@@ -27,6 +27,22 @@ test('the good versions pass', () => {
   assert.deepEqual(cats('const unit = scale > 0 ? width / scale : 0;', 'js'), []);
 });
 
+test('spacing and corners typed by hand', () => {
+  assert.deepEqual(cats("cn('px-[13px] py-3 gap-[3px]')"), ['off-scale', 'off-scale']);
+  assert.deepEqual(cats('<div className="sm:-mt-[7px] ps-[3.75rem]" />'), [
+    'off-scale',
+    'off-scale',
+  ]);
+  assert.deepEqual(cats("cn('rounded-[20px]', 'rounded-t-[1.25rem]')"), ['off-scale', 'off-scale']);
+  // steps, small marks, and sizes worked out from something else
+  assert.deepEqual(cats("cn('px-3 gap-1.5 rounded-lg rounded-[3px] rounded-[inherit]')"), []);
+  assert.deepEqual(
+    cats("cn('pb-[calc(1rem+env(safe-area-inset-bottom))] w-[13px] top-[3px]')"),
+    [],
+  );
+  assert.deepEqual(cats("// craft-ok: a phone's own corner\nconst c = 'rounded-[28px]';"), []);
+});
+
 test('craft-ok marks a deliberate exception on the line or the line above', () => {
   assert.deepEqual(cats("// craft-ok: a tick grows from its centre\nconst c = 'scale-0';"), []);
   assert.deepEqual(cats("const c = 'scale-0'; // craft-ok: tick"), []);

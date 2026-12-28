@@ -75,7 +75,8 @@ export function Eyebrow({ tone = 'muted', as = 'p', className, ...props }: Eyebr
 
 export interface NumProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: TextTone;
-  /** Set in the monospace family, as figures in tables and tiles are. */
+  /** Set in the monospace family: for a code or an id. Amounts and counts stay in the sans, whose
+      tabular numerals already line up in a column. */
   mono?: boolean;
 }
 

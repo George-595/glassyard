@@ -50,9 +50,9 @@ const WORD: Record<TimelineTone, string | null> = {
 };
 
 function Glyph({ tone }: { tone: TimelineTone }) {
-  if (tone === 'success') return <Icon name="check" size={13} />;
-  if (tone === 'danger') return <Icon name="x" size={13} />;
-  if (tone === 'warning') return <Icon name="alert" size={13} />;
+  if (tone === 'success') return <Icon name="check" size={14} />;
+  if (tone === 'danger') return <Icon name="x" size={14} />;
+  if (tone === 'warning') return <Icon name="alert" size={14} />;
   return <span className="size-1.5 rounded-full bg-current" />;
 }
 

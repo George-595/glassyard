@@ -68,7 +68,7 @@ function Lead({ icon }: { icon?: IconName }) {
       aria-hidden="true"
       className="inline-flex size-4 shrink-0 items-center justify-center text-fg-muted"
     >
-      {icon && <Icon name={icon} size={15} />}
+      {icon && <Icon name={icon} size={16} />}
     </span>
   );
 }
@@ -96,7 +96,7 @@ export function MenuEntries({ items }: { items: readonly MenuEntry[] }) {
           >
             <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-xs border border-solid border-border-input">
               <MenuItemIndicator className="inline-flex text-brand">
-                <Icon name="check" size={12} strokeWidth={3} />
+                <Icon name="check" size={12} />
               </MenuItemIndicator>
             </span>
             {e.label}

@@ -13,7 +13,7 @@ only with a **stated reason**, in a code comment or the PR body beside the chang
 | 4 | No monospace | code, `Kbd`, menu shortcuts, error references, hex values and one-time codes. Figures (KPIs, deltas, meters, sliders, progress, gauges, times) use the sans with `tabular-nums` (1.0.18) |
 | 5 | No em dash in copy | an empty table cell or chart value shows a dash |
 | 6 | No pills | round-by-nature controls: switch, avatar, slider thumb, count badge |
-| 7 | No borders all over the place | one edge per surface; never nest bordered surfaces |
+| 7 | No borders all over the place | one edge per surface; never nest bordered surfaces. Sizes, corners and gaps: [SPACING.md](SPACING.md) |
 | 8 | Don't animate stuff | motion that explains a change of state, always under `prefers-reduced-motion` |
 | 9 | No complex line art | |
 | 10 | No micro text under components | a hint that prevents an error. No uppercase eyebrow that repeats the title (base-app's Home dropped four, 1.0.18) |

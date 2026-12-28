@@ -193,7 +193,7 @@ function CodeBlock({ lang, text }: { lang: string; text: string }) {
           }}
           className="inline-flex min-h-6 cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent px-1.5 font-sans text-[13px] text-fg-muted hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
         >
-          {copied === 'Copied' ? <Icon name="check" size={13} /> : <CopyGlyph size={13} />}
+          {copied === 'Copied' ? <Icon name="check" size={14} /> : <CopyGlyph size={14} />}
           {copied}
           <span className="sr-only"> {lang || 'code'}</span>
         </button>

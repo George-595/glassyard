@@ -91,8 +91,9 @@ function Clock({ minutes }: { minutes: number | null }) {
 }
 
 const segments =
-  'ui-time-input inline-flex min-h-9 items-center rounded-md border border-solid border-border-input bg-surface-solid px-2.5 text-[15px] pointer-coarse:text-[16px] text-fg tabular-nums transition-[border-color,box-shadow] duration-(--dur-fast) pointer-coarse:min-h-12 focus-within:border-brand focus-within:[box-shadow:var(--ring)] data-invalid:border-danger glass:bg-surface ' +
-  '[&_[data-slot=time-input-segment]]:rounded-xs [&_[data-slot=time-input-segment]]:px-0.5 [&_[data-slot=time-input-segment]]:outline-none [&_[data-slot=time-input-segment]:focus]:bg-brand [&_[data-slot=time-input-segment]:focus]:text-on-primary [&_[data-slot=time-input-segment][data-empty]]:text-fg-muted [&_[data-slot=time-input-segment][data-type=literal]]:text-fg-muted pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:inline-flex pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:min-h-12 pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:min-w-12 pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:items-center pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:justify-center';
+  'ui-time-input inline-flex min-h-9 items-center rounded-sm border border-solid border-border-input bg-surface-solid px-2.5 text-[15px] pointer-coarse:text-[16px] text-fg tabular-nums transition-[border-color,box-shadow] duration-(--dur-fast) pointer-coarse:min-h-12 focus-within:border-brand focus-within:[box-shadow:var(--ring)] data-invalid:border-danger glass:bg-surface ' +
+  // each part is as wide as its two digits, so "09:30" reads as one time
+  '[&_input]:w-7 [&_input]:text-center [&_[data-slot=time-input-segment]]:rounded-xs [&_[data-slot=time-input-segment]]:px-0.5 [&_[data-slot=time-input-segment]]:outline-none [&_[data-slot=time-input-segment]:focus]:bg-brand [&_[data-slot=time-input-segment]:focus]:text-on-primary [&_[data-slot=time-input-segment][data-empty]]:text-fg-muted [&_[data-slot=time-input-segment][data-type=literal]]:text-fg-muted pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:inline-flex pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:min-h-12 pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:min-w-12 pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:items-center pointer-coarse:[&_[data-slot=time-input-segment]:not([data-type=literal])]:justify-center';
 
 /* A time outside min..max (either bound optional). */
 function outOfRange(m: number | null, min?: string, max?: string): boolean {
@@ -237,7 +238,7 @@ export function TimeRange({
           {overnight && ' (overnight)'}
         </output>
       </div>
-      <div id={id} className="relative h-7" aria-hidden="true">
+      <div id={id} className="relative h-10" aria-hidden="true">
         <div className="absolute inset-x-0 top-2 h-3 overflow-hidden rounded-pill bg-sunken">
           {a !== null && b !== null && (
             <>
@@ -260,7 +261,11 @@ export function TimeRange({
         {[0, 6, 12, 18, 24].map((h) => (
           <span
             key={h}
-            className="absolute top-5.5 -translate-x-1/2 text-[13px] text-fg-subtle tabular-nums first:translate-x-0 last:-translate-x-full"
+            className={cn(
+              'absolute top-5.5 text-[13px]/[1.3] text-fg-subtle tabular-nums',
+              // centred on its hour, except at the two ends, where half of it would stick out
+              h === 0 ? '' : h === 24 ? '-translate-x-full' : '-translate-x-1/2',
+            )}
             style={{ insetInlineStart: `${(h / 24) * 100}%` }}
           >
             {String(h).padStart(2, '0')}

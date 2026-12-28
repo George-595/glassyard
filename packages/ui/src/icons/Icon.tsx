@@ -1,10 +1,11 @@
 /* Icon — inline SVG icons, replacing lucide-react (no runtime dependency).
    Path data follows Lucide (https://lucide.dev, ISC licence — see
-   THIRD_PARTY_NOTICES.md): 24x24 grid, 2px round strokes, currentColor.
+   THIRD_PARTY_NOTICES.md): 24x24 grid, round strokes, currentColor.
 
    Decorative by default (aria-hidden). Pass `label` when the icon is the only
    content that names something; it then renders as role="img". */
 import type { ReactElement, SVGProps } from 'react';
+import { iconStroke } from './stroke';
 
 const ICONS = {
   check: [<path key="a" d="M20 6 9 17l-5-5" />],
@@ -624,7 +625,7 @@ export const ICON_NAMES = Object.keys(ICONS) as IconName[];
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
   name: IconName;
-  /** Pixel size of the square icon. */
+  /** Pixel size of the square icon: 12, 14, 16, 18 or 24 (ICONS.md). The line stays 1.5px at every size. */
   size?: number;
   /** Accessible name. Omit for decorative icons next to visible text. */
   label?: string;
@@ -643,7 +644,7 @@ export function Icon({ name, size = 16, label, className, ...props }: IconProps)
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={iconStroke(size)}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className ? `ui-icon ${className}` : 'ui-icon'}

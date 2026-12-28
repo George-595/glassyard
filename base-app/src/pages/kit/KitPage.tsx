@@ -144,7 +144,7 @@ export default function KitPage() {
                 <a
                   key={s.id}
                   href={hrefFor('/kit')}
-                  {...buttonAttrs(active === s.id ? 'secondary' : 'ghost', 'sm')}
+                  {...buttonAttrs(active === s.id ? 'secondary' : 'ghost', 'sm', 'start')}
                   aria-current={active === s.id ? 'location' : undefined}
                   onClick={(e) => {
                     e.preventDefault();

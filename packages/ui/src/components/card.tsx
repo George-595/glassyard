@@ -127,7 +127,7 @@ export interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
 export function CardTitle({ as = 'h3', className, ...props }: CardTitleProps) {
   return createElement(as, {
     className: cn(
-      'ui-card-title m-0 font-sans text-[15px] leading-[1.25] font-semibold text-fg',
+      'ui-card-title m-0 font-sans text-[15px] leading-[1.4] font-semibold text-fg',
       className,
     ),
     ...props,
@@ -137,7 +137,7 @@ export function CardTitle({ as = 'h3', className, ...props }: CardTitleProps) {
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn('ui-card-description m-0 text-[13px] leading-normal text-fg-subtle', className)}
+      className={cn('ui-card-description m-0 text-[13px] leading-normal text-fg-muted', className)}
       {...props}
     />
   );

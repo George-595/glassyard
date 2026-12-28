@@ -209,7 +209,7 @@ export const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(func
             'has-[:disabled]:cursor-not-allowed has-[:disabled]:border-disabled-border has-[:disabled]:bg-disabled has-[:disabled]:text-disabled-fg',
           )}
         >
-          <Glyph name="upload" size={22} className="text-fg-muted" />
+          <Glyph name="upload" size={24} className="text-fg-muted" />
           <span className="text-[13px] font-semibold text-fg">{prompt}</span>
           {hint && (
             <span id={hintId} className="text-[13px] text-fg-muted">
@@ -242,7 +242,7 @@ export const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(func
         >
           {problems.map((p) => (
             <li key={`${p.file.name}-${p.file.size}`} className="flex items-start gap-1.5">
-              <Icon name="alert" size={13} className="mt-0.5 shrink-0" />
+              <Icon name="alert" size={14} className="mt-0.5 shrink-0" />
               <span>
                 {p.file.name} {p.reason}.
               </span>
@@ -261,7 +261,7 @@ export const FileDropzone = forwardRef<HTMLInputElement, FileDropzoneProps>(func
                 <Thumb file={f} />
               ) : (
                 <span className="grid size-9 shrink-0 place-items-center text-fg-muted">
-                  <Icon name="file" size={15} />
+                  <Icon name="file" size={16} />
                 </span>
               )}
               <span className="min-w-0 flex-1 truncate">{f.name}</span>

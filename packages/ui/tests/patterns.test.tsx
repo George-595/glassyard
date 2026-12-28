@@ -847,7 +847,7 @@ describe('AuthLayout', () => {
   it('makes the form panel a glass card in the glass skin', () => {
     render(page);
     expect(classes($('.ui-auth-panel'))).toEqual(
-      expect.arrayContaining(['glass:max-w-md', 'glass:bg-surface', 'glass:rounded-xl']),
+      expect.arrayContaining(['glass:max-w-md', 'glass:bg-surface', 'glass:rounded-lg']),
     );
   });
 });

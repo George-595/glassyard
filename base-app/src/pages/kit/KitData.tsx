@@ -5,6 +5,7 @@ import {
   type BadgeVariant,
   BarChart,
   Button,
+  CardContent,
   ChartCard,
   Cluster,
   type Column,
@@ -323,9 +324,11 @@ export function EffectsSection() {
         note="A pool of light follows a mouse or pen, the edge nearest it catches the light, and one sheen crosses on arrival. Fine pointers only."
       >
         <PointerLight surface>
-          <Text size="small" tone="muted">
-            Move the pointer across this card.
-          </Text>
+          <CardContent>
+            <Text size="small" tone="muted">
+              Move the pointer across this card.
+            </Text>
+          </CardContent>
         </PointerLight>
       </KitBlock>
 

@@ -16,7 +16,7 @@ export function ActionList({ className, ...props }: ActionListProps) {
   return (
     <ul
       {...props}
-      className={cn('ui-actions m-0 flex min-w-0 list-none flex-col gap-1 p-0', className)}
+      className={cn('ui-actions m-0 -mx-2 flex min-w-0 list-none flex-col gap-1 p-0', className)}
     />
   );
 }

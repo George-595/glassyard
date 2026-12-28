@@ -163,7 +163,7 @@ function SpendCharts() {
               description="Each category's share of spend."
               data={data}
               valueFormat={money}
-              centerLabel={money(data.reduce((a, c) => a + c.value, 0))}
+              centerLabel="Total spend"
             />
           )}
         </ChartCard>

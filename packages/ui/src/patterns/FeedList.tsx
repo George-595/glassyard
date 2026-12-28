@@ -19,7 +19,7 @@ export function FeedList({ className, ...props }: FeedListProps) {
   return (
     <ul
       {...props}
-      className={cn('ui-feed m-0 flex min-w-0 list-none flex-col gap-0.5 p-0', className)}
+      className={cn('ui-feed m-0 -mx-2 flex min-w-0 list-none flex-col gap-0.5 p-0', className)}
     />
   );
 }
@@ -55,7 +55,7 @@ export function FeedItem({
       aria-hidden="true"
       className="ui-feed-icon inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-solid border-border bg-sunken text-fg-subtle"
     >
-      {typeof icon === 'string' ? <Icon name={icon as IconName} size={15} /> : icon}
+      {typeof icon === 'string' ? <Icon name={icon as IconName} size={16} /> : icon}
     </span>
   ) : null;
 

@@ -95,7 +95,7 @@ export function DirectionPad({
       aria-label={label}
       data-size={size}
       className={cn(
-        'ui-direction-pad m-0 inline-grid w-fit min-w-0 grid-cols-3 grid-rows-3 gap-1.5 rounded-xl border border-solid border-border bg-sunken p-2',
+        'ui-direction-pad m-0 inline-grid w-fit min-w-0 grid-cols-3 grid-rows-3 gap-1.5 rounded-lg border border-solid border-border bg-sunken p-2',
         'forced-colors:border-[CanvasText]',
         className,
       )}

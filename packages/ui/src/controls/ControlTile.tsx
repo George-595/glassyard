@@ -166,7 +166,7 @@ function StateLine({ id, state, words }: { id: string; state: ControlTileState; 
         state === 'failed' ? 'text-danger' : 'text-fg-muted',
       )}
     >
-      {state === 'failed' && <Icon name="alert" size={13} />}
+      {state === 'failed' && <Icon name="alert" size={14} />}
       {state === 'pending' ? <TextShimmer>{words}</TextShimmer> : words}
     </p>
   );

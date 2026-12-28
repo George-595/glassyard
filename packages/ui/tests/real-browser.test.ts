@@ -529,3 +529,22 @@ describe("the phone's menu, opened far down a long page", () => {
     );
   });
 });
+
+it('keeps the titles of sections side by side level, with or without a button', async () => {
+  await open(
+    false,
+    async (page) => {
+      await page.setViewportSize({ width: 1200, height: 700 });
+      const tops = await page.evaluate(() =>
+        [...document.querySelectorAll('.ui-section')].map(
+          (s) =>
+            (s.querySelector('h2')?.getBoundingClientRect().top ?? -1) -
+            s.getBoundingClientRect().top,
+        ),
+      );
+      expect(tops).toHaveLength(5);
+      for (const top of tops) expect(Math.abs(top)).toBeLessThan(0.5);
+    },
+    { hash: '#titles', ready: '.ui-section >> nth=4' },
+  );
+});

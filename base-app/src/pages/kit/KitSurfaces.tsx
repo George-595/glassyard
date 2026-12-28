@@ -144,9 +144,11 @@ export function CardsSection() {
             <Delta ratio={null} />
           </Cluster>
           <PointerLight surface>
-            <Text size="small" tone="muted">
-              Move the pointer over this card: a soft light follows it and the edge catches it.
-            </Text>
+            <CardContent>
+              <Text size="small" tone="muted">
+                Move the pointer over this card: a soft light follows it and the edge catches it.
+              </Text>
+            </CardContent>
           </PointerLight>
         </Stack>
       </KitBlock>

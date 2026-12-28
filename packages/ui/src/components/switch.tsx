@@ -59,7 +59,7 @@ export function Switch({
         aria-labelledby={labelId}
         aria-describedby={description ? descId : undefined}
       />
-      <span className="ui-switch-text flex flex-col gap-0.5 pt-[3px] pointer-coarse:pt-0">
+      <span className="ui-switch-text flex flex-col gap-0.5 pt-0.5 pointer-coarse:pt-0">
         <span
           id={labelId}
           className="ui-switch-label font-sans text-[13px] font-semibold leading-[1.3] text-fg"

@@ -153,14 +153,14 @@ export function ColourPicker({
   return (
     <div
       className={cn(
-        'ui-colour-picker flex w-full max-w-xs min-w-0 flex-col gap-3 rounded-xl border border-solid border-border bg-surface p-3 font-sans [box-shadow:var(--elev-card)] glass-chrome',
+        'ui-colour-picker flex w-full max-w-xs min-w-0 flex-col gap-3 rounded-lg border border-solid border-border bg-surface p-3 font-sans [box-shadow:var(--elev-card)] glass-chrome',
         className,
       )}
     >
       <span ref={probe} aria-hidden="true" className="hidden" />
       {value === null ? (
         <div
-          className="aspect-[4/3] w-full animate-pulse rounded-lg bg-sunken"
+          className="aspect-[4/3] w-full animate-pulse rounded-md bg-sunken"
           aria-hidden="true"
         />
       ) : (
@@ -173,7 +173,7 @@ export function ColourPicker({
           }}
           className="flex flex-col gap-3"
         >
-          <ColorPickerArea className="relative aspect-[4/3] w-full touch-none rounded-lg [background:var(--color-area-background)] inset-ring inset-ring-border">
+          <ColorPickerArea className="relative aspect-[4/3] w-full touch-none rounded-md [background:var(--color-area-background)] inset-ring inset-ring-border">
             <ColorPickerAreaThumb
               aria-label={`${label}: saturation and brightness`}
               className={cn(
@@ -220,13 +220,13 @@ export function ColourPicker({
           <div className="flex items-center gap-2">
             <ColorPickerInput
               aria-label={`${label} as text`}
-              className="min-h-9 min-w-0 flex-1 rounded-md border border-solid border-border-input bg-surface-solid px-2.5 font-mono text-[13px] pointer-coarse:text-[16px] text-fg outline-none pointer-coarse:min-h-12 focus:border-brand focus:[box-shadow:var(--ring)] glass:bg-surface"
+              className="min-h-9 min-w-0 flex-1 rounded-sm border border-solid border-border-input bg-surface-solid px-2.5 font-mono text-[13px] pointer-coarse:text-[16px] text-fg outline-none pointer-coarse:min-h-12 focus:border-brand focus:[box-shadow:var(--ring)] glass:bg-surface"
             />
             <ColorPickerEyeDropper
               aria-label="Pick a colour from the screen"
-              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-solid border-border bg-transparent text-fg-muted pointer-coarse:size-12 hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)] disabled:hidden"
+              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-solid border-border bg-transparent text-fg-muted pointer-coarse:size-12 hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)] disabled:hidden"
             >
-              <Icon name="pipette" size={15} />
+              <Icon name="pipette" size={16} />
             </ColorPickerEyeDropper>
           </div>
           {swatches.length > 0 && (
@@ -239,7 +239,7 @@ export function ColourPicker({
                   key={s.role}
                   value={s.value}
                   aria-label={s.role.replace('-', ' ')}
-                  className="size-7 cursor-pointer rounded-md border-0 bg-(--color-picker-color) outline-none inset-ring inset-ring-border-strong transition-[scale] duration-(--dur-fast) pointer-coarse:size-12 hover:scale-110 focus-visible:[box-shadow:var(--ring)] data-selected:ring-2 data-selected:ring-fg data-selected:ring-offset-2 data-selected:ring-offset-surface motion-reduce:transition-none"
+                  className="size-7 cursor-pointer rounded-sm border-0 bg-(--color-picker-color) outline-none inset-ring inset-ring-border-strong transition-[scale] duration-(--dur-fast) pointer-coarse:size-12 hover:scale-110 focus-visible:[box-shadow:var(--ring)] data-selected:ring-2 data-selected:ring-fg data-selected:ring-offset-2 data-selected:ring-offset-surface motion-reduce:transition-none"
                 />
               ))}
             </ColorPickerSwatches>
@@ -250,7 +250,7 @@ export function ColourPicker({
         <div className="flex items-center gap-2.5 border-0 border-t border-solid border-border-subtle pt-3">
           <span
             className={cn(
-              'inline-flex h-9 min-w-14 items-center justify-center rounded-md px-2 text-[15px] font-semibold',
+              'inline-flex h-9 min-w-14 items-center justify-center rounded-sm px-2 text-[15px] font-semibold',
               onPick,
             )}
             style={{ backgroundColor: value ?? undefined }}
@@ -281,7 +281,7 @@ function Verdict({ ok, label }: { ok: boolean; label: string }) {
         ok ? 'bg-success-soft text-fg' : 'bg-danger-soft text-fg',
       )}
     >
-      <Icon name={ok ? 'check' : 'x'} size={10} strokeWidth={3} />
+      <Icon name={ok ? 'check' : 'x'} size={12} />
       {label}
       <span className="sr-only">{ok ? ' passes' : ' fails'}</span>
     </span>

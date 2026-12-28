@@ -186,7 +186,7 @@ export function Sheet({
             />
           }
         >
-          <Icon name="x" size={15} />
+          <Icon name="x" size={16} />
         </DialogClose>
       </DialogContent>
     </DialogRoot>

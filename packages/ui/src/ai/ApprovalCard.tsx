@@ -304,7 +304,7 @@ function ApprovalHead({
         aria-hidden="true"
         className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-solid border-border bg-sunken text-fg-muted"
       >
-        <Icon name={destructive ? 'alert' : 'shield'} size={15} />
+        <Icon name={destructive ? 'alert' : 'shield'} size={16} />
       </span>
       <div className="flex min-w-0 flex-col gap-1">
         <p id={titleId} className="m-0 font-sans text-[15px] leading-[1.35] font-semibold">
@@ -385,7 +385,7 @@ function Receipt({
       tabIndex={-1}
       className="flex items-center gap-2 rounded-md bg-sunken px-3 py-2 font-sans text-[13px] focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
     >
-      <Icon name={r.icon} size={15} className={r.tone} />
+      <Icon name={r.icon} size={16} className={r.tone} />
       <span className="font-semibold">{r.word}</span>
       {note && <span className="text-fg-muted">{note}</span>}
     </div>

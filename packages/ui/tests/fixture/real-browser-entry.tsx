@@ -4,7 +4,7 @@
    a long list that opens a dialog taller than the phone; #sheet, #side, #drawer and #palette open the kit's other
    panels from the same list, and #app does it inside a whole app page.
    At #form-side, #form-bottom and #form-sticky, a sheet with a form taller than a short screen.
-   At #fields, every field that takes typing. */
+   At #fields, every field that takes typing. At #titles, sections side by side. */
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Composer } from '../../src/ai/Composer';
@@ -17,6 +17,7 @@ import { Combobox } from '../../src/components/inputs/combobox';
 import { MultiSelect, TagInput } from '../../src/components/inputs/multi-select';
 import { NumberField } from '../../src/components/inputs/number-field';
 import { OtpField } from '../../src/components/inputs/otp-field';
+import { Section } from '../../src/components/layout/Section';
 import { NativeSelect } from '../../src/components/native-select';
 import { PasswordInput } from '../../src/components/password-input';
 import { Sheet } from '../../src/components/sheet';
@@ -24,6 +25,7 @@ import { SnapDrawer } from '../../src/components/snap-drawer';
 import { Tabs } from '../../src/components/tabs';
 import { TimeField } from '../../src/components/time-field';
 import { Keypad } from '../../src/controls/Keypad';
+import { Icon } from '../../src/icons/Icon';
 import { AppShell, Topbar } from '../../src/shell/AppShell';
 import { ThemeToggle } from '../../src/shell/ThemeToggle';
 import { FrostReveal } from '../../src/special/FrostReveal';
@@ -239,6 +241,36 @@ function Fields() {
   );
 }
 
+/* Sections side by side, the way cards share a row: with no button, a small one, a full one, and two that start with an icon. */
+function Titles() {
+  return (
+    <div className="ui-app flex gap-4 p-4">
+      <Section title="None" className="w-56" />
+      <Section title="Small" className="w-56" actions={<Button size="sm">Go</Button>} />
+      <Section title="Full" className="w-56" actions={<Button>Go</Button>} />
+      <Section
+        title="Icon"
+        className="w-56"
+        actions={
+          <Button>
+            <Icon name="plus" size={16} />
+            Go
+          </Button>
+        }
+      />
+      <Section
+        title="Bare"
+        className="w-56"
+        actions={
+          <Button aria-label="Add">
+            <Icon name="plus" size={16} />
+          </Button>
+        }
+      />
+    </div>
+  );
+}
+
 const PAGES: Record<string, () => React.JSX.Element> = {
   '#shell': ScrolledColumn,
   '#tabs': WideTabs,
@@ -252,6 +284,7 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   '#palette': LongListPalette,
   '#app': LongListApp,
   '#fields': Fields,
+  '#titles': Titles,
 };
 const Shown = PAGES[location.hash] ?? Page;
 createRoot(document.getElementById('root') as HTMLElement).render(<Shown />);

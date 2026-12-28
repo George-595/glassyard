@@ -49,7 +49,7 @@ function KpiFallback() {
     <LoadingRegion label="key figures">
       <Grid cols={{ base: 1, sm: 2, lg: 4 }} gap={4}>
         {['a', 'b', 'c', 'd'].map((id) => (
-          <Skeleton key={id} height={96} radius="md" />
+          <Skeleton key={id} height={96} radius="lg" />
         ))}
       </Grid>
     </LoadingRegion>
@@ -59,7 +59,7 @@ function KpiFallback() {
 function PanelFallback({ label, height }: { label: string; height: number }) {
   return (
     <LoadingRegion label={label}>
-      <Skeleton height={height} radius="md" />
+      <Skeleton height={height} radius="lg" />
     </LoadingRegion>
   );
 }

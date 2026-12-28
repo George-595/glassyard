@@ -284,7 +284,7 @@ export default function AccountPage() {
 
   return (
     <Page title="Account" description="Your profile, password and where you're signed in.">
-      <Stack gap={6}>
+      <Stack gap={5}>
         <ProfileSection />
         <PasswordSection onChanged={sessions.reload} />
         <Panel>

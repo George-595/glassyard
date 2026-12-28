@@ -15,7 +15,7 @@ export interface MenuTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement
 }
 
 export const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(function MenuTrigger(
-  { label, icon, iconOnly = false, iconSize = 15, className, ...rest },
+  { label, icon, iconOnly = false, iconSize = 16, className, ...rest },
   ref,
 ) {
   return (

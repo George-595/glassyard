@@ -20,6 +20,11 @@ import type { DataTableApi } from './useDataTable';
 /* The pieces DataTableView is drawn from: the pinned-column layout, the virtual window, column
    resizing, and the header, body and footer cells. Internal to the data table. */
 
+/** A header that stays put needs an opaque fill (rows pass under it), and the same shade as one
+    that does not. In glass `sunken` lets light through, so there it is painted over the solid surface. */
+export const HEAD_FILL =
+  'bg-sunken glass:bg-surface-solid glass:bg-linear-to-b glass:from-sunken glass:to-sunken';
+
 const end = <T,>(c: Column<T>) => c.align === 'end' && 'text-right tabular-nums';
 
 /* Clicks that belong to a control inside the row (a checkbox, a link, a
@@ -88,7 +93,8 @@ export function useColumnLayout<T>(
   }, [headRow, pinKey, widthKey, resizable]);
   const lastPin = pinned.filter((k) => columns.some((c) => c.key === k)).at(-1);
   const pinnedKeys = new Set(pinned);
-  const stuck = (head: boolean) => cn('sticky z-[2] bg-surface-solid', head && 'z-[3]');
+  const stuck = (head: boolean) =>
+    cn('sticky z-[2] bg-surface-solid', head && ['z-[3]', HEAD_FILL]);
   const pinCls = (key: string, head = false) =>
     pinnedKeys.has(key) &&
     cn(stuck(head), key === lastPin && 'border-0 border-e border-solid border-border-strong');
@@ -178,7 +184,7 @@ export function LoadingTable({
     <>
       <div
         id={captionId}
-        className="ui-table-caption px-3.5 pt-3 pb-2 font-sans text-[15px] font-semibold leading-[1.3] text-fg"
+        className="ui-table-caption px-4 pt-3.5 pb-2.5 font-sans text-[15px] font-semibold leading-[1.3] text-fg"
       >
         {caption}
       </div>
@@ -220,6 +226,7 @@ export function SelectAllHead<T>({
       className={cn('ui-table-select w-[1%] pe-0', layout.leadCls(true))}
     >
       <Checkbox
+        className="ms-0"
         aria-label={`Select all ${count} rows`}
         checked={allOn}
         indeterminate={someOn && !allOn}
@@ -285,7 +292,7 @@ function SortButton<T>({
       onClick={(e) => table.sortBy(c.key, e.shiftKey)}
     >
       {c.header}
-      <Icon name={sortIcon(info)} size={13} />
+      <Icon name={sortIcon(info)} size={14} />
       {info && multi && (
         <>
           <span aria-hidden="true" className="tabular-nums">
@@ -389,7 +396,7 @@ export function ColumnHead<T>({
     >
       <span
         className={cn(
-          'inline-flex max-w-full items-center gap-1',
+          'inline-flex max-w-full items-center gap-1 align-middle',
           c.align === 'end' && 'flex-row-reverse',
         )}
       >
@@ -425,7 +432,7 @@ export function SpacerRow({ height }: { height: number }) {
 export function EmptyRow({ span, children }: { span: number; children: ReactNode }) {
   return (
     <TableRow>
-      <TableCell className="ui-table-empty px-3.5 py-6 text-center text-fg-subtle" colSpan={span}>
+      <TableCell className="ui-table-empty px-4 py-6 text-center text-fg-subtle" colSpan={span}>
         {children}
       </TableCell>
     </TableRow>
@@ -592,12 +599,14 @@ export function BodyRow<T>({
         data-state={on ? 'selected' : undefined}
         data-clickable={onRowClick ? '' : undefined}
         className={cn(
-          'hover:bg-hover [&>:first-child]:border-s-3',
+          'hover:bg-hover',
           onRowClick && 'cursor-pointer',
           // a selected row gets a leading accent bar, never a wash: a wash pulls
           // coloured cell text (Badge up/down) under 4.5:1; the checkbox and the
-          // bar show the state
-          on ? '[&>:first-child]:border-s-brand' : '[&>:first-child]:border-s-transparent',
+          // bar show the state. An inset shadow, not a border: with collapsed borders a 3px
+          // border on every row pushed the whole table 3px off its frame.
+          on &&
+            '[&>:first-child]:inset-shadow-[3px_0_0] rtl:[&>:first-child]:inset-shadow-[-3px_0_0] [&>:first-child]:inset-shadow-brand',
         )}
         onClick={onRowClick ? openRow : undefined}
       >
@@ -607,6 +616,7 @@ export function BodyRow<T>({
             className={cn('ui-table-select w-[1%] pe-0', o.pad, o.layout.leadCls())}
           >
             <Checkbox
+              className="ms-0"
               aria-label={`Select ${name}`}
               checked={on}
               onChange={(e) => table.selection.toggle(key, e.target.checked)}
@@ -630,7 +640,7 @@ export function BodyRow<T>({
       </TableRow>
       {open && o.renderExpanded && (
         <TableRow id={detailId} className="ui-table-detail">
-          <TableCell colSpan={o.span} className="bg-hover px-3.5">
+          <TableCell colSpan={o.span} className="bg-hover px-4">
             {o.renderExpanded(row)}
           </TableCell>
         </TableRow>

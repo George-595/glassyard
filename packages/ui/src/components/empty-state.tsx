@@ -124,7 +124,7 @@ export function SeaGlassArt({ art, size = 'md' }: { art: EmptyStateArt; size?: E
         ))}
       </svg>
       <span className="absolute inset-x-0 top-[38%] flex -translate-y-1/2 justify-center text-fg">
-        <Icon name={ART_ICON[art]} size={size === 'sm' ? 16 : 22} />
+        <Icon name={ART_ICON[art]} size={size === 'sm' ? 16 : 24} />
       </span>
     </span>
   );
@@ -179,7 +179,7 @@ export function EmptyState({
           aria-hidden="true"
         >
           {typeof icon === 'string' ? (
-            <Icon name={icon as IconName} size={size === 'sm' ? 16 : 20} />
+            <Icon name={icon as IconName} size={size === 'sm' ? 16 : 18} />
           ) : (
             icon
           )}

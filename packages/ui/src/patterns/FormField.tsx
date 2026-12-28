@@ -98,7 +98,9 @@ export function FormField({
         </Text>
       )}
       {field}
-      <div aria-live="polite" id={errId}>
+      {/* always mounted, so a new error is read; empty, it gives back the gap above it, or a field
+          in a toolbar sits 3px higher than the buttons beside it */}
+      <div aria-live="polite" id={errId} className={cn(!hasError && '-mt-1.5')}>
         {hasError && (
           <Text size="small" tone="danger" as="span" className="inline-flex items-start gap-1.5">
             <Icon name="alert" size={14} className="mt-0.5 shrink-0" />

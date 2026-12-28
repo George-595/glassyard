@@ -11,14 +11,14 @@ import { cn } from '../lib/cn';
    under prefers-reduced-motion. SkeletonSwap hands over to the real content
    with the generation reveal when it lands. In the glass skin it is the glass material: blur,
    a translucent fill and the specular rim. */
-export type SkeletonRadius = 'sm' | 'md' | 'pill' | 'circle';
+export type SkeletonRadius = 'sm' | 'md' | 'lg' | 'pill' | 'circle';
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   /** CSS width; a number is px. Default 100%. */
   width?: string | number;
   /** CSS height; a number is px. Default 1rem. */
   height?: string | number;
-  /** Corner shape. Default md. `circle` with equal width and height is an avatar. */
+  /** Corner shape. Default md; `lg` stands in for a card. `circle` with equal width and height is an avatar. */
   radius?: SkeletonRadius;
 }
 
@@ -36,6 +36,7 @@ export const skeletonVariants = cva(
       radius: {
         sm: 'rounded-sm',
         md: 'rounded-md',
+        lg: 'rounded-lg',
         pill: 'rounded-pill',
         circle: 'rounded-full',
       },
@@ -103,7 +104,7 @@ export interface SkeletonTableProps extends HTMLAttributes<HTMLDivElement> {
 const CELL_WIDTHS = ['70%', '85%', '55%', '40%', '65%', '75%'];
 
 /** A DataTable placeholder: the same frame, a header row and `rows` body rows
-    with DataTable's cell padding (9px 14px) and row height. */
+    with DataTable's side padding (16px) and row height. */
 export function SkeletonTable({
   rows = 5,
   columns = 4,
@@ -118,21 +119,20 @@ export function SkeletonTable({
     gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))`,
   };
   const cols = Array.from({ length: colCount }, (_, c) => `col-${c + 1}`);
-  const cell =
-    'flex items-center border-0 border-b border-solid border-border-subtle px-3.5 py-[9px]';
+  const cell = 'flex items-center border-0 border-b border-solid border-border-subtle px-4 py-2';
   return (
     <div
       {...props}
       aria-hidden="true"
       className={cn(
-        'ui-skeleton-table grid overflow-hidden rounded-md border border-solid border-border bg-surface',
+        'ui-skeleton-table grid overflow-hidden rounded-lg border border-solid border-border bg-surface',
         '[box-shadow:var(--elev-0)]',
         className,
       )}
       style={grid}
     >
       {cols.map((id) => (
-        <div key={`head-${id}`} className={cn(cell, 'h-[43px]')}>
+        <div key={`head-${id}`} className={cn(cell, 'h-11')}>
           <Skeleton radius="sm" height={10} width="45%" />
         </div>
       ))}
@@ -140,7 +140,7 @@ export function SkeletonTable({
         cols.map((id, c) => (
           <div
             key={`${row}-${id}`}
-            className={cn(cell, 'h-[37px]', r === rowCount - 1 && 'border-b-0')}
+            className={cn(cell, 'h-12', r === rowCount - 1 && 'border-b-0')}
           >
             <Skeleton
               radius="sm"

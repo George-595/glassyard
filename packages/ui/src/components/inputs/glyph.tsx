@@ -1,8 +1,9 @@
 import type { SVGProps } from 'react';
+import { iconStroke } from '../../icons/stroke';
 
 /* Glyphs the input components need: two the kit's Icon set lacks (upload, pencil), and a plainer
    calendar and trash than Icon's, for small sizes. Lucide paths (ISC), as in ../../icons/Icon.tsx:
-   24x24, 2px round strokes, currentColor, decorative. */
+   24x24, round strokes, currentColor, decorative. */
 export type GlyphName = 'calendar' | 'upload' | 'trash' | 'pencil';
 
 const PATHS: Record<GlyphName, string[]> = {
@@ -36,7 +37,7 @@ export function Glyph({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={iconStroke(size)}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

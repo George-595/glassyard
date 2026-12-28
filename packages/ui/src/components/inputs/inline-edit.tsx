@@ -137,7 +137,7 @@ export function InlineEdit({
           <span className={cn('truncate', !value && 'text-fg-subtle')}>{value || placeholder}</span>
           <Glyph
             name="pencil"
-            size={13}
+            size={14}
             className="shrink-0 text-fg-subtle group-hover:text-fg-muted group-focus-visible:text-fg-muted"
           />
         </button>

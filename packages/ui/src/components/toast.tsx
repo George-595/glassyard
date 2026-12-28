@@ -9,6 +9,7 @@ import {
 } from '@ui-sdk/react/toast';
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Icon } from '../icons/Icon';
+import { iconStroke } from '../icons/stroke';
 import { cn } from '../lib/cn';
 import {
   dismiss,
@@ -77,7 +78,7 @@ function VariantIcon({ variant }: { variant: ToastVariant }) {
         height="16"
         fill="none"
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth={iconStroke(16)}
         strokeLinecap="round"
         className="motion-safe:animate-spin"
       >

@@ -56,10 +56,11 @@ const FILL: Record<SeaGlassTint, string> = {
 
 const SHAPE: Record<SeaGlassShape, string> = {
   pill: 'rounded-full',
+  // craft-ok: a pebble of sea glass is rounder than a card, on purpose
   tile: 'rounded-[20px]',
-  card: 'rounded-[28px]',
+  card: 'rounded-[28px]', // craft-ok: as above
   circle: 'aspect-square rounded-full justify-center',
-  square: 'aspect-square rounded-[20px] justify-center',
+  square: 'aspect-square rounded-[20px] justify-center', // craft-ok: as above
 };
 
 const JUSTIFY = { start: 'justify-start', center: 'justify-center', between: 'justify-between' };

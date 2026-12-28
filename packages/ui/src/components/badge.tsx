@@ -53,7 +53,7 @@ export function resolveBadge(
 
 export const badgeVariants = cva(
   [
-    'ui-badge inline-flex shrink-0 items-center rounded-pill border border-solid px-[7px] py-[1.5px]',
+    'ui-badge inline-flex shrink-0 items-center rounded-pill border border-solid px-2 py-0.5',
     'gap-1 font-sans text-[13px] leading-[1.4] font-semibold ',
   ],
   {

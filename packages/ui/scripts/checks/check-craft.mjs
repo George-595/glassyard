@@ -10,6 +10,10 @@
 //   ease-in         ease-in on UI motion feels sluggish; enters and exits use a strong ease-out
 //   scale-zero      entering from scale(0); start at 0.95–0.98 with opacity 0
 //   vh              100vh / h-screen / min-h-screen jump when a phone's toolbar moves; use dvh/svh
+//   off-scale       padding, margin, gap or a corner radius typed as px or rem (`px-[13px]`, `rounded-[20px]`):
+//                   use a step of the scale (px-3, p-4, rounded-lg), so edges line up from page to page.
+//                   A radius under 6px (a swatch, a heat cell, a checkbox) is smaller than the scale and passes;
+//                   so do calc(), env(), var() and percentages
 //   stock-copy      stock marketing phrases ("unlock your potential", "seamless", "elevate"…) in strings or JSX text
 //   vague-label     a button or link that says "Learn more", "Get started", "Submit"…; name the action
 //
@@ -32,6 +36,8 @@ const RULE = {
   'ease-in': 'ease-in feels sluggish on UI; use the kit ease-out tokens',
   'scale-zero': 'enter from scale 0.95–0.98 with opacity 0, not from nothing',
   vh: '100vh jumps on phones; use dvh or svh (h-dvh, min-h-dvh)',
+  'off-scale':
+    'use a step of the spacing or radius scale (px-3, gap-2, rounded-md), not a typed size',
   'stock-copy': 'stock marketing phrase; say the specific thing it does',
   'vague-label': 'vague label; name the action or the thing ("Save changes", "Invite user")',
 };
@@ -43,6 +49,19 @@ const MOTION = [
   ['scale-zero', /scale\(\s*0\s*\)|(?<![\w-])scale-0(?![\w.-])/],
   ['vh', /\b100vh\b|(?<![\w-])(?:min-|max-)?h-screen\b/],
 ];
+
+// spacing and corners typed by hand: tested on class strings, every one on the line
+const TYPED_SPACE =
+  /(?<![\w-])-?(?:[pm][xytblrse]?|gap(?:-[xy])?|space-[xy])-\[-?[\d.]+(?:px|rem)\]/g;
+const TYPED_RADIUS = /(?<![\w-])rounded(?:-[a-z]{1,2})?-\[([\d.]+)(px|rem)\]/g;
+const SMALLEST_RADIUS = 6;
+function offScale(line) {
+  const space = [...line.matchAll(TYPED_SPACE)].map((m) => m[0]);
+  const radius = [...line.matchAll(TYPED_RADIUS)]
+    .filter((m) => Number(m[1]) * (m[2] === 'rem' ? 16 : 1) >= SMALLEST_RADIUS)
+    .map((m) => m[0]);
+  return [...space, ...radius];
+}
 
 // wording: tested on string literals and JSX text only, never identifiers or comments
 const STOCK =
@@ -81,6 +100,7 @@ export function scanSource(text, kind = 'js') {
       const m = re.exec(l);
       if (m) push(i + 1, cat, m[0]);
     }
+    for (const t of offScale(l)) push(i + 1, 'off-scale', t);
   });
 
   // string literal runs, plus JSX text between > and < (outside braces)

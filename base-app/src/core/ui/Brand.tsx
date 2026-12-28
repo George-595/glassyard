@@ -18,7 +18,7 @@ export function Brand({
   return (
     <Cluster gap={compact ? 2 : 3} nowrap>
       <span className="inline-flex shrink-0" aria-hidden="true">
-        {mark ?? <Icon name="database" size={compact ? 18 : 22} />}
+        {mark ?? <Icon name="database" size={compact ? 18 : 24} />}
       </span>
       <Text as="span" size={compact ? 'body' : 'title'} weight="semibold" truncate>
         {name ?? config.appName}

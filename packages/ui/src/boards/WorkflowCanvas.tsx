@@ -200,7 +200,7 @@ function FlowNode({
         onKeyDown={onKeyDown}
         data-state={state}
         className={cn(
-          'ui-workflow-node group/node flex size-full cursor-move items-center gap-3 rounded-lg border border-solid border-border bg-surface px-3 text-start [box-shadow:var(--elev-2)] outline-none transition-[border-color,box-shadow,scale] duration-(--dur-base) ease-(--ease-out) glass-chrome hover:border-border-strong focus-visible:[box-shadow:var(--ring)] motion-reduce:transition-none',
+          'ui-workflow-node group/node flex size-full cursor-move items-center gap-3 rounded-md border border-solid border-border bg-surface px-3 text-start [box-shadow:var(--elev-2)] outline-none transition-[border-color,box-shadow,scale] duration-(--dur-base) ease-(--ease-out) glass-chrome hover:border-border-strong focus-visible:[box-shadow:var(--ring)] motion-reduce:transition-none',
           state === 'working' && 'scale-[1.03] border-brand',
           state === 'done' && 'border-success',
         )}
@@ -213,7 +213,7 @@ function FlowNode({
           )}
         >
           <span className="absolute inset-0 rounded-md bg-surface opacity-55" />
-          <Icon name={n.icon ?? k.icon} size={17} className="relative" />
+          <Icon name={n.icon ?? k.icon} size={16} className="relative" />
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="text-[13px] font-semibold text-fg-muted">{k.name}</span>
@@ -226,7 +226,7 @@ function FlowNode({
           )}
           {state === 'done' && (
             <span className="ui-pop-in inline-flex size-4 items-center justify-center rounded-full bg-success text-on-success">
-              <Icon name="check" size={10} strokeWidth={3} />
+              <Icon name="check" size={12} />
             </span>
           )}
         </span>
@@ -265,7 +265,7 @@ function ZoomTools({
   onFit: () => void;
 }) {
   return (
-    <div className="absolute top-3 start-3 flex items-center gap-1 rounded-lg border border-solid border-border bg-surface p-1 [box-shadow:var(--elev-2)] glass-chrome">
+    <div className="absolute top-3 start-3 flex items-center gap-1 rounded-md border border-solid border-border bg-surface p-1 [box-shadow:var(--elev-2)] glass-chrome">
       <button type="button" onClick={onIn} aria-label="Zoom in" className="ui-wf-tool">
         <Icon name="zoom-in" size={16} />
       </button>
@@ -523,7 +523,7 @@ export function WorkflowCanvas({
       aria-label={label}
       aria-describedby={descId}
       className={cn(
-        'ui-workflow relative h-[26rem] w-full min-w-0 overflow-hidden rounded-xl border border-solid border-border bg-sunken font-sans [box-shadow:var(--elev-inset)]',
+        'ui-workflow relative h-[26rem] w-full min-w-0 overflow-hidden rounded-lg border border-solid border-border bg-sunken font-sans [box-shadow:var(--elev-inset)]',
         className,
       )}
     >

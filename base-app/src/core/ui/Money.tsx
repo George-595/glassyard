@@ -13,7 +13,7 @@ export interface MoneyProps {
 export function Money({ minor, currency = 'GBP', sign = false, tone = false }: MoneyProps) {
   const tint = !tone ? 'inherit' : minor > 0 ? 'up' : minor < 0 ? 'down' : 'inherit';
   return (
-    <Num mono tone={tint} className="app-money whitespace-nowrap">
+    <Num tone={tint} className="app-money whitespace-nowrap">
       {formatMoney(minor, currency, { sign: sign || tone })}
     </Num>
   );
