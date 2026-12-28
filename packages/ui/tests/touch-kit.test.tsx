@@ -119,9 +119,9 @@ describe('fields grow to a thumb target on a touch screen', () => {
     expect(trigger.className).toContain('pointer-coarse:size-12');
   });
 
-  it("a Menu trigger's icon is 15px by default and takes iconSize (18 matches the top bar's icons)", () => {
+  it("a Menu trigger's icon is 16px by default and takes iconSize (18 matches the top bar's icons)", () => {
     render(<Menu label="More" icon="user" iconOnly items={[{ id: 'a', label: 'A' }]} />);
-    expect($('button svg')?.getAttribute('width')).toBe('15');
+    expect($('button svg')?.getAttribute('width')).toBe('16');
     render(
       <Menu label="More" icon="user" iconOnly iconSize={18} items={[{ id: 'a', label: 'A' }]} />,
     );
