@@ -1,6 +1,12 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createDbClient, migrate } from '@glassyard/server/db';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { FieldDef } from '../lib/fields.ts';
+import { MIGRATION_SETS } from './infra/db/migrations/index.ts';
 import { LlmError } from './infra/llm/types.ts';
+import { createRepositories } from './repositories/index.ts';
 import { json, startTestApp, type TestApp, VIEWER_EMAIL, VIEWER_PASSWORD } from './testing.ts';
 
 /* The photo reader through its real door, with a recorded-shape reply in place of the model. */
@@ -28,6 +34,7 @@ async function start(reader: NonNullable<Parameters<typeof startTestApp>[0]>['re
   });
 }
 afterEach(() => app.close());
+const status = async () => json(await app.call('GET', '/api/readings/status', cookie));
 const read = (input: unknown = { photo: PHOTO, fields: FIELDS }) =>
   app.call('POST', '/api/readings/photo', cookie, input);
 
@@ -41,7 +48,7 @@ describe('POST /api/readings/photo', () => {
       { id: 'brand', value: null, sure: 'unsure', why: 'No name shows.' },
     ]);
     const [sent] = app.llmCalls;
-    expect(sent).toMatchObject({ model: 'chosen-model', effort: 'low', maxTokens: 8000 });
+    expect(sent).toMatchObject({ model: 'chosen-model', effort: 'low', maxTokens: 4000 });
     expect(sent?.jsonSchema).toMatchObject({ required: ['f1', 'f2'] });
     expect(sent?.messages[0]?.content).toMatchObject([
       { type: 'image', mediaType: 'image/jpeg', data: PHOTO },
@@ -61,13 +68,26 @@ describe('POST /api/readings/photo', () => {
     expect(app.llmCalls).toHaveLength(0);
   });
 
-  it('gives a shared login the small hourly limit', async () => {
+  it('makes a shared login wait between two reads, and says why', async () => {
     await start({ sharedLogins: ['usr_viewer'] });
-    for (let i = 0; i < 6; i++) expect((await read()).status).toBe(200);
+    expect((await read()).status).toBe(200);
+    const soon = await read();
+    expect(soon.status).toBe(429);
+    expect((await json(soon)).error).toMatchObject({
+      code: 'reader_cooldown',
+      message: 'This can only be used once every 60 seconds, as this is a demo.',
+    });
+    expect(app.llmCalls).toHaveLength(1);
+  });
+
+  it('gives each visitor of a shared login so many a day', async () => {
+    await start({ sharedLogins: ['usr_viewer'], visitor: { everySeconds: 0, perDay: 2 } });
+    expect((await read()).status).toBe(200);
+    expect((await read()).status).toBe(200);
     const over = await read();
     expect(over.status).toBe(429);
-    expect((await json(over)).error.code).toBe('reader_hourly_limit');
-    expect(app.llmCalls).toHaveLength(6);
+    expect((await json(over)).error.code).toBe('reader_visitor_limit');
+    expect(app.llmCalls).toHaveLength(2);
   });
 
   it('stops everyone at the daily limit', async () => {
@@ -91,10 +111,92 @@ describe('POST /api/readings/photo', () => {
     expect(app.llmCalls).toHaveLength(2);
   });
 
-  it('says whether live reading is on', async () => {
+  it('says whether live reading is on, and a shared login’s limits', async () => {
     await start();
-    const status = await app.call('GET', '/api/readings/status', cookie);
-    expect((await json(status)).live).toBe(true);
+    expect(await status()).toMatchObject({ live: true, usedUp: false });
+    await app.close();
+    await start({ sharedLogins: ['usr_viewer'] });
+    expect((await status()).visitor).toEqual({ everySeconds: 60, perDay: 10 });
+    await app.close();
+    await start({ dailyMax: 0 });
+    expect(await status()).toMatchObject({ live: false, usedUp: false });
+  });
+});
+
+describe('a total in money', () => {
+  // $0.12 is set aside for each read on this model, and the recorded one costs $0.02
+  const model = 'claude-sonnet-5-6';
+  const spent = async () => createRepositories(app.db).spend.total('reader');
+  const costing = (outputTokens: number, as = model) => {
+    const answer = app.llm.reply;
+    app.llm.reply = async (...a) => ({
+      ...(await answer(...a)),
+      model: as,
+      usage: { inputTokens: 5_000, outputTokens },
+    });
+  };
+
+  it('counts what each read did cost, and stops before the total can be passed', async () => {
+    await start({ limit: { model, budgetUsd: 0.15 } });
+    costing(1_000);
+    expect((await read()).status).toBe(200);
+    expect(await spent()).toBe(20_000);
+    expect((await read()).status).toBe(200);
+    expect(await status()).toMatchObject({ live: false, usedUp: true });
+    const over = await read();
+    expect(over.status).toBe(429);
+    expect((await json(over)).error.code).toBe('reader_used_up');
+    expect(await spent()).toBe(40_000);
+    expect(app.llmCalls).toHaveLength(2);
+  });
+
+  it('holds when many arrive at once', async () => {
+    await start({ limit: { model, budgetUsd: 0.25 } });
+    costing(4_000);
+    const all = await Promise.all(Array.from({ length: 8 }, () => read()));
+    expect(app.llmCalls.length).toBeLessThanOrEqual(3);
+    expect(all.filter((r) => r.status === 429)).toHaveLength(8 - app.llmCalls.length);
+    expect(await spent()).toBeLessThanOrEqual(250_000);
+  });
+
+  it('keeps the most a read can cost when what it did cost is not known', async () => {
+    await start({ limit: { model, budgetUsd: 5 } });
+    costing(1_000, 'some-fallback');
+    expect((await read()).status).toBe(200);
+    expect(await spent()).toBe(120_000);
+    app.llm.reply = async () => {
+      throw new LlmError('timeout', 'anthropic', 'too slow');
+    };
+    expect((await read()).status).toBe(504);
+    expect(await spent()).toBe(240_000);
+    app.llm.reply = async () => {
+      throw new LlmError('http', 'anthropic', 'bad picture', 400);
+    };
+    expect((await read()).status).toBe(502);
+    expect(await spent()).toBe(240_000);
+  });
+
+  it('remembers across a restart, with the counts, in the reader’s own database', async () => {
+    const file = join(mkdtempSync(join(tmpdir(), 'reader-')), 'counts.db');
+    const open = async () => {
+      const own = await createDbClient(`sqlite:${file}`);
+      await migrate(own, MIGRATION_SETS);
+      return own;
+    };
+    const opts = { sharedLogins: ['usr_viewer'], limit: { model, budgetUsd: 5 } };
+    const first = await open();
+    await start({ ...opts, db: first });
+    costing(1_000);
+    expect((await read()).status).toBe(200);
+    expect(await spent()).toBe(0); // not in the app's own database
+    await app.close();
+    await first.close();
+
+    const second = await open();
+    await start({ ...opts, db: second });
+    expect(await createRepositories(second).spend.total('reader')).toBe(20_000);
+    expect((await json(await read())).error.code).toBe('reader_cooldown');
+    await second.close();
   });
 });
 

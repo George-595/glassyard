@@ -27,7 +27,7 @@ files survive their user, unowned (SET NULL).
 |                                                                           |
 | NO FOREIGN KEYS                                                           |
 |                                                                           |
-| jobs   outbound_emails   schema_migrations                                |
+| jobs   outbound_emails   schema_migrations   spend_totals                 |
 | transactions   activity   revenue_daily   kpis   signups_monthly          |
 |                                                                           |
 +---------------------------------------------------------------------------+
@@ -73,6 +73,12 @@ column is `NOT NULL`.
 | `agent_conversations` | A saved chat with the assistant. `pending` holds the tool call waiting for approval (JSON) until the person decides. | `fk_agent_conversations_user_id` CASCADE, `ix_agent_conversations_user_id_updated_at` (the list). null: `pending` (null = nothing waiting). |
 | `agent_messages` | One message: the person's, or one model step. `content` is a JSON array of text, tool-call and tool-result blocks. | `fk_agent_messages_conversation_id` CASCADE, `ck_agent_messages_role` (user/assistant), `ix_agent_messages_conversation_id_created_at`. null: `model`, `input_tokens`, `output_tokens` (a person's message has none). |
 | `saved_views` | A visual pinned to the Views page, stored as the show_* input that drew it, so it is redrawn from the data. | `fk_saved_views_user_id` CASCADE, `ck_saved_views_tool` (the four show_* tools), `ix_saved_views_user_id_created_at`. |
+
+### Spending (migration 004)
+
+| Table | Purpose | Key constraints |
+|---|---|---|
+| `spend_totals` | What paid AI calls have cost so far, one running total per purpose, in millionths of a US dollar (`services/spend.ts`). | `pk_spend_totals (id)`, `ck_spend_totals_spent_micros` (>= 0). |
 
 ### Demo data
 

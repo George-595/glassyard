@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Base app API",
-    "version": "266097f489a6",
+    "version": "ce7bbeffb502",
     "description": "Generated from the app’s actions by @glassyard/server/contract; do not edit it by hand. A POST, PUT, PATCH or DELETE must carry an Origin header the server allows (the router’s cross-site check). A failed request answers with the ApiError body."
   },
   "servers": [
@@ -9478,6 +9478,27 @@
                     "live": {
                       "type": "boolean"
                     },
+                    "usedUp": {
+                      "type": "boolean",
+                      "description": "The money set for reading has been spent."
+                    },
+                    "visitor": {
+                      "type": "object",
+                      "description": "The limits of a login many people share, per visitor.",
+                      "properties": {
+                        "everySeconds": {
+                          "type": "number"
+                        },
+                        "perDay": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "everySeconds",
+                        "perDay"
+                      ],
+                      "additionalProperties": false
+                    },
                     "ok": {
                       "type": "boolean",
                       "const": true
@@ -9485,6 +9506,7 @@
                   },
                   "required": [
                     "live",
+                    "usedUp",
                     "ok"
                   ]
                 }

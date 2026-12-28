@@ -93,6 +93,7 @@ for (const target of TEST_TARGETS) {
           'schema_migrations',
           'sessions',
           'signups_monthly',
+          'spend_totals',
           'transactions',
           'users',
         ].toSorted(),
@@ -240,6 +241,7 @@ for (const target of TEST_TARGETS) {
         schema_migrations: 'applied_at',
         notification_preferences: 'updated_at',
         app_settings: 'updated_at',
+        spend_totals: 'updated_at',
       };
       expect(
         broken((table) => {
@@ -249,7 +251,7 @@ for (const target of TEST_TARGETS) {
       ).toEqual([]);
       // every mutable table also says when it last changed
       expect(
-        ['users', 'jobs', 'notification_preferences', 'app_settings'].filter(
+        ['users', 'jobs', 'notification_preferences', 'app_settings', 'spend_totals'].filter(
           (name) => !hasColumn(tables, name, 'updated_at'),
         ),
       ).toEqual([]);

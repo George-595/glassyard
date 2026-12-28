@@ -11,6 +11,7 @@ import { agentRepository, savedViewsRepository } from './agent.ts';
 import { filesRepository } from './files.ts';
 import { metricsRepository } from './metrics.ts';
 import { activityRepository, auditRepository, transactionsRepository } from './records.ts';
+import { spendRepository } from './spend.ts';
 import { usersRepository } from './users.ts';
 
 /* Every repository over one executor (the client, or a transaction's tx). */
@@ -30,6 +31,7 @@ export function createRepositories(db: DbExecutor) {
     files: filesRepository(db),
     agent: agentRepository(db),
     savedViews: savedViewsRepository(db),
+    spend: spendRepository(db),
   };
 }
 export type Repositories = ReturnType<typeof createRepositories>;

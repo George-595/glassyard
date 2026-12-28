@@ -67,11 +67,21 @@ export function readerActions({ reader }: { reader: Reader }): Action[] {
       input: { type: 'object', properties: {}, additionalProperties: false },
       output: {
         type: 'object',
-        properties: { live: { type: 'boolean' } },
-        required: ['live'],
+        properties: {
+          live: { type: 'boolean' },
+          usedUp: { type: 'boolean', description: 'The money set for reading has been spent.' },
+          visitor: {
+            type: 'object',
+            description: 'The limits of a login many people share, per visitor.',
+            properties: { everySeconds: { type: 'number' }, perDay: { type: 'number' } },
+            required: ['everySeconds', 'perDay'],
+            additionalProperties: false,
+          },
+        },
+        required: ['live', 'usedUp'],
         additionalProperties: false,
       },
-      run: async () => ({ live: reader.available() }),
+      run: (ctx) => reader.status(ctx.user),
     }),
     defineAction({
       name: 'read_photo',

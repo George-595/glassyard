@@ -23,7 +23,7 @@ const reading = (over: MockApiOptions['routes'] = {}) =>
       ...over,
     },
   });
-const NOT_LIVE = { 'GET /api/readings/status': { body: { ok: true, live: false } } };
+const NOT_LIVE = { 'GET /api/readings/status': { body: { ok: true, live: false, usedUp: false } } };
 
 async function addPhoto() {
   const input = document.querySelector<HTMLInputElement>('input[type="file"]');
@@ -147,6 +147,28 @@ describe('PhotoTaggingPage', () => {
     await click(button('Choose fields'));
     await flush();
     expect(formatViolations(await runAxe(document.body))).toBe('');
+  });
+
+  it('says a demo visitor’s limits, and falls back to the samples when the AI money runs out', async () => {
+    let usedUp = false;
+    await open({
+      'GET /api/readings/status': () => ({
+        body: { ok: true, live: !usedUp, usedUp, visitor: { everySeconds: 60, perDay: 10 } },
+      }),
+      'POST /api/readings/photo': () => {
+        usedUp = true;
+        return {
+          status: 429,
+          body: { ok: false, error: { code: 'reader_used_up', message: 'Used up.' } },
+        };
+      },
+    });
+    expect(text()).toContain('once every 60 seconds and up to 10 times a day');
+    await addPhoto();
+    await click(button('Read the photo'));
+    await flush();
+    expect(text()).toContain('The AI allowance here has been used up.');
+    expect(text()).not.toContain('once every 60 seconds');
   });
 });
 

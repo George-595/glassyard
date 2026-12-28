@@ -313,4 +313,32 @@ describe('the reader', () => {
     expect(readServerEnv({ DEMO_MODE: 'true' }).reader.sharedLogins).toEqual(['usr_demo']);
     expect(readServerEnv({}).reader).toMatchObject({ sharedLogins: [], dailyMax: 40 });
   });
+
+  it('spends nothing on a public demo until a total is set', () => {
+    expect(readServerEnv({ DEMO_MODE: 'true' }).reader.dailyMax).toBe(0);
+    const set = readServerEnv({ DEMO_MODE: 'true', READER_BUDGET_USD: '5' }).reader;
+    expect(set).toMatchObject({
+      dailyMax: 40,
+      limit: { model: 'claude-sonnet-5-6', budgetUsd: 5 },
+      visitor: { everySeconds: 60, perDay: 10 },
+    });
+  });
+
+  it('refuses a total it cannot hold: no price, nonsense, or a database a restart clears', () => {
+    const READER_BUDGET_USD = '5';
+    expect(() => readServerEnv({ READER_BUDGET_USD, READER_MODEL: 'x' })).toThrow('price');
+    expect(() => readServerEnv({ READER_BUDGET_USD: '£5' })).toThrow('US dollars');
+    const memory = {
+      NODE_ENV: 'production',
+      DATABASE_URL: 'sqlite::memory:',
+      ADMIN_EMAIL: 'owner@example.com',
+      ADMIN_PASSWORD: 'a-long-enough-password',
+      MAIL_TRANSPORT: 'log',
+      APP_BASE_URL: 'https://app.example.org',
+      READER_BUDGET_USD,
+    };
+    expect(() => readServerEnv(memory)).toThrow('outlives a restart');
+    const kept = { ...memory, READER_DATABASE_URL: 'sqlite:///data/reader.db' };
+    expect(readServerEnv(kept).reader.databaseUrl).toBe('sqlite:///data/reader.db');
+  });
 });

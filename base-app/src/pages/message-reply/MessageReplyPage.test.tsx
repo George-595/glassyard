@@ -12,7 +12,7 @@ const box = (name: string) =>
   getByRole(document.body, 'textbox', name) as unknown as HTMLInputElement;
 const text = () => document.body.textContent ?? '';
 const CATERER = BUSINESSES[0];
-const NOT_LIVE = { 'GET /api/readings/status': { body: { ok: true, live: false } } };
+const NOT_LIVE = { 'GET /api/readings/status': { body: { ok: true, live: false, usedUp: false } } };
 
 async function open(routes: MockApiOptions['routes'] = {}) {
   const api = mockApi({
@@ -122,6 +122,27 @@ describe('MessageReplyPage', () => {
     await open();
     await draft();
     expect(formatViolations(await runAxe(document.body))).toBe('');
+  });
+
+  it('says a demo visitor’s limits, and falls back to the samples when the AI money runs out', async () => {
+    let usedUp = false;
+    await open({
+      'GET /api/readings/status': () => ({
+        body: { ok: true, live: !usedUp, usedUp, visitor: { everySeconds: 60, perDay: 10 } },
+      }),
+      'POST /api/readings/message': () => {
+        usedUp = true;
+        return {
+          status: 429,
+          body: { ok: false, error: { code: 'reader_used_up', message: 'Used up.' } },
+        };
+      },
+    });
+    expect(text()).toContain('once every 60 seconds and up to 10 times a day');
+    await draft();
+    await flush();
+    expect(text()).toContain('The AI allowance here has been used up.');
+    expect(text()).not.toContain('once every 60 seconds');
   });
 });
 

@@ -30,6 +30,7 @@ import {
   type Reading,
   strangeContacts,
   valueText,
+  visitorLimits,
 } from '~/core/utils';
 import { BUSINESSES, type Business, COMMON_DETAILS } from './presets';
 
@@ -139,8 +140,9 @@ function Figures({ figures }: { figures: readonly Figure[] }) {
 
 export default function MessageReplyPage() {
   const status = useApiQuery(api.readerStatus);
-  const live = status.status === 'success' && status.data.live;
-  const samplesOnly = status.status === 'success' && !status.data.live;
+  const reader = status.status === 'success' ? status.data : undefined;
+  const live = reader?.live === true;
+  const samplesOnly = reader?.live === false;
   const [stored, setStored] = useLocalStorage<unknown>(SETUP_KEY, START);
   const setups = saneSetups(stored);
   const business: Business = BUSINESSES.find((b) => b.id === setups.business) ?? BUSINESSES[0];
@@ -197,6 +199,8 @@ export default function MessageReplyPage() {
       if (mine !== turn.current) return;
       setProblem(err instanceof ApiError ? err.message : 'No reply was drafted. Try again.');
       setPhase('failed');
+      // the money ran out since the page opened: only the samples are left
+      if (err instanceof ApiError && err.code === 'reader_used_up') status.reload();
     }
   };
 
@@ -283,10 +287,16 @@ export default function MessageReplyPage() {
                 Show the prepared reply
               </Button>
             )}
+            {live && reader.visitor && (
+              <Text size="small" tone="muted">
+                {visitorLimits(reader.visitor)}
+              </Text>
+            )}
             {samplesOnly && (
               <Notice tone="info">
-                Live replies are not switched on here. The sample messages show replies prepared by
-                hand.
+                {reader.usedUp
+                  ? 'The AI allowance here has been used up. The sample messages still work, with replies prepared by hand.'
+                  : 'Live replies are not switched on here. The sample messages show replies prepared by hand.'}
               </Notice>
             )}
             {status.status === 'error' && (
