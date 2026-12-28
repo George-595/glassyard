@@ -46,6 +46,8 @@ export const ACTION_ROUTES = {
   open_page: { method: "POST", path: "/api/actions/open_page", body: "input" },
   query_data: { method: "POST", path: "/api/actions/query_data", body: "input" },
   read_agent_request: { method: "GET", path: "/api/agent-access/requests/:requestId", body: "query" },
+  read_photo: { method: "POST", path: "/api/readings/photo", body: "json" },
+  reader_status: { method: "GET", path: "/api/readings/status", body: "query" },
   remove_avatar: { method: "DELETE", path: "/api/account/avatar", body: "query" },
   rename_conversation: { method: "PATCH", path: "/api/agent/conversations/:id", body: "json" },
   resend_invite: { method: "POST", path: "/api/users/:userId/resend-invite", body: "json" },

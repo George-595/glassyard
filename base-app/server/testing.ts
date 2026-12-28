@@ -94,6 +94,8 @@ export async function startTestApp(
     devMailLinks?: boolean;
     /** Agent access knobs (services/agent-access.ts): a test serves its client's document itself. */
     agentAccess?: NonNullable<Parameters<typeof createServices>[0]['agentAccess']>;
+    /** The photo reader's limits (services/reader.ts). */
+    reader?: NonNullable<Parameters<typeof createServices>[0]['reader']>;
     /** Overrides for the credential flows' rate limits. */
     limits?: NonNullable<
       NonNullable<Parameters<typeof createServices>[0]['credentialTuning']>['limits']
@@ -194,6 +196,7 @@ export async function startTestApp(
       }),
     },
     agentAccess: { ip: clientIp, ...opts.agentAccess },
+    ...(opts.reader ? { reader: opts.reader } : {}),
     credentialTuning: { forgotMinMs: 0, ...(opts.limits ? { limits: opts.limits } : {}) },
     llm: { defaultProvider: 'anthropic', getClient: () => fakeClient },
   });

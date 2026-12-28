@@ -307,3 +307,10 @@ describe('SSR_MODE: who answers page requests', () => {
     expect(() => readServerEnv({ SSR_MODE: 'dist' })).toThrow('SERVE_DIST');
   });
 });
+
+describe('the reader', () => {
+  it('gives the demo login the limits of a login many strangers share', () => {
+    expect(readServerEnv({ DEMO_MODE: 'true' }).reader.sharedLogins).toEqual(['usr_demo']);
+    expect(readServerEnv({}).reader).toMatchObject({ sharedLogins: [], dailyMax: 40 });
+  });
+});

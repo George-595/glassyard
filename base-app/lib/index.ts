@@ -1,5 +1,6 @@
 export * from './aggregate.ts';
 export * from './dates.ts';
+export * from './fields.ts';
 export * from './format.ts';
 export * from './ids.ts';
 export * from './insights.ts';

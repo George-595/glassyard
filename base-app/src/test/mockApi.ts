@@ -224,6 +224,7 @@ function defaults(user: SessionUser | null, settings: SettingsValues): Record<st
     'GET /api/health': ok({ service: 'base-app-api', uptimeSec: 1, time: '2026-10-01T09:00:00Z' }),
     'GET /api/auth/me': ok({ user }),
     'POST /api/auth/logout': ok({}),
+    'GET /api/readings/status': ok({ live: true }),
     'GET /api/transactions': (req) =>
       !user
         ? fail(401, 'unauthenticated', 'Sign in first.')

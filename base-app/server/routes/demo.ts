@@ -3,10 +3,11 @@ import { HttpError } from '@glassyard/server/http';
 import { DEMO_AI_MESSAGE, DEMO_LOGIN } from '../config/env.ts';
 
 /* DEMO_MODE: the shared demo login may look at everything and change nothing. Every request
-   from it that would change something is refused, except signing out. Any other account (the
+   from it that would change something is refused, except signing out and reading a photo, which
+   changes nothing here and has its own small limits (services/reader.ts). Any other account (the
    real admin) is untouched. Off when DEMO_MODE is not set. */
 const READS = new Set(['GET', 'HEAD', 'OPTIONS']);
-const ALLOWED = new Set(['/api/auth/logout']);
+const ALLOWED = new Set(['/api/auth/logout', '/api/readings/photo']);
 const AI = /^\/api\/(?:agent|llm)\//;
 
 export function createDemoGate(demo: boolean): RequestGate {

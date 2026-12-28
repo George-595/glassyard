@@ -34,6 +34,9 @@ What the two dashboard pages are made of (so a new page can copy the pattern):
 - **`graph-chat`**: `/graph-chat`, a website assistant for a made-up café that answers only from a small knowledge
   graph in `engine/` (a keyword planner, typed graph queries, a checker that drops anything the graph does not say), with
   no model and no key. Shows `HighlightedText`, `RecognisedTerms` and `FollowUps`; answers are kit cards (`Blocks.tsx`).
+- **`photo-tagging`**: `/photo-tagging`, a page template: choose the fields, add a photo, the model fills them in through
+  JSON-schema output, a person checks, saves and downloads a CSV. Each answer says clear, a guess or not sure. With no key the
+  three samples show answers prepared by hand. Fields and saved items stay in the browser (`docs/READERS.md`).
 - **`connect-agent`**: `/connect/agent?req=…`, where a person approves or denies an agent (Claude Code, any MCP client) that
   asked to sign in as them. Shows the client's name, the hosts of its id and of where it returns, "Runs on this computer" for
   a loopback callback, who is signed in and "Read-only…". In the `account` group, in no menu.

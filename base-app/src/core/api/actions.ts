@@ -9,6 +9,9 @@ import { ACTION_ROUTES } from './routes.gen';
    `send` is this app's own transport: the route table's paths carry `/api`, which `apiBase`
    already supplies, and every failure is the same `ApiError` as for any other call. A file a GET
    answers is not read here: build its URL with `actions.path`. */
+/** A model takes far longer than a query: past the server's own 120 s, so its answer always arrives first. */
+const READING_TIMEOUT_MS = 130_000;
+
 const stripApi = (path: string): `/${string}` => path.replace(/^\/api(?=\/)/, '') as `/${string}`;
 
 async function send({ method, path: full, json, file }: SendRequest): Promise<unknown> {
@@ -16,6 +19,9 @@ async function send({ method, path: full, json, file }: SendRequest): Promise<un
   if (method === 'GET') return apiGet(path);
   if (method === 'DELETE') return apiDelete(path);
   if (file) return apiPutFile(path, file);
+  if (path.startsWith('/readings/')) {
+    return apiPost(path, json ?? {}, { timeoutMs: READING_TIMEOUT_MS });
+  }
   return (method === 'POST' ? apiPost : method === 'PUT' ? apiPut : apiPatch)(path, json ?? {});
 }
 

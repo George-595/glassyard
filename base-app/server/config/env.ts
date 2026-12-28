@@ -89,6 +89,9 @@ export interface ServerEnv {
   cronSecret?: string | undefined;
   /** Largest database pool per process (DB_POOL_MAX); 3 on Vercel, 10 elsewhere. */
   dbPoolMax: number;
+  /** The photo reader (docs/READERS.md): its Anthropic model, reads a day for everyone, and the
+      logins many strangers share, which get the small hourly limit. */
+  reader: { model?: string | undefined; dailyMax: number; sharedLogins: readonly string[] };
   llm: {
     defaultProvider: LlmProvider;
     timeoutMs: number;
@@ -141,6 +144,7 @@ export const isLoopbackHost = (host: string): boolean => LOOPBACK_HOSTS.has(host
 const DEFAULT_PROVIDER: LlmProvider = 'anthropic';
 const DEFAULT_TIMEOUT_MS = 120_000;
 const DEFAULT_ANTHROPIC_MODEL = 'claude-opus-5-6';
+const DEFAULT_READER_MODEL = 'claude-sonnet-5-6';
 const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
 
 export function readServerEnv(source: Record<string, string | undefined> = process.env): ServerEnv {
@@ -296,6 +300,11 @@ export function readServerEnv(source: Record<string, string | undefined> = proce
           .filter((o) => o !== ''),
       ]),
     ],
+    reader: {
+      model: read('READER_MODEL') ?? (provider === 'anthropic' ? DEFAULT_READER_MODEL : undefined),
+      dailyMax: wholeNumber('READER_DAILY_MAX', read('READER_DAILY_MAX'), 40, 0, 100_000),
+      sharedLogins: flag('DEMO_MODE', read('DEMO_MODE'), false) ? [DEMO_LOGIN.id] : [],
+    },
     llm: {
       defaultProvider: provider,
       timeoutMs: wholeNumber(

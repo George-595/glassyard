@@ -22,6 +22,7 @@ import { errorActions } from './actions/errors.ts';
 import { fileActions } from './actions/files.ts';
 import { notificationActions } from './actions/notifications.ts';
 import { platformActions } from './actions/platform.ts';
+import { readerActions } from './actions/reader.ts';
 import { userActions } from './actions/users.ts';
 import { createAgentService } from './agent.ts';
 import { type AgentAccessOptions, createAgentAccess } from './agent-access.ts';
@@ -40,6 +41,7 @@ import { createJobsService, type JobsOptions } from './jobs.ts';
 import { createNotificationsService } from './notifications.ts';
 import { createOutbox } from './outbox.ts';
 import type { Notifier, Outbox, StreamDisconnector } from './platform-deps.ts';
+import { createReader, type ReaderOptions } from './reader.ts';
 import { createSettingsService, type Publish } from './settings.ts';
 import { createTokenService } from './tokens.ts';
 import { createViewsService } from './views.ts';
@@ -66,6 +68,8 @@ export function createServices(deps: {
     /** `tracer` is given when the app traces: pass it on, so each call makes a `chat` span. */
     getClient: (provider: LlmProvider, opts?: { tracer?: Tracer }) => LlmClient;
   };
+  /** The photo reader (services/reader.ts): its model, its daily limit and the shared logins. */
+  reader?: Partial<Pick<ReaderOptions, 'model' | 'dailyMax' | 'sharedLogins'>>;
   /** Where uploaded bytes go (the local disk in main.ts). */
   storage: FileStorage;
   /** Email: the transport, the From header and the base URL links are built on. Without it
@@ -253,6 +257,7 @@ export function createServices(deps: {
     agents: agentAccess.revoker,
   });
   const files = createFilesService(db, { storage: deps.storage });
+  const reader = createReader({ llm, rateStore, log, dailyMax: 40, ...deps.reader });
 
   /* The action registry: everything a person can do, defined once (docs/AGENT-ACCESS.md). The
      agent service needs the registry to offer the assistant its tools, and the conversation
@@ -268,6 +273,7 @@ export function createServices(deps: {
       ...platformActions({ settings, outbox: realOutbox, jobs }),
       ...accountActions({ account, files }),
       ...fileActions({ files }),
+      ...readerActions({ reader }),
       ...conversationActions({ agent: () => agent }),
       ...agentAccessActions({ access: agentAccess }),
       ...errorActions({ errors: alerts.store }),
