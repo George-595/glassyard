@@ -3,6 +3,11 @@
 What changed for someone who installs Glassyard, newest first. A change your app must act on is marked **Breaking**,
 with the fix. `glassyard`, `@glassyard/ui`, `@glassyard/server` and `@glassyard/colors` share one version.
 
+## 1.3.1
+
+- A `Sheet` or `DetailSheet` whose content was taller than the screen drew its footer over the last fields. The content
+  now keeps its height and the footer comes after it. A `Sheet` with `fill` is unchanged.
+
 ## 1.3.0
 
 - On a phone, the page no longer scrolls behind the open `AppShell` menu, and opening or closing the menu no longer moves it.

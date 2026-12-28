@@ -406,6 +406,37 @@ describe('a panel opened far down a long page on an iPhone', () => {
   });
 });
 
+describe('a sheet whose form is taller than the screen', () => {
+  for (const hash of ['#form-side', '#form-bottom', '#form-sticky'])
+    for (const [width, height] of [
+      [320, 568],
+      [390, 700],
+      [1000, 560],
+    ] as const)
+      it(`${hash} keeps its last field clear of the footer at ${width}x${height}`, async () => {
+        await open(
+          true,
+          async (page) => {
+            await page.setViewportSize({ width, height });
+            await page.waitForTimeout(500);
+            const end = await page.evaluate(() => {
+              const sheet = document.querySelector('.ui-sheet') as HTMLElement;
+              sheet.scrollTop = sheet.scrollHeight;
+              const box = (el: Element | undefined | null) => el?.getBoundingClientRect();
+              return {
+                field: box([...sheet.querySelectorAll('input')].at(-1))?.bottom ?? Number.NaN,
+                footer: box(sheet.querySelector('.ui-sheet-footer'))?.top ?? Number.NaN,
+                save: box(sheet.querySelector('.ui-sheet-footer button'))?.bottom ?? Number.NaN,
+              };
+            });
+            expect(end.field).toBeLessThanOrEqual(end.footer);
+            expect(end.save).toBeLessThanOrEqual(height);
+          },
+          { hash, ready: '.ui-sheet' },
+        );
+      });
+});
+
 /* iOS zooms the page in on a focused field whose text is under 16px, and leaves it zoomed. */
 describe('the fields that take typing, on a touch screen', () => {
   it('have text of at least 16px', async () => {
