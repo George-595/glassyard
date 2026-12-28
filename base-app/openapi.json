@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Base app API",
-    "version": "078ecfc9d5ac",
+    "version": "266097f489a6",
     "description": "Generated from the app’s actions by @glassyard/server/contract; do not edit it by hand. A POST, PUT, PATCH or DELETE must carry an Origin header the server allows (the router’s cross-site check). A failed request answers with the ApiError body."
   },
   "servers": [
@@ -9041,6 +9041,227 @@
         }
       }
     },
+    "/api/readings/message": {
+      "post": {
+        "operationId": "draft_reply",
+        "summary": "Draft a reply",
+        "description": "Fill in the chosen fields from a customer’s message and draft a reply from the owner’s notes. Nothing is stored or sent.",
+        "tags": [
+          "readings"
+        ],
+        "x-effect": "read",
+        "x-role": "viewer",
+        "x-sensitive": false,
+        "x-agent": false,
+        "x-confirm": false,
+        "x-destructive": false,
+        "x-idempotent": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "prices": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6000
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "choice",
+                            "choices",
+                            "text",
+                            "number",
+                            "yesno"
+                          ]
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "maxItems": 30
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 12
+                        },
+                        "hint": {
+                          "type": "string",
+                          "maxLength": 160
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "kind"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 12
+                  }
+                },
+                "required": [
+                  "message",
+                  "prices",
+                  "fields"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "readings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Null when it cannot be told."
+                          },
+                          "sure": {
+                            "type": "string",
+                            "enum": [
+                              "clear",
+                              "guess",
+                              "unsure"
+                            ]
+                          },
+                          "why": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "value",
+                          "sure",
+                          "why"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "reply": {
+                      "type": "string"
+                    },
+                    "sums": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "number"
+                          },
+                          "each": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "item",
+                          "count",
+                          "each"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "ok": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "readings",
+                    "reply",
+                    "sums",
+                    "ok"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "description": "Any other failure, in the ApiError body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/readings/photo": {
       "post": {
         "operationId": "read_photo",
@@ -9172,7 +9393,7 @@
                                 "type": "null"
                               }
                             ],
-                            "description": "Null when the photo cannot tell."
+                            "description": "Null when it cannot be told."
                           },
                           "sure": {
                             "type": "string",
@@ -9233,8 +9454,8 @@
     "/api/readings/status": {
       "get": {
         "operationId": "reader_status",
-        "summary": "Check photo reading",
-        "description": "Whether this server can read photos.",
+        "summary": "Check live reading",
+        "description": "Whether this server can read photos and messages.",
         "tags": [
           "readings"
         ],

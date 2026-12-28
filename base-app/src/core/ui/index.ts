@@ -6,6 +6,7 @@ export { AgentVisualView, type AgentVisualViewProps } from './AgentVisual';
 export { ApiStatusBadge } from './ApiStatusBadge';
 export { AuthScreen, type AuthScreenProps } from './AuthScreen';
 export { Brand } from './Brand';
+export { FieldEditor, type FieldEditorProps } from './FieldEditor';
 export { formatValue } from './formatValue';
 export { KpiSection } from './KpiSection';
 export { LinkedText, type LinkedTextProps } from './LinkedText';

@@ -5,6 +5,7 @@ import {
   Button,
   Cluster,
   type CsvSink,
+  FieldEditor,
   FileDropzone,
   FormField,
   NativeSelect,
@@ -24,9 +25,8 @@ import {
   type Reading,
   valueText,
 } from '~/core/utils';
-import { FieldEditor } from './FieldEditor';
 import { FieldRow } from './FieldRow';
-import { PRESETS, type Preset } from './presets';
+import { COMMON_FIELDS, PRESETS, type Preset } from './presets';
 import { type SavedItem, SavedItems, saneItems } from './SavedItems';
 import { type ReadyPhoto, shrinkPhoto } from './shrinkPhoto';
 
@@ -369,7 +369,15 @@ export default function PhotoTaggingPage({
         csvSink={csvSink}
         onRemove={(gone) => setStoredItems(items.filter((i) => i.id !== gone.id))}
       />
-      <FieldEditor open={editing} fields={fields} onOpenChange={setEditing} onUse={applyFields} />
+      <FieldEditor
+        open={editing}
+        title="Choose fields"
+        description="What you want to know about each photo."
+        ideas={COMMON_FIELDS}
+        fields={fields}
+        onOpenChange={setEditing}
+        onUse={applyFields}
+      />
     </Page>
   );
 }

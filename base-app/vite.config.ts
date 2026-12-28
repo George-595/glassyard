@@ -32,9 +32,7 @@ const realtimeOff = process.env.VERCEL === '1' && process.env.VITE_REALTIME === 
    helpers every component calls) are the long-cached chunks a sign-in page needs. The charts (the
    chart library, the kit's chart components, the assistant's visual) are fenced into one chunk that only the pages drawing a chart import (a KPI tile fetches its sparkline from it only when it has a
    trend). The menus', dialogs'
-   and popovers' library (the UI SDK) have no group: the signed-in app's file
-   (src/app/SignedIn.tsx) is what imports them, so they ride with it and the sign-in page never
-   fetches them (the toast library, which every page's Toaster needs, stays in the entry). */
+   and popovers' library (the UI SDK) is the signed-in app's: the sign-in page never fetches it (the toast library, which every page's Toaster needs, stays in the entry). */
 const CHUNK_GROUPS = [
   { name: 'react', test: /node_modules\/(react|react-dom|scheduler)\//, priority: 40 },
   {
@@ -46,6 +44,15 @@ const CHUNK_GROUPS = [
     name: 'charts',
     test: /node_modules\/(@tanstack\/charts|d3-[^/]+|internmap)\/|packages\/ui\/src\/charts\/|src\/core\/ui\/AgentVisual/,
     priority: 20,
+    includeDependenciesRecursively: false,
+  },
+  /* The menus', dialogs' and popovers' library, where six files or more share it. Left alone, each page that
+     opens a sheet cut it into more pieces, all of them in Home's first load (229 kB in 46 files, 223 in 36). */
+  {
+    name: 'menus',
+    test: /node_modules\/@ui-sdk\//,
+    minShareCount: 6,
+    priority: 15,
     includeDependenciesRecursively: false,
   },
   // everything else the entry needs, in one chunk instead of a dozen small ones

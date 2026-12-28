@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Button,
   Cluster,
@@ -13,7 +12,8 @@ import {
   Stack,
   TagInput,
   Text,
-} from '~/core/ui';
+} from '@glassyard/ui';
+import { useState } from 'react';
 import {
   FIELD_LIMITS,
   type FieldDef,
@@ -22,7 +22,6 @@ import {
   fieldsProblem,
   hasOptions,
 } from '~/core/utils';
-import { COMMON_FIELDS } from './presets';
 
 /* Where the person says what they want back. Edits are a draft until "Use these fields", so a half-made field
    never reaches the page or the server. */
@@ -124,16 +123,18 @@ function FieldCard({
 
 function Editor({
   initial,
+  ideas,
   onUse,
 }: {
   initial: readonly FieldDef[];
+  ideas: readonly Omit<FieldDef, 'id'>[];
   onUse: (fields: FieldDef[]) => void;
 }) {
   const [draft, setDraft] = useState<FieldDef[]>([...initial]);
   const [tried, setTried] = useState(false);
   const full = draft.length >= FIELD_LIMITS.fields;
   const problem = fieldsProblem(draft);
-  const unused = COMMON_FIELDS.filter(
+  const unused = ideas.filter(
     (idea) => !draft.some((f) => f.label.toLowerCase() === idea.label.toLowerCase()),
   );
   const add = (idea: Omit<FieldDef, 'id'>) => {
@@ -167,7 +168,7 @@ function Editor({
         </Cluster>
         {full && (
           <Text size="small" tone="muted">
-            That is {FIELD_LIMITS.fields} fields, the most one photo can fill.
+            That is {FIELD_LIMITS.fields} fields, the most one read can fill.
           </Text>
         )}
       </Section>
@@ -198,25 +199,29 @@ function Editor({
   );
 }
 
-export function FieldEditor({
-  open,
-  fields,
-  onOpenChange,
-  onUse,
-}: {
+export interface FieldEditorProps {
   open: boolean;
+  title: string;
+  description: string;
+  /** Fields offered beside a blank one. */
+  ideas: readonly Omit<FieldDef, 'id'>[];
   fields: readonly FieldDef[];
   onOpenChange: (open: boolean) => void;
   onUse: (fields: FieldDef[]) => void;
-}) {
+}
+
+export function FieldEditor({
+  open,
+  title,
+  description,
+  ideas,
+  fields,
+  onOpenChange,
+  onUse,
+}: FieldEditorProps) {
   return (
-    <Sheet
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Choose fields"
-      description="What you want to know about each photo."
-    >
-      {open && <Editor initial={fields} onUse={onUse} />}
+    <Sheet open={open} onOpenChange={onOpenChange} title={title} description={description}>
+      {open && <Editor initial={fields} ideas={ideas} onUse={onUse} />}
     </Sheet>
   );
 }
