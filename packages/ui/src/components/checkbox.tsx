@@ -62,7 +62,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   if (label === undefined)
     return <input ref={inner} type="checkbox" className={cls} onChange={changed} {...props} />;
   return (
-    <label className="ui-check-row inline-flex cursor-pointer items-center gap-1.5 rounded-xs pr-2 text-[13px] leading-normal text-fg-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-fg has-[:disabled]:cursor-not-allowed has-[:disabled]:hover:bg-transparent motion-reduce:transition-none">
+    <label className="ui-check-row -ms-1 inline-flex cursor-pointer items-center gap-1.5 rounded-xs pr-2 text-[13px] leading-normal text-fg-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-fg has-[:disabled]:cursor-not-allowed has-[:disabled]:hover:bg-transparent motion-reduce:transition-none">
       <input ref={inner} type="checkbox" className={cls} onChange={changed} {...props} />
       {label}
     </label>

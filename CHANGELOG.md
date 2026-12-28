@@ -3,6 +3,34 @@
 What changed for someone who installs Glassyard, newest first. A change your app must act on is marked **Breaking**,
 with the fix. `glassyard`, `@glassyard/ui`, `@glassyard/server` and `@glassyard/colors` share one version.
 
+## 1.4.0
+
+Spacing, edges and corners now follow one page of rules, `docs/SPACING.md`, and icons another, `ICONS.md`. Nothing in your code has to change, but
+most screens move by a few pixels, so look at yours after you upgrade.
+
+- Every surface has the same corner: `KpiTile`, `StatTile` and the `DataTable` frame match `Card` (14px), and the
+  figures in a `KpiTile` start on the same line as the words in a `Card`. Boxes drawn inside a card are no longer
+  rounder than the card.
+- `DataTable`: the header and the row lines reach the frame's left edge. They started 3px in. A sticky header has
+  the same shade as one that scrolls.
+- The words of a `FeedList`, `ActionList`, `Checkbox`, `RadioGroup` or `Thinking` row line up with the heading above
+  them. The hover wash steps out to the side instead.
+- `Slider` and `RangeSlider`: the groove runs the full width, level with the label.
+- A clearable `DatePicker` or `DateRangePicker` no longer draws its clear button over the calendar icon.
+- `FormField` takes no extra space while it has no error, so a field in a toolbar is level with the buttons beside it.
+- `PasswordInput`: Show / Hide sits inside the field, and `PasswordStrength` is as wide as the field.
+- `ActivityHeatmap`: the weekday names stay in view while the weeks scroll. They could be cut in half.
+- `TimeField` shows 09:30 as one time, and the hours under `TimeRange` stay inside it.
+- Titles in cards side by side are level, with or without a button beside them.
+- **Icons have one line thickness, 1.5px, at every size.** It used to follow the size, from 1px to 1.8px. The kit's
+  icons now come in five sizes: 12, 14, 16, 18 and 24. Drop any `strokeWidth` you pass to `Icon`.
+- **Every figure is in the sans.** `UsageMeter` still set its amounts in the monospace. Tabular numerals line up in a
+  column without it. Keep `Num mono` for codes and ids.
+- `buttonAttrs` takes a third argument, `'start'`, for button links stacked in a column.
+- `Skeleton` takes `radius="lg"`, to stand in for a card.
+- **`glassyard-check-craft` has a new rule, `off-scale`:** padding, margin, gaps and corners typed as px or rem
+  (`px-[13px]`) fail it. Use a step (`px-3`), or give the reason in a `craft-ok:` comment.
+
 ## 1.3.1
 
 - A `Sheet` or `DetailSheet` whose content was taller than the screen drew its footer over the last fields. The content

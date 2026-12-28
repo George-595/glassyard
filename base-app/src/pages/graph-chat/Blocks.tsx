@@ -10,6 +10,7 @@ import {
   DescriptionList,
   FollowUps,
   Grid,
+  Num,
   Stack,
   Tabs,
   Text,
@@ -30,7 +31,7 @@ function Item({ item }: { item: ItemCard }) {
       <Stack gap={2}>
         <Cluster justify="between" align="baseline" gap={3} nowrap>
           <CardTitle as="h4">{item.name}</CardTitle>
-          <Text size="mono">{money(item.price)}</Text>
+          <Num>{money(item.price)}</Num>
         </Cluster>
         <Text size="small" tone="muted">
           {item.blurb}

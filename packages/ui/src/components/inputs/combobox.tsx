@@ -102,7 +102,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
           }}
           className={cn(chipButton, 'end-8')}
         >
-          <Icon name="x" size={13} />
+          <Icon name="x" size={14} />
         </button>
       )}
       <button

@@ -1,6 +1,5 @@
 import {
   type KeyboardEvent,
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -253,13 +252,6 @@ export function ActivityHeatmap({
 
   // open scrolled to the latest weeks when the year does not fit (a phone)
   const scrollBox = useRef<HTMLDivElement | null>(null);
-  const setBox = useCallback(
-    (el: HTMLDivElement | null) => {
-      boxRef(el);
-      scrollBox.current = el;
-    },
-    [boxRef],
-  );
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll once the grid is laid out at this width
   useEffect(() => {
     const el = scrollBox.current;
@@ -306,7 +298,7 @@ export function ActivityHeatmap({
   const least = coarse ? TOUCH_CELL : CELL;
   const cell =
     boxWidth > 0 && model.weeks > 0
-      ? Math.min(MAX_CELL, Math.max(least, Math.floor((boxWidth - LABEL_W) / model.weeks)))
+      ? Math.min(MAX_CELL, Math.max(least, Math.floor(boxWidth / model.weeks)))
       : least;
   const swatch = Math.round(cell * 0.75);
 
@@ -346,93 +338,108 @@ export function ActivityHeatmap({
         {view === 'city' && (
           <HeatCity cells={model.cells} max={model.max} label={`${title}. ${summary}`} />
         )}
-        <div
-          ref={setBox}
-          hidden={view === 'city'}
-          className="ui-heatmap-scroll max-w-full overflow-x-auto pb-1"
-        >
+        <div hidden={view === 'city'} className="flex min-w-0 [&[hidden]]:hidden">
+          {/* the weekday names stay put while the weeks scroll, so none is ever cut in half */}
           <div
-            className="relative"
-            style={{ width: LABEL_W + model.weeks * cell, minWidth: 'min-content' }}
+            aria-hidden="true"
+            className="ui-heatmap-days shrink-0 pt-5 text-[13px] text-fg-subtle"
+            style={{ width: LABEL_W }}
           >
-            <div aria-hidden="true" className="relative h-5 text-[13px] text-fg-subtle">
-              {months.map((m) => (
-                <span
-                  key={`${m.col}-${m.text}`}
-                  className="absolute top-0"
-                  style={{ left: LABEL_W + m.col * cell }}
-                >
-                  {m.text}
-                </span>
-              ))}
-            </div>
-            {/* biome-ignore lint/a11y/useSemanticElements: a calendar of days is an ARIA grid, not a table */}
+            {rows.map((_, r) => (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: seven fixed weekday rows
+                key={r}
+                className="flex items-center"
+                style={{ height: cell }}
+              >
+                {labelRows[r]}
+              </span>
+            ))}
+          </div>
+          <div ref={boxRef} className="min-w-0 flex-1">
+            {/* a whole number of weeks wide, so the oldest week in view is never a sliver */}
             <div
-              ref={grid}
-              role="grid"
-              aria-label={`${title}. ${summary}`}
-              aria-readonly="true"
-              className="flex flex-col"
+              ref={scrollBox}
+              className="ui-heatmap-scroll overflow-x-auto pb-1"
+              style={{ maxWidth: boxWidth > cell ? Math.floor(boxWidth / cell) * cell : undefined }}
             >
-              {rows.map((cells, r) => (
-                // biome-ignore lint/a11y/useSemanticElements: rows of an ARIA grid
-                // biome-ignore lint/a11y/useFocusableInteractive: a grid row is not itself a tab stop; its cells are
-                <div
-                  // biome-ignore lint/suspicious/noArrayIndexKey: seven fixed weekday rows
-                  key={r}
-                  role="row"
-                  className="flex"
-                  style={{ height: cell }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 pr-2 text-[13px]/6 text-fg-subtle"
-                    style={{ width: LABEL_W }}
-                  >
-                    {labelRows[r]}
-                  </span>
-                  {cells.map((c, i) => (
-                    // biome-ignore lint/a11y/useSemanticElements: a day cell of an ARIA grid
-                    <div
-                      key={c.date}
-                      role="gridcell"
-                      tabIndex={c.date === tabStop ? 0 : -1}
-                      aria-label={nameOf(c)}
-                      aria-selected={undefined}
-                      data-date={c.date}
-                      data-level={c.level}
-                      className={cn(
-                        'group/cell grid shrink-0 place-items-center rounded-[5px] outline-none',
-                        'focus-visible:[box-shadow:var(--ring)]',
-                        onSelectDate && 'cursor-pointer',
-                      )}
-                      style={{
-                        width: cell,
-                        height: cell,
-                        marginLeft: i === 0 ? c.col * cell : 0,
-                      }}
-                      onFocus={() => {
-                        setActive(c.date);
-                        setHover(null);
-                      }}
-                      onKeyDown={(e) => onKey(e, c)}
-                      onClick={() => onSelectDate?.(c.date)}
-                      onPointerEnter={() => setHover(c.date)}
-                      onPointerLeave={() => setHover(null)}
+              <div
+                className="relative"
+                style={{ width: model.weeks * cell, minWidth: 'min-content' }}
+              >
+                <div aria-hidden="true" className="relative h-5 text-[13px] text-fg-subtle">
+                  {months.map((m) => (
+                    <span
+                      key={`${m.col}-${m.text}`}
+                      className="absolute top-0"
+                      style={{ left: m.col * cell }}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'rounded-[4px] border border-solid forced-colors:[forced-color-adjust:none]',
-                          'transition-transform duration-(--dur-fast) ease-(--ease-out) group-hover/cell:scale-110 motion-reduce:transition-none motion-reduce:group-hover/cell:scale-100',
-                          LEVEL[c.level],
-                        )}
-                        style={{ width: swatch, height: swatch }}
-                      />
+                      {m.text}
+                    </span>
+                  ))}
+                </div>
+                {/* biome-ignore lint/a11y/useSemanticElements: a calendar of days is an ARIA grid, not a table */}
+                <div
+                  ref={grid}
+                  role="grid"
+                  aria-label={`${title}. ${summary}`}
+                  aria-readonly="true"
+                  className="flex flex-col"
+                >
+                  {rows.map((cells, r) => (
+                    // biome-ignore lint/a11y/useSemanticElements: rows of an ARIA grid
+                    // biome-ignore lint/a11y/useFocusableInteractive: a grid row is not itself a tab stop; its cells are
+                    <div
+                      // biome-ignore lint/suspicious/noArrayIndexKey: seven fixed weekday rows
+                      key={r}
+                      role="row"
+                      className="flex"
+                      style={{ height: cell }}
+                    >
+                      {cells.map((c, i) => (
+                        // biome-ignore lint/a11y/useSemanticElements: a day cell of an ARIA grid
+                        <div
+                          key={c.date}
+                          role="gridcell"
+                          tabIndex={c.date === tabStop ? 0 : -1}
+                          aria-label={nameOf(c)}
+                          aria-selected={undefined}
+                          data-date={c.date}
+                          data-level={c.level}
+                          className={cn(
+                            'group/cell grid shrink-0 place-items-center rounded-[5px] outline-none',
+                            'focus-visible:[box-shadow:var(--ring)]',
+                            onSelectDate && 'cursor-pointer',
+                          )}
+                          style={{
+                            width: cell,
+                            height: cell,
+                            marginLeft: i === 0 ? c.col * cell : 0,
+                          }}
+                          onFocus={() => {
+                            setActive(c.date);
+                            setHover(null);
+                          }}
+                          onKeyDown={(e) => onKey(e, c)}
+                          onClick={() => onSelectDate?.(c.date)}
+                          onPointerEnter={() => setHover(c.date)}
+                          onPointerLeave={() => setHover(null)}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              'rounded-[4px] border border-solid forced-colors:[forced-color-adjust:none]',
+                              'transition-transform duration-(--dur-fast) ease-(--ease-out) group-hover/cell:scale-110 motion-reduce:transition-none motion-reduce:group-hover/cell:scale-100',
+                              LEVEL[c.level],
+                            )}
+                            style={{ width: swatch, height: swatch }}
+                          />
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </div>

@@ -43,7 +43,7 @@ export function FollowUps({
             'disabled:cursor-not-allowed disabled:text-fg-disabled',
           )}
         >
-          <Icon name="sparkles" size={13} className="shrink-0 text-primary" />
+          <Icon name="sparkles" size={14} className="shrink-0 text-primary" />
           <span>{q}</span>
         </button>
       ))}

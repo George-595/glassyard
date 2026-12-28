@@ -131,7 +131,7 @@ function CopilotHeader({
         className="ui-copilot-mark relative inline-flex size-9 items-center justify-center rounded-full bg-brand text-on-primary"
         data-on={busy || undefined}
       >
-        <Icon name="sparkles" size={17} />
+        <Icon name="sparkles" size={16} />
       </span>
       <div className="flex min-w-0 flex-1 basis-48 flex-col">
         <h3 id={titleId} className="m-0 font-sans text-[15px] font-semibold text-fg">
@@ -226,13 +226,13 @@ function LineMark({ state }: { state: LineState }) {
   if (state === 'done')
     return (
       <span className="inline-flex size-5 items-center justify-center rounded-full bg-success-soft text-success">
-        <Icon name="check" size={12} strokeWidth={3} />
+        <Icon name="check" size={12} />
       </span>
     );
   if (state === 'refused' || state === 'failed')
     return (
       <span className="inline-flex size-5 items-center justify-center rounded-full bg-danger-soft text-danger">
-        <Icon name="x" size={12} strokeWidth={3} />
+        <Icon name="x" size={12} />
       </span>
     );
   if (state === 'working' || state === 'asking')
@@ -246,7 +246,7 @@ function LineMark({ state }: { state: LineState }) {
 function StepLines({ lines }: { lines: readonly Line[] }) {
   return (
     <ol
-      className="relative m-0 flex list-none flex-col gap-1 rounded-lg border border-solid border-border-subtle bg-sunken p-2"
+      className="relative m-0 flex list-none flex-col gap-1 rounded-md border border-solid border-border-subtle bg-sunken p-2"
       aria-label="What the agent did"
       aria-live="polite"
     >
@@ -289,9 +289,9 @@ function AskFirst({
     <div
       role="alertdialog"
       aria-label="The agent asks first"
-      className="ui-copilot-ask relative flex flex-wrap items-center gap-2 rounded-lg border border-solid border-warning bg-warning-soft p-2.5 ps-3 font-sans text-[13px] text-fg"
+      className="ui-copilot-ask relative flex flex-wrap items-center gap-2 rounded-md border border-solid border-warning bg-warning-soft p-2.5 ps-3 font-sans text-[13px] text-fg"
     >
-      <Icon name="shield" size={15} />
+      <Icon name="shield" size={16} />
       <span className="min-w-0 flex-1 font-semibold">{text}</span>
       <Button size="sm" variant="neutral" onClick={() => onAnswer(false)}>
         Skip
@@ -577,7 +577,7 @@ export function AgentCopilot({
     <section
       aria-labelledby={`${panelId}-t`}
       className={cn(
-        'ui-copilot relative flex w-full min-w-0 flex-col gap-3 overflow-hidden rounded-xl border border-solid border-border bg-surface p-4 [box-shadow:var(--elev-2)] glass-chrome',
+        'ui-copilot relative flex w-full min-w-0 flex-col gap-3 overflow-hidden rounded-lg border border-solid border-border bg-surface p-4 [box-shadow:var(--elev-2)] glass-chrome',
         className,
       )}
       data-busy={busy || undefined}
@@ -605,7 +605,7 @@ export function AgentCopilot({
             onClick={() => run(p)}
             className="ui-copilot-prompt inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-pill border border-solid border-border bg-raised px-3.5 font-sans text-[13px] text-fg transition-[border-color,background-color,translate] duration-(--dur-fast) ease-(--ease-out) pointer-coarse:min-h-12 hover:-translate-y-px hover:border-brand focus-visible:outline-none focus-visible:[box-shadow:var(--ring)] disabled:cursor-not-allowed disabled:text-disabled-fg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <Icon name="sparkles" size={13} className="text-brand" />
+            <Icon name="sparkles" size={14} className="text-brand" />
             {p.prompt}
           </button>
         ))}

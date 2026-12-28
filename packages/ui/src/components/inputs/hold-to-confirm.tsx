@@ -171,7 +171,7 @@ export function HoldToConfirm({
       >
         <HoldFill variant={variant} holding={holding} done={done} duration={duration} />
         <span className="relative inline-flex items-center gap-1.5">
-          <HoldIcon done={done} icon={icon} size={size === 'xl' ? 20 : 14} />
+          <HoldIcon done={done} icon={icon} size={size === 'xl' ? 18 : 14} />
           {text}
         </span>
       </Button>

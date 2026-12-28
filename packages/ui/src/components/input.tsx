@@ -34,7 +34,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
         className={cn(
           'ui-input',
           fieldClasses,
-          'px-2.5 py-[7px] placeholder:text-fg-subtle placeholder:opacity-100',
+          'px-2.5 py-1.5 placeholder:text-fg-subtle placeholder:opacity-100',
           className,
         )}
         {...props}
@@ -54,7 +54,7 @@ export const Textarea = forwardRef<
       className={cn(
         'ui-input ui-textarea',
         fieldClasses,
-        'min-h-16 resize-y px-2.5 py-[7px] placeholder:text-fg-subtle placeholder:opacity-100',
+        'min-h-16 resize-y px-2.5 py-2 placeholder:text-fg-subtle placeholder:opacity-100',
         className,
       )}
       {...props}

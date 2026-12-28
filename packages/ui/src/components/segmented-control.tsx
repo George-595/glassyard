@@ -133,6 +133,7 @@ export function SegmentedControl({
       data-ready={box ? '' : undefined}
       style={vars}
       className={cn(
+        // craft-ok: 3px and the 1px edge are the 4px between the track's radius and the pill's
         'ui-segmented group relative items-center gap-0.5 rounded-lg border border-solid border-border bg-sunken p-[3px]',
         '[box-shadow:var(--elev-0)] forced-colors:border-[CanvasText]',
         fullWidth ? 'flex w-full' : 'inline-flex max-w-full',
@@ -174,7 +175,7 @@ export function SegmentedControl({
             fullWidth ? 'flex-1' : 'shrink-0',
           )}
         >
-          {o.icon && <Icon name={o.icon} size={size === 'lg' ? 22 : 14} />}
+          {o.icon && <Icon name={o.icon} size={size === 'lg' ? 24 : 14} />}
           {o.label}
         </SegmentedControlItem>
       ))}

@@ -337,7 +337,7 @@ function SidebarPane({
 }) {
   return (
     <>
-      <div className="ui-sidebar-head box-border flex min-h-14 shrink-0 items-center justify-between gap-2 border-b border-solid border-border pt-[calc(0.25rem+env(safe-area-inset-top))] pr-2.5 pb-1 pl-[max(1rem,env(safe-area-inset-left))] group-data-[collapsed]/shell:md:justify-center group-data-[collapsed]/shell:md:px-2">
+      <div className="ui-sidebar-head box-border flex min-h-14 shrink-0 items-center justify-between gap-2 border-b border-solid border-border pt-[calc(0.25rem+env(safe-area-inset-top))] pr-2.5 pb-1 pl-[max(1.25rem,env(safe-area-inset-left))] group-data-[collapsed]/shell:md:justify-center group-data-[collapsed]/shell:md:px-2">
         <div className="ui-sidebar-brand flex min-w-0 items-center gap-2 text-[15px]/[1.2] font-semibold text-fg group-data-[collapsed]/shell:md:sr-only">
           {brand}
         </div>
@@ -350,7 +350,7 @@ function SidebarPane({
           aria-controls={sidebarId}
           onClick={onToggleCollapsed}
         >
-          <Icon name="panel-left" size={16} />
+          <Icon name="panel-left" size={18} />
         </Button>
         <Button
           variant="ghost"
@@ -359,7 +359,7 @@ function SidebarPane({
           aria-label="Close navigation"
           onClick={onClose}
         >
-          <Icon name="x" size={16} />
+          <Icon name="x" size={18} />
         </Button>
       </div>
       <div className="ui-sidebar-body min-h-0 flex-1 overflow-y-auto max-md:overscroll-contain px-2.5 pt-2 pb-4 group-data-[collapsed]/shell:md:px-2">
@@ -681,7 +681,7 @@ export function Topbar({ title, actions, variant = 'default', leading, brand }: 
         barProps.className,
         // never shrinks: in an app that scrolls a column of a fixed height, min-h-14 (which counts the
         // safe area) let the bar shrink and the page slide under its controls (George, 24 Dec 2026)
-        'ui-topbar glass-chrome sticky top-0 z-20 box-border flex min-h-14 shrink-0 items-center gap-3 max-[359px]:gap-2 border-b border-solid border-border bg-bar pt-[calc(0.25rem+env(safe-area-inset-top))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-1 pl-[max(0.75rem,env(safe-area-inset-left))] md:pr-[max(1.25rem,env(safe-area-inset-right))] md:pl-[max(1.25rem,env(safe-area-inset-left))] [box-shadow:var(--glass-rim)]',
+        'ui-topbar glass-chrome sticky top-0 z-20 box-border flex min-h-14 shrink-0 items-center gap-3 max-[359px]:gap-2 border-b border-solid border-border bg-bar pt-[calc(0.25rem+env(safe-area-inset-top))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-1 pl-[max(0.75rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] [box-shadow:var(--glass-rim)]',
       )}
       data-variant={variant}
     >

@@ -195,7 +195,7 @@ export function Dialog({
         disabled={!dismissible}
         onClick={() => ref.current?.close()}
       >
-        <Icon name="x" size={15} />
+        <Icon name="x" size={16} />
       </Button>
     </dialog>
   );

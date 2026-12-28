@@ -7,9 +7,10 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { applyBaseline, guard, readBaseline, writeBaseline } from '@glassyard/ui/checks/rule-guard';
-import { eligible, findAll, findings, RULES, stripComments } from './check-rules.mjs';
+import { badIcon, eligible, findAll, findings, RULES, stripComments } from './check-rules.mjs';
 
 const plant = {
+  'icon-sizes': ['packages/ui/src/i.tsx', '<Icon name="x" size={15} />\n'],
   'lint-disable-reason': ['packages/ui/src/a.tsx', 'x(); // oxlint-disable-line no-console\n'],
   'sound-only-through-playSound': ['base-app/src/b.ts', 'const a = new Audio("ding.mp3");\n'],
   'env-read-once': ['base-app/server/services/c.ts', 'const k = process.env.KEY;\n'],
@@ -173,4 +174,20 @@ test('RETURNING is refused in the server package too', () => {
     findings(root).map((f) => f.split(' ')[1]),
     ['no-returning:'],
   );
+});
+
+test('icon-sizes: the five sizes and drawings pass; other sizes and a line thickness fail', () => {
+  for (const ok of [
+    '<Icon name="x" />',
+    '<Icon name="x" size={12} className={cn(a, b)} />',
+    '<Icon name="x" size={size === \'h2\' ? 34 : 24} />',
+    '<Glyph name="trash" size={size} />',
+    '<circle strokeWidth={2} />',
+  ])
+    assert.equal(badIcon(ok), false, ok);
+  for (const bad of [
+    '<Icon name="x" size={open ? 18 : 13} />',
+    '<Icon name="x" strokeWidth={3} />',
+  ])
+    assert.equal(badIcon(bad), true, bad);
 });

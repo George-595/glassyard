@@ -80,7 +80,7 @@ export function FrostReveal({
   return (
     <div
       className={cn(
-        'ui-frost relative isolate min-w-0 overflow-hidden rounded-xl border border-solid border-border',
+        'ui-frost relative isolate min-w-0 overflow-hidden rounded-lg border border-solid border-border',
         className,
       )}
     >

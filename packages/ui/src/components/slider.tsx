@@ -118,8 +118,13 @@ export function Slider({
         className="ui-slider-root w-full"
       >
         <SliderControl className="relative flex h-6 w-full touch-none items-center select-none">
-          <SliderTrack className="relative mx-3 h-1.5 grow rounded-pill border border-solid border-border-input bg-sunken [box-shadow:var(--elev-0)] data-disabled:border-disabled-border data-disabled:bg-disabled forced-colors:border-[CanvasText]">
-            <SliderIndicator className="h-full rounded-pill bg-primary data-disabled:bg-disabled-fg forced-colors:bg-[Highlight]" />
+          <SliderTrack className={TRACK}>
+            <SliderIndicator
+              className={cn(
+                'h-full rounded-pill bg-primary data-disabled:bg-disabled-fg forced-colors:bg-[Highlight]',
+                FILL_START,
+              )}
+            />
             <Ticks marks={marks} min={min} max={max} />
             <SliderThumb aria-labelledby={labelId} className={THUMB} />
           </SliderTrack>
@@ -145,6 +150,19 @@ function marksOf(
     ? Array.from({ length: count + 1 }, (_, i) => Number((min + i * step).toPrecision(12)))
     : [];
 }
+
+/* The thumb's centre runs the track, so the track keeps 12px (half a thumb) clear at each end for
+   it. The groove is drawn by ::before, out to the control's own edges: it lines up with the label
+   above it and the thumb stops flush with both. */
+const TRACK = cn(
+  'ui-slider-track relative mx-3 h-1.5 grow',
+  "before:absolute before:inset-y-0 before:-inset-x-3 before:rounded-pill before:border before:border-solid before:border-border-input before:bg-sunken before:content-[''] before:[box-shadow:var(--elev-0)]",
+  'data-disabled:before:border-disabled-border data-disabled:before:bg-disabled forced-colors:before:border-[CanvasText]',
+);
+
+/* The filled part of a one-thumb slider starts at the groove's own end, not 12px into it. */
+const FILL_START =
+  "before:absolute before:inset-y-0 before:-start-3 before:w-4 before:rounded-s-pill before:bg-[inherit] before:content-['']";
 
 const THUMB = cn(
   'ui-slider-thumb relative box-border block size-6 cursor-grab rounded-full border-2 border-solid border-primary bg-raised [box-shadow:var(--elev-2)]',
@@ -196,8 +214,8 @@ function TickLabels({
           key={m}
           className={cn(
             'absolute top-0 text-[13px] whitespace-nowrap text-fg-subtle tabular-nums',
-            // centred on its mark, except at the two ends of the track, where it would stick out
-            m <= min ? '' : m >= max ? '-translate-x-full' : '-translate-x-1/2',
+            // centred on its mark, except at the two ends, where it lines up with the groove
+            m <= min ? '-ms-3' : m >= max ? 'ms-3 -translate-x-full' : '-translate-x-1/2',
           )}
           style={{ left: `${((m - min) / span) * 100}%` }}
         >
@@ -303,7 +321,7 @@ export function RangeSlider({
         className="ui-slider-root w-full"
       >
         <SliderControl className="relative flex h-6 w-full touch-none items-center select-none">
-          <SliderTrack className="relative mx-3 h-1.5 grow rounded-pill border border-solid border-border-input bg-sunken [box-shadow:var(--elev-0)] data-disabled:border-disabled-border data-disabled:bg-disabled forced-colors:border-[CanvasText]">
+          <SliderTrack className={TRACK}>
             <SliderIndicator className="h-full rounded-pill bg-primary data-disabled:bg-disabled-fg forced-colors:bg-[Highlight]" />
             <Ticks marks={marks} min={min} max={max} />
             <SliderThumb index={0} aria-label={names[0]} className={THUMB} />

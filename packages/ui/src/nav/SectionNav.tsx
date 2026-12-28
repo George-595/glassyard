@@ -51,7 +51,7 @@ export interface SectionNavProps {
    pill (blur and specular rim). In the sidebar's icon rail (the shell's data-collapsed, on
    the desktop layout) the link centres on its icon and the text is visually hidden. */
 const linkClasses = cn(
-  'ui-nav-link relative box-border flex min-h-6 pointer-coarse:min-h-12 items-center gap-2 px-2.5 py-[5px]',
+  'ui-nav-link relative box-border flex min-h-6 pointer-coarse:min-h-12 items-center gap-2 px-2.5 py-1.5',
   'border border-solid border-transparent font-sans text-[13px] leading-[1.3] font-semibold text-fg-muted no-underline',
   'transition-[background-color,color,border-color] duration-[120ms] motion-reduce:transition-none',
   'hover:bg-hover hover:text-fg',
@@ -110,7 +110,7 @@ export function SectionNav({
                 onNavigate(s);
               }}
             >
-              {s.icon && <Icon name={s.icon} size={distance ? 24 : 15} />}
+              {s.icon && <Icon name={s.icon} size={distance ? 24 : 16} />}
               <span
                 className={cn(
                   'ui-nav-text',

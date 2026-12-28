@@ -148,7 +148,7 @@ export function TableSearch({
           className="absolute right-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-xs border-0 bg-transparent p-0 text-fg-muted hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
           onClick={clear}
         >
-          <Icon name="x" size={13} />
+          <Icon name="x" size={14} />
         </button>
       )}
     </div>
@@ -201,7 +201,7 @@ export function FacetFilter({ facet, className }: FacetFilterProps) {
       {facet.options.length === 0 ? (
         <p className="m-0 [font:var(--t-small)] text-fg-subtle">No options.</p>
       ) : (
-        <fieldset className="m-0 flex max-h-60 min-w-0 flex-col gap-0.5 overflow-y-auto border-0 p-0">
+        <fieldset className="m-0 flex max-h-60 min-w-0 flex-col gap-0.5 overflow-y-auto border-0 p-0 ps-1 -ms-1">
           <legend className="sr-only">{facet.label}</legend>
           {facet.options.map((o) => (
             <Checkbox
@@ -316,7 +316,7 @@ export function ColumnToggle<T>({ table, className }: ColumnToggleProps<T>) {
         </Button>
       }
     >
-      <fieldset className="m-0 flex max-h-60 min-w-0 flex-col gap-0.5 overflow-y-auto border-0 p-0">
+      <fieldset className="m-0 flex max-h-60 min-w-0 flex-col gap-0.5 overflow-y-auto border-0 p-0 ps-1 -ms-1">
         <legend className="sr-only">Visible columns</legend>
         {hideable.map((c) => {
           const shown = table.visibleColumns.some((v) => v.key === c.key);
@@ -667,7 +667,7 @@ export function SavedViews<T>({
                   'rounded-e-none border-e-0',
                 )}
               >
-                {on && <Icon name="check" size={13} />}
+                {on && <Icon name="check" size={14} />}
                 {v.name}
               </button>
               <button

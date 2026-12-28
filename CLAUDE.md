@@ -35,7 +35,7 @@ Per-repo additions go in `glassyard-checks.json`.
 - Button level by intent, one primary per view. Primary is ink, not a hue; azure marks only links, focus, selection and the secondary level. Pair every colour signal with text, an icon or an arrow.
 - Native elements first; custom widgets follow the WAI-ARIA APG. Test accessible names the way a browser computes them, not only `textContent` in jsdom (a collapsed plain space passes jsdom and fails a screen reader).
 - Every animation stops under reduced motion; sound only answers a deliberate action. Never put `backdrop-filter` on a card or badge: blur is for chrome with text passing under it.
-- UI follows the anti-slop defaults in `docs/TASTE.md`; break one only with a stated reason.
+- UI follows the anti-slop defaults in `docs/TASTE.md` and the spacing, edge and corner rules in `docs/SPACING.md`; break one only with a stated reason.
 - The server is the authorization guard; client hiding is cosmetic. Anything the assistant can do goes through `defineAction` with the caller's role checks.
 - Status changes are `UPDATE … WHERE id AND from-state`, acting on `rowsAffected`; one `phase` value on the client, never several booleans.
 - Inside `db.transaction`, read only through `tx` (SQLite has one connection and hangs). Do slow CPU work (scrypt) before the transaction. Use `ON CONFLICT` behind `db.driver`, never a caught duplicate.

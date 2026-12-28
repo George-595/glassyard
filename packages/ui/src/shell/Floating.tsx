@@ -164,7 +164,7 @@ export function Fab({
           className,
         )}
       >
-        <Icon name={icon} size={22} />
+        <Icon name={icon} size={24} />
         {extended && (
           <span aria-hidden="true" className="max-md:hidden">
             {label}

@@ -27,7 +27,7 @@ const FILL: Record<SeaGlassTint, string> = {
   amber: 'bg-seaglass-6',
 };
 const BOX: Record<IconCircleSize, string> = { md: 'size-10', lg: 'size-12' };
-const GLYPH: Record<IconCircleSize, number> = { md: 20, lg: 24 };
+const GLYPH: Record<IconCircleSize, number> = { md: 18, lg: 24 };
 
 export function IconCircle({
   icon,

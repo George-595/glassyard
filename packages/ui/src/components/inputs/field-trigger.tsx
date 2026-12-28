@@ -52,7 +52,7 @@ export const FieldTrigger = forwardRef<HTMLButtonElement, FieldTriggerProps>(fun
           'ui-input',
           fieldClasses,
           'flex w-full cursor-pointer items-center justify-between gap-2 px-2.5 text-left',
-          size === 'sm' ? 'min-h-8 py-1 text-[13px]' : 'py-[7px]',
+          size === 'sm' ? 'min-h-8 py-1 text-[13px]' : 'py-1.5',
           onClear && display && 'pe-9',
           className,
         )}
@@ -60,16 +60,16 @@ export const FieldTrigger = forwardRef<HTMLButtonElement, FieldTriggerProps>(fun
         <span id={valueId} className={cn('truncate', !display && 'text-fg-subtle')}>
           {display || placeholder}
         </span>
-        <Glyph name="calendar" size={15} className="shrink-0 text-fg-muted" />
+        <Glyph name="calendar" size={16} className="shrink-0 text-fg-muted" />
       </button>
       {onClear && display && !disabled && (
         <button
           type="button"
           aria-label={clearLabel}
           onClick={onClear}
-          className="absolute end-7 top-1/2 inline-grid size-6 -translate-y-1/2 cursor-pointer place-items-center rounded-xs border-0 bg-transparent text-fg-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)] motion-reduce:transition-none"
+          className="absolute end-1.5 top-1/2 inline-grid size-6 -translate-y-1/2 cursor-pointer place-items-center rounded-xs border-0 bg-transparent text-fg-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:[box-shadow:var(--ring)] motion-reduce:transition-none"
         >
-          <Icon name="x" size={13} />
+          <Icon name="x" size={14} />
         </button>
       )}
     </div>

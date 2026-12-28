@@ -127,17 +127,17 @@ export function PhotoCropper({
             ))}
           </ImageCropperViewport>
           <div className="flex items-center gap-2">
-            <Icon name="zoom-out" size={15} className="text-fg-muted" />
+            <Icon name="zoom-out" size={16} className="text-fg-muted" />
             <ImageCropperZoom
               aria-label="Zoom"
               className="ui-crop-zoom h-6 min-w-0 flex-1 cursor-pointer accent-brand"
             />
-            <Icon name="zoom-in" size={15} className="text-fg-muted" />
+            <Icon name="zoom-in" size={16} className="text-fg-muted" />
             <ImageCropperRotate aria-label="Turn a quarter clockwise" className={tool}>
-              <Icon name="rotate-cw" size={15} />
+              <Icon name="rotate-cw" size={16} />
             </ImageCropperRotate>
             <ImageCropperFlip aria-label="Mirror" className={tool}>
-              <Icon name="flip" size={15} />
+              <Icon name="flip" size={16} />
             </ImageCropperFlip>
           </div>
         </ImageCropper>
@@ -156,7 +156,7 @@ export function PhotoCropper({
                 className="ui-crop-result-img size-full object-contain"
               />
             ) : (
-              <Icon name="crop" size={22} className="text-fg-subtle" />
+              <Icon name="crop" size={24} className="text-fg-subtle" />
             )}
           </div>
           <figcaption

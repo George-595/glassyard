@@ -123,7 +123,7 @@ export function RadioGroup({
         {options.map((o) => (
           <label
             key={o.value}
-            className="ui-radio-row inline-flex cursor-pointer items-start pointer-coarse:min-h-12 pointer-coarse:items-center gap-1.5 rounded-xs pe-2 text-[13px] leading-normal text-fg transition-colors duration-(--dur-fast) has-[:disabled]:cursor-not-allowed has-[:disabled]:text-disabled-fg motion-reduce:transition-none"
+            className="ui-radio-row -ms-1 inline-flex cursor-pointer items-start pointer-coarse:min-h-12 pointer-coarse:items-center gap-1.5 rounded-xs pe-2 text-[13px] leading-normal text-fg transition-colors duration-(--dur-fast) has-[:disabled]:cursor-not-allowed has-[:disabled]:text-disabled-fg motion-reduce:transition-none"
           >
             <input
               type="radio"

@@ -11,6 +11,7 @@ import {
   type ColumnLayout,
   EmptyRow,
   ExpandHead,
+  HEAD_FILL,
   HiddenHead,
   LoadingTable,
   type RowOptions,
@@ -183,7 +184,7 @@ export function DataTableView<T>({
               <span className="sticky start-4 inline-block">{caption}</span>
             </TableCaption>
             <TableHeader
-              className={cn((stickyHeader || virtual) && 'sticky top-0 z-10 bg-surface-solid')}
+              className={cn((stickyHeader || virtual) && ['sticky top-0 z-10', HEAD_FILL])}
             >
               <HeadRow
                 ref={headRow}
@@ -322,7 +323,7 @@ function useScrollEdges(el: HTMLElement | null, content: string) {
    glass layers, so it must not scroll; the region inside does. */
 function frameClass(className: string | undefined) {
   return cn(
-    'ui-table-frame relative min-w-0 max-w-full rounded-md border border-solid border-border bg-surface [box-shadow:var(--elev-0)] has-[>.ui-table-scroll:focus-visible]:[box-shadow:var(--ring)] forced-colors:border-[CanvasText]',
+    'ui-table-frame relative min-w-0 max-w-full rounded-lg border border-solid border-border bg-surface [box-shadow:var(--elev-0)] has-[>.ui-table-scroll:focus-visible]:[box-shadow:var(--ring)] forced-colors:border-[CanvasText]',
     className,
   );
 }

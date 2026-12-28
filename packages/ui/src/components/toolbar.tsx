@@ -72,7 +72,7 @@ function Pop({ icon, on }: { icon: IconName; on: boolean }) {
   return (
     <Icon
       name={icon}
-      size={17}
+      size={18}
       className={cn(
         'transition-transform duration-(--dur-base) ease-(--ease-out) motion-reduce:transition-none',
         on && 'animate-[ui-pop_var(--dur-slow)_var(--ease-out)] motion-reduce:animate-none',
@@ -157,7 +157,7 @@ export function Toolbar({
                 >
                   {it.options.map((o) => (
                     <ToggleRoot key={o.value} value={o.value} aria-label={o.label} className={tool}>
-                      <Icon name={o.icon} size={17} />
+                      <Icon name={o.icon} size={18} />
                       <Caption label={o.label} />
                     </ToggleRoot>
                   ))}
@@ -172,7 +172,7 @@ export function Toolbar({
                 onClick={() => onAction?.(it.id)}
                 className={tool}
               >
-                <Icon name={it.icon} size={17} />
+                <Icon name={it.icon} size={18} />
                 <Caption label={it.label} shortcut={it.shortcut} />
               </ToolbarButton>
             );

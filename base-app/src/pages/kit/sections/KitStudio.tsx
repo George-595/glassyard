@@ -480,7 +480,7 @@ function LayoutBlocks() {
             />
           </ResizablePane>
           <ResizableHandle aria-label="Resize the file list" />
-          <ResizablePane defaultSize={45} minSize={25}>
+          <ResizablePane padded defaultSize={45} minSize={25}>
             <PaneHeader title={`${picked}.tsx`} />
             <Stack gap={2}>
               <Text tone="muted">
@@ -490,7 +490,7 @@ function LayoutBlocks() {
             </Stack>
           </ResizablePane>
           <ResizableHandle aria-label="Resize the preview" />
-          <ResizablePane defaultSize={25} minSize={15}>
+          <ResizablePane padded defaultSize={25} minSize={15}>
             <PaneHeader title="Preview" />
             <Text tone="muted">A third pane, for a preview or an inspector.</Text>
           </ResizablePane>

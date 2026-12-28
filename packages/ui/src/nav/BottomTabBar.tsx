@@ -73,7 +73,7 @@ export function BottomTabBar({ tabs, current, label = 'Main', onNavigate }: Bott
                 )}
               >
                 <span className="relative inline-flex">
-                  <Icon name={t.icon} size={22} />
+                  <Icon name={t.icon} size={24} />
                   {t.dot && (
                     <span
                       aria-hidden="true"

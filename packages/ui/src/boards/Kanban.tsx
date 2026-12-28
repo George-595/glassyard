@@ -271,7 +271,7 @@ function NarrowKanban({
         ))}
       </div>
       {col && (
-        <div className="ui-kanban-col flex flex-col gap-2 rounded-xl border border-solid border-border-subtle bg-sunken p-2 glass:bg-surface glass-chrome">
+        <div className="ui-kanban-col flex flex-col gap-2 rounded-lg border border-solid border-border-subtle bg-sunken p-2 glass:bg-surface glass-chrome">
           {col.cards.length === 0 && (
             <p className="m-0 px-2 py-4 text-center text-[13px] text-fg-muted">
               Nothing in {col.title}.
@@ -286,7 +286,7 @@ function NarrowKanban({
                   disabled={!canMove}
                   onClick={() => onPick((p) => (p === card.id ? null : card.id))}
                   className={cn(
-                    'ui-kanban-card flex w-full cursor-pointer flex-col gap-2 rounded-lg border border-solid border-border bg-surface p-3 text-start [box-shadow:var(--elev-1)] outline-none focus-visible:[box-shadow:var(--ring)] disabled:cursor-default',
+                    'ui-kanban-card flex w-full cursor-pointer flex-col gap-2 rounded-md border border-solid border-border bg-surface p-3 text-start [box-shadow:var(--elev-1)] outline-none focus-visible:[box-shadow:var(--ring)] disabled:cursor-default',
                     picked === card.id && 'border-brand',
                   )}
                 >
@@ -577,7 +577,7 @@ export function Kanban({ columns, onChange, label, columnFooter, className }: Ka
             <div
               key={col.id}
               className={cn(
-                'ui-kanban-col flex w-72 shrink-0 snap-start flex-col gap-2 rounded-xl border border-solid border-border-subtle bg-sunken p-2 transition-[background-color,border-color] duration-(--dur-fast) glass:bg-surface glass-chrome',
+                'ui-kanban-col flex w-72 shrink-0 snap-start flex-col gap-2 rounded-lg border border-solid border-border-subtle bg-sunken p-2 transition-[background-color,border-color] duration-(--dur-fast) glass:bg-surface glass-chrome',
                 drag?.over?.col === ci && 'border-brand',
               )}
             >
@@ -592,7 +592,7 @@ export function Kanban({ columns, onChange, label, columnFooter, className }: Ka
                       <li
                         key={`ph-${card.id}`}
                         aria-hidden="true"
-                        className="ui-kanban-ph rounded-lg border-2 border-dashed border-brand bg-brand-soft"
+                        className="ui-kanban-ph rounded-md border-2 border-dashed border-brand bg-brand-soft"
                         style={{ height: drag?.h }}
                       />
                     ),
@@ -612,7 +612,7 @@ export function Kanban({ columns, onChange, label, columnFooter, className }: Ka
                         onKeyDown={(e) => onKeyDown(e, card.id)}
                         onBlur={() => putBack(card.id)}
                         className={cn(
-                          'ui-kanban-card flex w-full cursor-grab touch-none flex-col gap-2 rounded-lg border border-solid border-border bg-surface p-3 text-start [box-shadow:var(--elev-1)] transition-[box-shadow,translate,border-color,rotate] duration-(--dur-fast) ease-(--ease-out) hover:-translate-y-px hover:border-border-strong hover:[box-shadow:var(--elev-2)] focus-visible:outline-none focus-visible:[box-shadow:var(--ring)] active:cursor-grabbing motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+                          'ui-kanban-card flex w-full cursor-grab touch-none flex-col gap-2 rounded-md border border-solid border-border bg-surface p-3 text-start [box-shadow:var(--elev-1)] transition-[box-shadow,translate,border-color,rotate] duration-(--dur-fast) ease-(--ease-out) hover:-translate-y-px hover:border-border-strong hover:[box-shadow:var(--elev-2)] focus-visible:outline-none focus-visible:[box-shadow:var(--ring)] active:cursor-grabbing motion-reduce:transition-none motion-reduce:hover:translate-y-0',
                           held?.id === card.id &&
                             'rotate-1 border-brand [box-shadow:var(--elev-3)] motion-reduce:rotate-0',
                         )}
@@ -625,7 +625,7 @@ export function Kanban({ columns, onChange, label, columnFooter, className }: Ka
                 {placeholderAt >= shown && (
                   <li
                     aria-hidden="true"
-                    className="ui-kanban-ph rounded-lg border-2 border-dashed border-brand bg-brand-soft"
+                    className="ui-kanban-ph rounded-md border-2 border-dashed border-brand bg-brand-soft"
                     style={{ height: drag?.h }}
                   />
                 )}
@@ -638,7 +638,7 @@ export function Kanban({ columns, onChange, label, columnFooter, className }: Ka
       {drag && dragged && (
         <div
           aria-hidden="true"
-          className="ui-kanban-ghost pointer-events-none fixed top-0 left-0 z-[70] flex flex-col gap-2 rounded-lg border border-solid border-brand bg-surface p-3 [box-shadow:var(--elev-3)] glass-chrome"
+          className="ui-kanban-ghost pointer-events-none fixed top-0 left-0 z-[70] flex flex-col gap-2 rounded-md border border-solid border-brand bg-surface p-3 [box-shadow:var(--elev-3)] glass-chrome"
           style={{ width: drag.w, translate: `${drag.x - drag.dx}px ${drag.y - drag.dy}px` }}
         >
           <CardBody card={dragged} />

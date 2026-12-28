@@ -219,7 +219,7 @@ export function SeaGlassDock({ items, label = 'Dock', className }: SeaGlassDockP
                 />
                 <span className="relative text-fg" aria-hidden="true">
                   {typeof it.icon === 'string' ? (
-                    <Icon name={it.icon as IconName} size={20} />
+                    <Icon name={it.icon as IconName} size={18} />
                   ) : (
                     it.icon
                   )}

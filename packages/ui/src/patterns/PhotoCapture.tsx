@@ -112,7 +112,7 @@ export function PhotoCapture({
         {busy ? busyLabel : ''}
       </p>
       <label className={label('primary')} htmlFor={`${id}-camera`} data-capture="camera">
-        <Icon name="camera" size={20} />
+        <Icon name="camera" size={18} />
         <span>{busy ? busyLabel : cameraLabel}</span>
         <input
           id={`${id}-camera`}
@@ -129,7 +129,7 @@ export function PhotoCapture({
         htmlFor={`${id}-gallery`}
         data-capture="gallery"
       >
-        {!quiet && <Icon name="image" size={20} />}
+        {!quiet && <Icon name="image" size={18} />}
         <span>{galleryLabel}</span>
         <input
           id={`${id}-gallery`}

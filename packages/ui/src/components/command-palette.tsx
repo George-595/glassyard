@@ -442,7 +442,7 @@ function PaletteOption({
         'forced-colors:aria-selected:[outline:2px_solid_Highlight]',
       )}
     >
-      {item.icon && <Icon name={item.icon} size={15} />}
+      {item.icon && <Icon name={item.icon} size={16} />}
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
       {item.shortcut && (
         <span className="inline-flex items-center gap-1" aria-hidden="true">

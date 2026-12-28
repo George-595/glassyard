@@ -425,6 +425,6 @@ describe('Skeleton', () => {
     // serialised the way a browser does (jsdom 31's CSS engine): 0 reads back as 0px
     expect(table.style.gridTemplateColumns).toBe('repeat(5, minmax(0px, 1fr))');
     expect(table.querySelectorAll('.ui-skeleton')).toHaveLength(5 * 4);
-    expect(table.children[5]?.className).toContain('py-[9px]');
+    expect(table.children[5]?.className).toContain('px-4 py-2');
   });
 });

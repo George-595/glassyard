@@ -1,4 +1,5 @@
 import { Icon, type IconProps } from './Icon';
+import { iconStroke } from './stroke';
 
 const PLAN_ICONS = {
   cube: <path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5M3 7l9 5v10" />,
@@ -36,7 +37,7 @@ export function PlanIcon({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={iconStroke(size)}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className ? `ui-icon ${className}` : 'ui-icon'}

@@ -142,7 +142,7 @@ export function ValueStepper({
           if (!off) by(direction);
         }}
       >
-        <Icon name={direction === 1 ? 'plus' : 'minus'} size={size === 'lg' ? 28 : 20} />
+        <Icon name={direction === 1 ? 'plus' : 'minus'} size={size === 'lg' ? 28 : 18} />
       </Button>
     );
   };

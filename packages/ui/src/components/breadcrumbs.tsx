@@ -53,7 +53,7 @@ export function Breadcrumbs({
               )}
               {!last && (
                 <span aria-hidden="true" className="ui-breadcrumb-sep text-fg-subtle">
-                  <Icon name="chevron-right" size={13} />
+                  <Icon name="chevron-right" size={14} />
                 </span>
               )}
             </li>

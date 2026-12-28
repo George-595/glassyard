@@ -678,7 +678,7 @@ describe('AppShell', () => {
     render(rail('normal'));
     expect($('.ui-nav-text').className).toContain('text-[10px]');
     expect($('.ui-nav-text').className).not.toContain('text-[15px]');
-    expect($('.ui-nav-link svg').getAttribute('width')).toBe('15');
+    expect($('.ui-nav-link svg').getAttribute('width')).toBe('16');
     expect($('.ui-shell').className).toContain('[--sidebar-w:64px]');
   });
 

@@ -3,7 +3,7 @@ import { LiquidGlass } from '../glass/LiquidGlass';
 import { cn } from '../lib/cn';
 
 /* StatTile — the metric tile (total equity, CAGR, drawdown …): micro-label,
-   tabular mono figure, green/red for direction. Liquid Glass in the glass
+   tabular figure, green/red for direction. Liquid Glass in the glass
    skin, like Card.
 
    Fixed on port (WCAG 1.4.1, use of colour): the direction is no longer told
@@ -31,11 +31,11 @@ export function StatTile({
 }: StatTileProps) {
   return (
     <LiquidGlass
-      // the label sits 10px in: keep the thinned rim band narrower than that
+      // the label sits 12px in: keep the thinned rim band narrower than that
       band={8}
       className={cn(
-        'ui-stat-tile m-0 flex flex-col gap-[3px] px-[13px] py-2.5',
-        'rounded-md border border-solid border-border bg-surface',
+        'ui-stat-tile m-0 flex flex-col gap-1 p-3',
+        'rounded-lg border border-solid border-border bg-surface',
         '[box-shadow:var(--elev-card)]',
         className,
       )}

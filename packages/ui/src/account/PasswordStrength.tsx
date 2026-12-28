@@ -61,40 +61,35 @@ export function PasswordStrength({
 
   return (
     <div id={id} className={cn('ui-password-strength flex flex-col gap-2', className)}>
-      <div className="flex items-center gap-3">
-        {/* biome-ignore lint/a11y/useSemanticElements: <meter> cannot draw four segments */}
-        <div
-          role="meter"
-          aria-label="Password strength"
-          aria-valuemin={0}
-          aria-valuemax={4}
-          aria-valuenow={result.score}
-          aria-valuetext={result.score === 0 ? 'Nothing entered' : result.label}
-          className="grid h-2 flex-1 grid-cols-4 gap-1"
-        >
-          {[1, 2, 3, 4].map((n) => (
-            <span
-              key={n}
-              data-filled={n <= result.score || undefined}
-              className={cn(
-                'rounded-pill border border-solid border-border-input forced-colors:border-[CanvasText]',
-                n <= result.score ? FILL[result.score] : 'bg-sunken',
-                'forced-colors:data-[filled]:bg-[Highlight]',
-              )}
-            />
-          ))}
-        </div>
-        <span
-          aria-hidden="true"
-          className="min-w-16 text-right text-fg [font:var(--t-small)]"
-          data-testid="strength-label"
-        >
-          <span className="font-semibold">{result.score === 0 ? '' : result.label}</span>
-        </span>
+      {/* biome-ignore lint/a11y/useSemanticElements: <meter> cannot draw four segments */}
+      <div
+        role="meter"
+        aria-label="Password strength"
+        aria-valuemin={0}
+        aria-valuemax={4}
+        aria-valuenow={result.score}
+        aria-valuetext={result.score === 0 ? 'Nothing entered' : result.label}
+        className="grid h-2 grid-cols-4 gap-1"
+      >
+        {[1, 2, 3, 4].map((n) => (
+          <span
+            key={n}
+            data-filled={n <= result.score || undefined}
+            className={cn(
+              'rounded-pill border border-solid border-border-input forced-colors:border-[CanvasText]',
+              n <= result.score ? FILL[result.score] : 'bg-sunken',
+              'forced-colors:data-[filled]:bg-[Highlight]',
+            )}
+          />
+        ))}
       </div>
-      {result.score > 0 && result.hint && (
-        <p className="m-0 text-fg-muted [font:var(--t-small)]">{result.hint}</p>
-      )}
+      {/* under the bars, so they run the field's full width; always there, so nothing moves */}
+      <p className="m-0 flex min-h-5 flex-wrap gap-x-2 text-fg-muted [font:var(--t-small)]">
+        <span aria-hidden="true" className="font-semibold text-fg" data-testid="strength-label">
+          {result.score === 0 ? '' : result.label}
+        </span>
+        {result.score > 0 && result.hint && <span>{result.hint}</span>}
+      </p>
       {requirements && (
         <ul aria-label="Password requirements" className="m-0 flex list-none flex-col gap-1 p-0">
           {items.map(([text, met]) => (

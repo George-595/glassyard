@@ -189,6 +189,7 @@ function stageClass(paper: boolean, variant: 'panel' | 'bare', className: string
     'ui-seaglass relative isolate',
     paper && 'bg-seaglass-paper text-fg',
     variant === 'panel' &&
+      // craft-ok: rounder than the pebbles' 20px it holds, so the corners nest
       'overflow-hidden rounded-[24px] border border-solid border-border-subtle p-5 sm:p-8',
     className,
   );

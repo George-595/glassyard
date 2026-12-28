@@ -90,7 +90,7 @@ export function UsageMeter({
                 state === 'over' ? 'text-danger' : 'text-warning',
               )}
             >
-              <Icon name="alert" size={13} />
+              <Icon name="alert" size={14} />
               {state === 'over' ? 'Over limit' : 'Almost full'}
             </span>
           )}
@@ -164,7 +164,7 @@ export function UsageMeter({
               />
             </svg>
             <span>{s.label}</span>
-            <span className="font-mono tabular-nums text-fg">{formatValue(s.value)}</span>
+            <span className="tabular-nums text-fg">{formatValue(s.value)}</span>
             <span className="tabular-nums text-fg-subtle">
               {percent.format(limit > 0 ? s.value / limit : 0)}
             </span>
@@ -183,7 +183,7 @@ export function UsageMeter({
             />
           </svg>
           <span>{freeLabel}</span>
-          <span className="font-mono tabular-nums text-fg">{formatValue(free)}</span>
+          <span className="tabular-nums text-fg">{formatValue(free)}</span>
         </li>
       </ul>
     </div>

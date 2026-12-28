@@ -81,7 +81,7 @@ export function Menu({
   align = 'start',
   defaultOpen = false,
   iconOnly = false,
-  iconSize = 15,
+  iconSize = 16,
   variant,
   triggerClassName,
   className,
@@ -150,7 +150,7 @@ export function Menu({
             }
             const body = (
               <>
-                {item.icon && <Icon name={item.icon} size={15} />}
+                {item.icon && <Icon name={item.icon} size={16} />}
                 {item.label}
               </>
             );

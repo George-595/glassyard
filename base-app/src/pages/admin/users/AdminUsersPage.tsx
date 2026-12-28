@@ -414,7 +414,7 @@ export default function AdminUsersPage() {
       description={query.status === 'success' ? counts : 'Who can sign in, and what they can do.'}
       actions={
         <Button onClick={openInvite}>
-          <Icon name="plus" size={15} />
+          <Icon name="plus" size={16} />
           Invite user
         </Button>
       }

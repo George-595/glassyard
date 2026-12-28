@@ -64,7 +64,7 @@ export function SnapDrawer({
       expandOnScroll
     >
       <DrawerTrigger {...buttonAttrs('outline', 'md')}>
-        <Icon name="layers" size={15} />
+        <Icon name="layers" size={16} />
         {trigger}
       </DrawerTrigger>
       <DrawerBackdrop className="ui-drawer-backdrop fixed inset-0 z-40 bg-scrim" />

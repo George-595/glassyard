@@ -16,6 +16,7 @@ const TabsList: React.ForwardRefExoticComponent<
   <TabsListPart
     ref={ref}
     className={cn(
+      // craft-ok: 3px and the 1px edge are the 4px between the list's radius and the tab's
       'inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-solid border-border bg-sunken p-[3px] [box-shadow:var(--elev-0)] forced-colors:border-[CanvasText]',
       className,
     )}

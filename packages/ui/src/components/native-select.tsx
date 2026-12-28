@@ -25,7 +25,7 @@ export const NativeSelect = forwardRef<HTMLSelectElement, SelectHTMLAttributes<H
           className={cn(
             'ui-select',
             fieldClasses,
-            'col-start-1 row-start-1 cursor-pointer appearance-none py-[5px] ps-3 pe-9',
+            'col-start-1 row-start-1 cursor-pointer appearance-none py-1 ps-2.5 pe-9',
             '[&_option]:bg-surface-solid [&_option]:text-fg',
             className,
           )}
@@ -34,7 +34,7 @@ export const NativeSelect = forwardRef<HTMLSelectElement, SelectHTMLAttributes<H
         <Icon
           name="chevron-down"
           size={16}
-          className="pointer-events-none col-start-1 row-start-1 me-3 justify-self-end text-fg-muted"
+          className="pointer-events-none col-start-1 row-start-1 me-2.5 justify-self-end text-fg-muted"
         />
       </span>
     );

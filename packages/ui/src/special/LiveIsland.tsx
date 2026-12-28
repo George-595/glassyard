@@ -103,6 +103,7 @@ export function LiveIsland({
       <section
         ref={shell}
         aria-label={label}
+        // craft-ok: a phone island's own corner, rounder than a card when it opens
         className="ui-island-shell overflow-hidden rounded-[28px] bg-fg text-surface-solid [box-shadow:var(--elev-3)]"
         data-open={open || undefined}
         style={box && box.w > 0 ? { width: box.w, height: box.h } : undefined}
@@ -166,7 +167,7 @@ function IslandHead({
         )}
       >
         {pct !== null && !open && <Ring value={pct} />}
-        <Icon name={main.icon} size={open ? 18 : 14} strokeWidth={2.4} />
+        <Icon name={main.icon} size={open ? 18 : 14} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className={cn('truncate font-semibold', size)}>{main.title}</span>
@@ -235,7 +236,7 @@ function IslandBubble({ other, onSelect }: { other: IslandActivity; onSelect: ()
       )}
     >
       {other.progress !== undefined && <Ring value={other.progress} />}
-      <Icon name={other.icon} size={16} strokeWidth={2.4} />
+      <Icon name={other.icon} size={16} />
     </button>
   );
 }
