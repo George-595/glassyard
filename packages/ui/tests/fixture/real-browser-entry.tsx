@@ -25,6 +25,7 @@ import { SnapDrawer } from '../../src/components/snap-drawer';
 import { Tabs } from '../../src/components/tabs';
 import { TimeField } from '../../src/components/time-field';
 import { Keypad } from '../../src/controls/Keypad';
+import { Icon } from '../../src/icons/Icon';
 import { AppShell, Topbar } from '../../src/shell/AppShell';
 import { ThemeToggle } from '../../src/shell/ThemeToggle';
 import { FrostReveal } from '../../src/special/FrostReveal';
@@ -240,13 +241,32 @@ function Fields() {
   );
 }
 
-/* Sections side by side, the way cards share a row: with no button, a small one and a full one. */
+/* Sections side by side, the way cards share a row: with no button, a small one, a full one, and two that start with an icon. */
 function Titles() {
   return (
     <div className="ui-app flex gap-4 p-4">
       <Section title="None" className="w-56" />
       <Section title="Small" className="w-56" actions={<Button size="sm">Go</Button>} />
       <Section title="Full" className="w-56" actions={<Button>Go</Button>} />
+      <Section
+        title="Icon"
+        className="w-56"
+        actions={
+          <Button>
+            <Icon name="plus" size={16} />
+            Go
+          </Button>
+        }
+      />
+      <Section
+        title="Bare"
+        className="w-56"
+        actions={
+          <Button aria-label="Add">
+            <Icon name="plus" size={16} />
+          </Button>
+        }
+      />
     </div>
   );
 }

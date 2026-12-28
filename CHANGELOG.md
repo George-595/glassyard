@@ -21,7 +21,7 @@ most screens move by a few pixels, so look at yours after you upgrade.
 - `PasswordInput`: Show / Hide sits inside the field, and `PasswordStrength` is as wide as the field.
 - `ActivityHeatmap`: the weekday names stay in view while the weeks scroll. They could be cut in half.
 - `TimeField` shows 09:30 as one time, and the hours under `TimeRange` stay inside it.
-- `Section`: titles side by side are level, with or without a button (up to the default 36px) beside them.
+- `Section`: titles side by side are level, with or without a button beside them (up to 36px, the default with a mouse).
 - **Icons have one line thickness, 1.5px, at every size.** It used to follow the size, from 1px to 1.8px. The kit's
   small icons now come in five sizes: 12, 14, 16, 18 and 24. A bigger one is a drawing, and its line grows with it. Drop any `strokeWidth` you pass to `Icon`.
 - **Every figure is in the sans.** `UsageMeter` still set its amounts in the monospace. Tabular numerals line up in a

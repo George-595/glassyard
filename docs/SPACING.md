@@ -47,4 +47,4 @@ The gap inside a group is always smaller than the gap round it: that is what say
 ## Headings side by side
 
 Titles in cards that share a row sit on one line, with or without a button beside them (`Section` does this for a
-button up to 36px, the default).
+button up to 36px, the default with a mouse; a 48px touch button moves its title 5px).

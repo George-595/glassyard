@@ -66,9 +66,10 @@ export function Section({
         </div>
         {/* a button is taller than the title: it shares the title's baseline and reaches 8px above
             it, so a button of up to 36px never pushes the title down, and titles in cards side by
-            side stay on one line with or without one (wrapped, gap-y repays the 8px) */}
+            side stay on one line with or without one (wrapped, gap-y repays the 8px). The invisible
+            first character gives the row a text baseline, whatever the button starts with. */}
         {actions && (
-          <div className="ui-section-actions -mt-2 flex flex-wrap items-center gap-2">
+          <div className="ui-section-actions -mt-2 before:-me-2 before:content-['\200b'] flex flex-wrap items-center gap-2">
             {actions}
           </div>
         )}

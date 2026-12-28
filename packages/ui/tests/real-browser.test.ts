@@ -542,9 +542,9 @@ it('keeps the titles of sections side by side level, with or without a button', 
             s.getBoundingClientRect().top,
         ),
       );
-      expect(tops).toHaveLength(3);
+      expect(tops).toHaveLength(5);
       for (const top of tops) expect(Math.abs(top)).toBeLessThan(0.5);
     },
-    { hash: '#titles', ready: '.ui-section >> nth=2' },
+    { hash: '#titles', ready: '.ui-section >> nth=4' },
   );
 });
