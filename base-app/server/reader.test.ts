@@ -78,21 +78,17 @@ describe('POST /api/readings/photo', () => {
     expect((await json(over)).error.code).toBe('reader_daily_limit');
   });
 
-  it('counts a failed read that was charged, and gives back one that was not', async () => {
-    await start({ dailyMax: 1 });
+  it('counts a read the provider refused, so bad photos cannot be sent without end', async () => {
+    await start({ dailyMax: 2 });
     app.llm.reply = async () => {
-      throw new LlmError('http', 'anthropic', 'secret provider words', 529);
+      throw new LlmError('http', 'anthropic', 'secret provider words', 400);
     };
     const failed = await read();
     expect(failed.status).toBe(502);
     expect(await failed.text()).not.toContain('secret');
-    app.llm.reply = async () => {
-      const cut = new LlmError('bad_response', 'anthropic', 'cut off', 200);
-      cut.usage = { inputTokens: 10, outputTokens: 8000 };
-      throw cut;
-    };
     expect((await read()).status).toBe(502);
     expect((await read()).status).toBe(429);
+    expect(app.llmCalls).toHaveLength(2);
   });
 
   it('says whether live reading is on', async () => {

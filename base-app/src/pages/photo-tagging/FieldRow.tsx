@@ -66,7 +66,11 @@ function Control({
   value,
   onChange,
   control,
-}: Pick<FieldRowProps, 'field' | 'value' | 'onChange'> & { control: ControlProps }) {
+  roomy,
+}: Pick<FieldRowProps, 'field' | 'value' | 'onChange'> & {
+  control: ControlProps;
+  roomy: boolean;
+}) {
   const options = field.options ?? [];
   switch (field.kind) {
     case 'choice':
@@ -121,8 +125,8 @@ function Control({
       );
     case 'text': {
       const text = typeof value === 'string' ? value : '';
-      // a long answer gets room to be read
-      return text.length > 60 ? (
+      // a long answer gets room to be read; decided by what was read, so typing never swaps the box
+      return roomy ? (
         <Textarea {...control} rows={3} value={text} onChange={(e) => onChange(e.target.value)} />
       ) : (
         <Input {...control} value={text} onChange={(e) => onChange(e.target.value || null)} />
@@ -150,6 +154,7 @@ export function FieldRow({ field, value, reading, edited, busy, onChange }: Fiel
             field={field}
             value={value}
             onChange={onChange}
+            roomy={typeof reading?.value === 'string' && reading.value.length > 60}
             control={reading ? { ...c, 'aria-describedby': whyId } : c}
           />
         )}

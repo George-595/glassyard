@@ -16,7 +16,7 @@ import { ServiceError } from './errors.ts';
 
 /* The reader: something messy in, one checked value per chosen field out (docs/READERS.md). Every read is
    a paid call, so it is counted first: per person and address each hour, and for everyone each day. A read
-   the provider never charged for is given back. Nothing is stored. */
+   that never reached the provider is given back. Nothing is stored. */
 
 /** What is read. A photo today; the message template adds `{ text }`. */
 export interface ReaderSource {
@@ -126,8 +126,9 @@ export function createReader(o: ReaderOptions) {
       } catch (err) {
         if (!(err instanceof LlmError)) throw err;
         o.log.warn('reader.failed', { code: err.code, status: err.status, ...err.usage });
-        // refused before any tokens were counted: nothing was charged, so it does not count
-        if (err.code === 'config' || (err.code === 'http' && !err.usage)) await giveBack();
+        // Given back only when the provider was never called. A call it refused still counts: a stranger
+        // could otherwise send it bad photos without end, on the owner's key.
+        if (err.code === 'config') await giveBack();
         throw asServiceError(err);
       }
     },

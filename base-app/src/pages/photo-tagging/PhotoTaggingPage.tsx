@@ -162,7 +162,9 @@ export default function PhotoTaggingPage({
   const read = async () => {
     if (!photo) return;
     const mine = ++turn.current;
-    clearAnswers();
+    // what the person corrected stays theirs when the photo is read again
+    setReadings([]);
+    setProblem('');
     setPhase('reading');
     try {
       const reply = await api.readPhoto({ photo: photo.ready.base64, fields });

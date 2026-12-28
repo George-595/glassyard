@@ -76,6 +76,19 @@ describe('PhotoTaggingPage', () => {
     expect(csv).not.toContain('Peugeot');
   });
 
+  it('keeps a correction when the photo is read again, and the box while it is typed in', async () => {
+    await open();
+    await addPhoto();
+    await click(button('Read the photo'));
+    await flush();
+    const box = control('textbox', 'Brand');
+    await changeValue(box, 'R'.repeat(80));
+    expect(control('textbox', 'Brand')).toBe(box);
+    await click(button('Read it again'));
+    await flush();
+    expect(control('textbox', 'Brand').value).toBe('R'.repeat(80));
+  });
+
   it('asks for a field the person added', async () => {
     await open();
     await click(button('Choose fields'));

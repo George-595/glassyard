@@ -43,9 +43,10 @@ tokens (28 px patches). What a whole read costs is **not measured yet**: the mod
 billed as output, so do not quote a price until real reads are in the log (`reader.read`).
 
 1. The key is only ever in the server's environment, and no page or reply holds it.
-2. Each reply is capped at 8,000 tokens (thinking included) and a set at 12 fields, so one read cannot cost more than about $0.11,
+2. Each reply is capped at 8,000 tokens (thinking included) and a set at 12 fields, so one read costs at most about $0.11 on the default model
+   (a little more if a refusal moves it to a fallback model),
    even for a caller who skips the browser's resizing (4,784 image tokens at most).
-3. Limits, counted in the database: 6 reads an hour per visitor address on the demo login (60 per person otherwise)
+3. Every call that reaches the provider counts, even one it refuses. Limits, counted in the database: 6 reads an hour per visitor address on the demo login (60 per person otherwise)
    and `READER_DAILY_MAX` reads a day for everyone (default 40).
 4. **The hard stop is a monthly spend limit on the key's own workspace in the Claude Console**, set before the key is
    given to the server. The public demo's database is in memory and the server sleeps when idle, so its counts start again
