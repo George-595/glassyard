@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { type ButtonHTMLAttributes, forwardRef, type MouseEvent } from 'react';
+import { iconStroke } from '../icons/stroke';
 import { cn } from '../lib/cn';
 import { playSound, type SoundName } from '../sound';
 
@@ -227,7 +228,7 @@ function Spinner() {
         height="16"
         fill="none"
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth={iconStroke(16)}
         strokeLinecap="round"
         className="animate-spin motion-reduce:animate-none"
       >

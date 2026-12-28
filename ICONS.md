@@ -38,8 +38,8 @@ Bigger than 24 is a drawing and keeps its proportions.
 
 ## Decisions
 
-- One thickness (28 Dec 2026): a fixed 2-unit stroke came out anywhere from 1px to 1.8px. GitHub's and
-  Atlassian's sets hold 1.5px at every size too. Drawn at 1.5px, everything from 14px up stays clear.
+- One thickness (28 Dec 2026): a fixed 2-unit stroke came out anywhere from 1px to 2px. GitHub's
+  icons are 1.5px at 16 and 24, and Atlassian's are 1.5px too (IBM's go the other way and scale). Drawn at 1.5px, everything from 14px up stays clear.
 
 - Drawn, not ported (1 Dec 2026): `globe` (was `shield` for Sites), `receipt` (was `tag` for
   Bills), `briefcase` (was `package` for Studio), `shapes` (was `panel-left` for the Kit),

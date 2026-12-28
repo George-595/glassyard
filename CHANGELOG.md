@@ -22,9 +22,9 @@ most screens move by a few pixels, so look at yours after you upgrade.
 - `ActivityHeatmap`: the weekday names stay in view while the weeks scroll. They could be cut in half.
 - `TimeField` shows 09:30 as one time, and the hours under `TimeRange` stay inside it.
 - `Section`: titles side by side are level, with or without a button beside them (up to 36px, the default with a mouse).
-- **Icons have one line thickness, 1.5px, at every size.** It used to follow the size, from 1px to 1.8px. The kit's
+- **Icons have one line thickness, 1.5px, at every size up to 24.** It used to follow the size, from 1px to 2px. The kit's
   small icons now come in five sizes: 12, 14, 16, 18 and 24. A bigger one is a drawing, and its line grows with it. Drop any `strokeWidth` you pass to `Icon`.
-- **Every figure is in the sans.** `UsageMeter` still set its amounts in the monospace. Tabular numerals line up in a
+- **Amounts are in the sans.** `UsageMeter` still set its amounts in the monospace. Tabular numerals line up in a
   column without it. Keep `Num mono` for codes and ids.
 - `buttonAttrs` takes a third argument, `'start'`, for button links stacked in a column.
 - `Skeleton` takes `radius="lg"`, to stand in for a card.
