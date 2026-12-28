@@ -26,21 +26,27 @@ Then:
 npm run public:check -- --fresh             # installs the files in a new app and uses them
 npm run public:check -- --fresh --pm pnpm   # the same with pnpm
 
-npm stage publish ./dist/glassyard-colors-1.3.1.tgz --access public
-npm stage publish ./dist/glassyard-server-1.3.1.tgz --access public
-npm stage publish ./dist/glassyard-ui-1.3.1.tgz --access public
-npm stage publish ./dist/glassyard-1.3.1.tgz --access public
+npm stage publish ./dist/glassyard-colors-1.4.0.tgz --access public
+npm stage publish ./dist/glassyard-server-1.4.0.tgz --access public
+npm stage publish ./dist/glassyard-ui-1.4.0.tgz --access public
+npm stage publish ./dist/glassyard-1.4.0.tgz --access public
 
-node scripts/release-notes.mjs --print        # the text for the GitHub release, tagged v1.3.1
+node scripts/release-notes.mjs --print        # the text for the GitHub release, tagged v1.4.0
 ```
 
 Keep the `./`: without it npm takes `dist/…` for a GitHub repository. `npm stage publish` puts a package
 in npm's waiting area and asks for nothing. Add `--dry-run` to see what one would send.
 
-Then the owner opens the staged packages on [npmjs.com](https://docs.npmjs.com/staged-publishing), selects all
-four and approves them together, with one two-factor check. Nobody can install a version before that. npm is
-still rolling out approving several at once: if the page only takes one at a time, approve `glassyard` last, as
-it installs the other three.
+Then the owner approves them. Nobody can install a version before that. Two ways:
+
+- **By link** (used for 1.4.0). `npm stage list` gives each package's id once npm has scanned it (allow about five
+  minutes). Start `npm stage approve <stage-id>` for all four: each prints a link to confirm in a browser and waits.
+  Send the four links in one message, `glassyard` last, as it installs the other three. One confirmation did not
+  cover the others.
+- **On npmjs.com**: account settings, the [Staged Packages](https://docs.npmjs.com/staged-publishing) tab, "Add to
+  batch" on all four, then approve once. npm is still rolling batches out, so an account may not have them. Untried here.
+
+The new version can take a few minutes to show. Sign out afterwards with `npm logout`.
 
 A published version can never be changed, and can be taken back only in its first 72 hours. To fix one,
 raise the version in the three packages, write its notes and publish again.
