@@ -9,7 +9,7 @@
   </tr>
 </table>
 
-**[Try it live](https://glasswork.george595.dev)** (the sign-in page shows a demo login) · [Watch the tour](docs/demo/tour.mp4) (93 seconds) ·
+**[Try it live](https://glassyard.george595.dev)** (the sign-in page shows a demo login) · [Watch the tour](docs/demo/tour.mp4) (93 seconds) ·
 [Release notes](CHANGELOG.md)
 
 ```bash
