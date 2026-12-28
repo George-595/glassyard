@@ -290,7 +290,7 @@ It reads these from `base-app/.env` or the shell:
 - `APP_BASE_URL`: required. The public origin (`https://app.example.com`, no path) that the links in
   invitation and password-reset emails point at. Development defaults to `http://localhost:$WEB_PORT`.
 - `DEMO_MODE=true` makes a public, read-only demo: the demo data is seeded even in production and
-  a shared login (`demo@example.com` / `glasswork-demo`, shown on the sign-in page) can look at
+  a shared login (`demo@example.com` / `glassyard-demo`, shown on the sign-in page) can look at
   every page and change nothing (`server/routes/demo.ts`). With `ANTHROPIC_API_KEY` and
   `READER_BUDGET_USD` set, it can also use the AI on `/photo-tagging` and `/message-reply`: once every 60 seconds and
   10 times a day per visitor, until all of them together have spent that total (`docs/READERS.md`). Pair it with a throwaway
