@@ -33,6 +33,18 @@ describe('the demo gate', () => {
     }
   });
 
+  it('lets the demo login read a photo through that one path only', async () => {
+    const gate = createDemoGate(true);
+    const allowed = gate({ principal: demoUser, method: 'POST', path: '/api/readings/photo' });
+    await expect(allowed).resolves.toBeUndefined();
+    for (const path of ['/api/actions/read_photo', '/api/readings/photo/x', '/api/readings']) {
+      const refused = await gate({ principal: demoUser, method: 'POST', path }).catch(
+        (e: unknown) => e,
+      );
+      expect((refused as HttpError).status).toBe(403);
+    }
+  });
+
   it('turns the assistant off for the demo login, kindly (no model spend from a public page)', async () => {
     const gate = createDemoGate(true);
     for (const path of ['/api/agent/stream', '/api/llm/complete', '/api/llm/stream']) {

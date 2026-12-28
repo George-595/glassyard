@@ -126,6 +126,11 @@ export async function createApp(
     db,
     sessionTtlHours: env.auth.sessionTtlHours,
     storage: createLocalFileStorage(env.uploadsDir),
+    reader: {
+      model: env.reader.model,
+      dailyMax: env.reader.dailyMax,
+      sharedLogins: env.demo ? [DEMO_LOGIN.id] : [],
+    },
     llm: {
       defaultProvider: env.llm.defaultProvider,
       getClient: (provider, o) => createLlmClient(provider, env.llm, o),

@@ -92,6 +92,18 @@ export const AGENT_EXEMPT_ROUTES: readonly ExemptRoute[] = [
     reason: 'a paid model call as a stream, quota-limited per person',
   },
   {
+    method: 'GET',
+    path: '/api/readings/status',
+    kind: 'mechanism',
+    reason: 'tells the photo tagging page whether to offer an upload; no use outside it',
+  },
+  {
+    method: 'POST',
+    path: '/api/readings/photo',
+    kind: 'mechanism',
+    reason: 'a paid model call for a person at the page; an agent can look at the photo itself',
+  },
+  {
     method: 'POST',
     path: '/api/llm/complete',
     kind: 'mechanism',

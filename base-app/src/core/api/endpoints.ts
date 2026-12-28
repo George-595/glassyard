@@ -330,6 +330,12 @@ export const api = {
       time, so it is not a typed call); the server checks the role and the input. */
   runAction: (name: string, input: unknown): Promise<ActionRunResponse> =>
     apiPost(`/actions/${encodeURIComponent(name)}`, { input }),
+  /** Whether the server can read photos (it has a model key). */
+  readerStatus: (): Promise<ActionOutput<'reader_status'>> => call('reader_status', {}),
+  /** Fills in the chosen fields from one photo (base64, no `data:` prefix). Nothing is stored. */
+  readPhoto: (input: ActionInput<'read_photo'>): Promise<ActionOutput<'read_photo'>> =>
+    call('read_photo', input),
+
   /** The caller's saved views, each drawn fresh from the database. */
   views: (): Promise<ViewsResponse> => call('list_views', {}),
 };
