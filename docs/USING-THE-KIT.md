@@ -37,6 +37,8 @@ bumps its pin, so one change can never break every app at once.
    "@glassyard/ui": "https://raw.githubusercontent.com/George-595/glassyard/main/releases/glassyard-ui-1.0.0.tgz"
    ```
 
+   The app's own `react` and `react-dom` must match the exact version in the kit's `peerDependencies`
+   (19.3.1 as of 1.4.0); the npm packages accept any 19.2 or later.
    To update, change the version in both lines and run `npm install`. The lockfile records each
    tarball's sha512, so the bytes cannot change under the app. Railway, Vercel and Docker builds
    fetch it like any other dependency: the repo is public, no token is needed.
